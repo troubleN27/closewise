@@ -43,7 +43,7 @@
 | ORM и миграции | Drizzle ORM + drizzle-kit, драйвер `@neondatabase/serverless` |
 | Авторизация, пространства, роли, приглашения | Better Auth + плагин `organization` (Google — через `socialProviders`) |
 | Оплата | Stripe (`stripe` Node SDK): Checkout, Customer Portal, вебхуки; тестовый режим (sandbox) |
-| Письма | `nodemailer` через SMTP (Mail.ru с паролем для внешних приложений), шаблоны — `@react-email/components` |
+| Письма | `nodemailer` через SMTP (Gmail с паролем приложения Google), шаблоны — `@react-email/components` |
 | Канбан | `@dnd-kit/core` + `@dnd-kit/sortable` |
 | Таблицы | TanStack Table (shadcn/ui Data Table) |
 | Графики | Recharts (shadcn/ui Charts) |
@@ -316,17 +316,17 @@ STRIPE_SECRET_KEY=                 # sk_test_…
 STRIPE_WEBHOOK_SECRET=             # whsec_…
 STRIPE_PRICE_PRO_MONTHLY=
 STRIPE_PRICE_PRO_YEARLY=
-SMTP_HOST=smtp.mail.ru
+SMTP_HOST=smtp.gmail.com
 SMTP_PORT=465
 SMTP_USER=
-SMTP_PASSWORD=                     # пароль для внешних приложений Mail.ru
+SMTP_PASSWORD=                     # пароль приложения Google (16 символов)
 MAIL_FROM="Closewise <…>"
 ```
 
 ## 12. Деплой (выполняет владелец проекта, Claude готовит инструкции в README)
 
 - **Stripe:** зарегистрироваться и работать в тестовом режиме (sandbox) — активация аккаунта для тестов не нужна. В sandbox: ключ `sk_test_…`, `npm run stripe:setup` (продукт и цены), настройка Customer Portal (смена интервала, отмена в конце периода, обновление карты, счета), вебхук на `{сайт}/api/stripe/webhook` с событиями из 7.5.
-- **Почта:** ящик Mail.ru и пароль для внешних приложений (можно тот же, что в прошлом проекте).
+- **Почта:** аккаунт Gmail с включённой двухэтапной аутентификацией и пароль приложения Google (инструкция в README).
 - **Neon:** compute 0.25 CU, `npm run db:migrate`.
 - **Google (необязательно):** OAuth-клиент в Google Cloud, redirect URI `{сайт}/api/auth/callback/google`.
 - **Vercel:** импорт репозитория, переменные из раздела 11.
@@ -394,9 +394,10 @@ MAIL_FROM="Closewise <…>"
   - shadcn-компоненты: `sidebar`, `dialog`, `sheet`, `spinner` — убраны жёстко прописанные английские подписи (переводы через next-intl); `use-mobile` переписан на `useSyncExternalStore` (требование линтера React 19). Для next-themes на клиенте скрипт темы получает инертный `type`, чтобы React 19 не ругался на `<script>` при смене языка.
   - Пакет `cn` (утилита shadcn вместо clsx + tailwind-merge) и `server-only` добавлены как часть shadcn/Next-стека; `dotenv`, `tsx`, `auth` (CLI Better Auth) — dev-инструменты.
 - **Ограничения и что проверить вручную:**
-  - Реальная отправка писем через Mail.ru не проверена — SMTP-данные в `.env.local` пустые. Весь поток (регистрация → письмо → подтверждение → онбординг; сброс пароля; приглашение) проверен в браузере на RU и EN с dev-выводом ссылок в консоль. После заполнения `SMTP_USER`, `SMTP_PASSWORD`, `MAIL_FROM` проверить доставку и вид письма.
+  - Реальная отправка писем через Gmail не проверена — SMTP-данные в `.env.local` пустые. Весь поток (регистрация → письмо → подтверждение → онбординг; сброс пароля; приглашение) проверен в браузере на RU и EN с dev-выводом ссылок в консоль. После заполнения `SMTP_USER`, `SMTP_PASSWORD`, `MAIL_FROM` проверить доставку и вид письма.
   - Вход через Google не проверялся (ключей нет; кнопка скрыта).
   - В dev-базе остались тестовые аккаунты `qa-ru@closewise.test` и `qa-en@closewise.test` с пространствами `studiya-sever`, `acme-agency`, `acme-agency-2` и одним приглашением.
+  - Почтовый провайдер — Gmail (пароль приложения Google) по решению владельца проекта (SPEC §1, §11, §12, `.env.example`, README).
   - Ссылка из письма-приглашения ведёт на `/{locale}/accept-invitation/{id}` — страница появится на Этапе 2 (сейчас 404).
 - **Заметки для следующих этапов:**
   - Начинать любую загрузку данных приложения с `requireSession` + `getUserWorkspace(userId, slug)` из `src/server/*`; на Этапе 2 это заменит `requireWorkspace` из `access.ts` (layout `app/[workspace]/layout.tsx`, `dashboard`, `settings` — переписать на него).
