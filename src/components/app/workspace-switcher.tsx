@@ -1,0 +1,94 @@
+"use client";
+
+import { useTranslations } from "next-intl";
+import { CheckIcon, ChevronsUpDownIcon, PlusIcon } from "lucide-react";
+import { Link } from "@/i18n/navigation";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { SidebarMenu, SidebarMenuButton, SidebarMenuItem, useSidebar } from "@/components/ui/sidebar";
+
+export type SwitcherWorkspace = { id: string; name: string; slug: string; logo: string | null; role: string };
+
+function WorkspaceAvatar({ workspace }: { workspace: SwitcherWorkspace }) {
+  if (workspace.logo) {
+    // eslint-disable-next-line @next/next/no-img-element -- user-uploaded logo of unknown host
+    return <img src={workspace.logo} alt="" className="size-8 shrink-0 rounded-md object-cover" />;
+  }
+  return (
+    <span
+      aria-hidden
+      className="flex size-8 shrink-0 items-center justify-center rounded-md bg-primary text-sm font-semibold text-primary-foreground"
+    >
+      {workspace.name.trim().charAt(0).toUpperCase() || "C"}
+    </span>
+  );
+}
+
+export function WorkspaceSwitcher({
+  current,
+  workspaces,
+}: {
+  current: SwitcherWorkspace & { plan: string };
+  workspaces: SwitcherWorkspace[];
+}) {
+  const t = useTranslations("app");
+  const { isMobile, setOpenMobile } = useSidebar();
+
+  return (
+    <SidebarMenu>
+      <SidebarMenuItem>
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <SidebarMenuButton
+              size="lg"
+              aria-label={t("workspaces.switch")}
+              className="data-[state=open]:bg-sidebar-accent"
+            >
+              <WorkspaceAvatar workspace={current} />
+              <span className="grid flex-1 text-left leading-tight">
+                <span className="truncate text-sm font-semibold">{current.name}</span>
+                <span className="truncate text-xs text-muted-foreground">
+                  {t(`plan.${current.plan === "pro" ? "pro" : "free"}`)} · {t(`roles.${roleKey(current.role)}`)}
+                </span>
+              </span>
+              <ChevronsUpDownIcon className="ml-auto" />
+            </SidebarMenuButton>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent
+            className="w-(--radix-dropdown-menu-trigger-width) min-w-60"
+            side={isMobile ? "bottom" : "right"}
+            align="start"
+          >
+            <DropdownMenuLabel className="text-xs text-muted-foreground">{t("workspaces.label")}</DropdownMenuLabel>
+            {workspaces.map((workspace) => (
+              <DropdownMenuItem key={workspace.id} asChild>
+                <Link href={`/app/${workspace.slug}/dashboard`} onClick={() => setOpenMobile(false)}>
+                  <WorkspaceAvatar workspace={workspace} />
+                  <span className="truncate">{workspace.name}</span>
+                  {workspace.id === current.id ? <CheckIcon className="ml-auto" aria-hidden /> : null}
+                </Link>
+              </DropdownMenuItem>
+            ))}
+            <DropdownMenuSeparator />
+            <DropdownMenuItem asChild>
+              <Link href="/onboarding?new=1">
+                <PlusIcon />
+                {t("workspaces.create")}
+              </Link>
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </SidebarMenuItem>
+    </SidebarMenu>
+  );
+}
+
+function roleKey(role: string): "owner" | "admin" | "member" {
+  return role === "owner" || role === "admin" ? role : "member";
+}

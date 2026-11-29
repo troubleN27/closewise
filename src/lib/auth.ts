@@ -1,0 +1,113 @@
+import "server-only";
+import { betterAuth } from "better-auth";
+import { drizzleAdapter } from "better-auth/adapters/drizzle";
+import { nextCookies } from "better-auth/next-js";
+import { organization } from "better-auth/plugins/organization";
+import { db } from "@/db";
+import * as schema from "@/db/schema";
+import { toLocale } from "@/i18n/routing";
+import { sendInvitationEmail, sendResetPasswordEmail, sendVerificationEmail } from "@/emails";
+import {
+  authDatabaseOptions,
+  organizationSchemaOptions,
+  rateLimitStorage,
+} from "@/lib/auth-schema-options";
+import { CURRENCIES } from "@/lib/validations/workspace";
+import { setupWorkspaceDefaults } from "@/server/workspace-setup";
+
+const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
+
+const googleEnabled = Boolean(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET);
+
+export const auth = betterAuth({
+  appName: "Closewise",
+  baseURL: process.env.BETTER_AUTH_URL,
+  secret: process.env.BETTER_AUTH_SECRET,
+  database: drizzleAdapter(db, { provider: "pg", schema }),
+  ...authDatabaseOptions,
+  emailAndPassword: {
+    enabled: true,
+    minPasswordLength: 8,
+    maxPasswordLength: 128,
+    requireEmailVerification: true,
+    revokeSessionsOnPasswordReset: true,
+    sendResetPassword: async ({ user, url }) => {
+      await sendResetPasswordEmail({
+        to: user.email,
+        name: user.name,
+        url,
+        locale: toLocale((user as { locale?: string }).locale),
+      });
+    },
+  },
+  emailVerification: {
+    sendOnSignUp: true,
+    autoSignInAfterVerification: true,
+    sendVerificationEmail: async ({ user, url }) => {
+      await sendVerificationEmail({
+        to: user.email,
+        name: user.name,
+        url,
+        locale: toLocale((user as { locale?: string }).locale),
+      });
+    },
+  },
+  socialProviders: googleEnabled
+    ? {
+        google: {
+          clientId: process.env.GOOGLE_CLIENT_ID!,
+          clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
+        },
+      }
+    : undefined,
+  rateLimit: {
+    enabled: true,
+    storage: rateLimitStorage,
+    window: 60,
+    max: 100,
+    customRules: {
+      "/sign-in/email": { window: 60, max: 5 },
+      "/sign-up/email": { window: 60, max: 3 },
+      "/request-password-reset": { window: 300, max: 3 },
+      "/send-verification-email": { window: 300, max: 3 },
+      "/organization/invite-member": { window: 60, max: 10 },
+    },
+  },
+  plugins: [
+    organization({
+      creatorRole: "owner",
+      invitationExpiresIn: 60 * 60 * 24 * 7,
+      schema: organizationSchemaOptions,
+      organizationHooks: {
+        beforeCreateOrganization: async ({ organization }) => {
+          const currency = (organization as { currency?: string }).currency;
+          if (currency && !(CURRENCIES as readonly string[]).includes(currency)) {
+            throw new Error("Unsupported currency");
+          }
+        },
+        afterCreateOrganization: async ({ organization, user }) => {
+          await setupWorkspaceDefaults({
+            organizationId: organization.id,
+            userId: user.id,
+            locale: toLocale((user as { locale?: string }).locale),
+          });
+        },
+      },
+      sendInvitationEmail: async ({ id, email, inviter, organization }) => {
+        // Invitees get the email in the inviter's language (PRD §11).
+        const locale = toLocale((inviter.user as { locale?: string }).locale);
+        await sendInvitationEmail({
+          to: email,
+          inviterName: inviter.user.name,
+          workspaceName: organization.name,
+          url: `${appUrl}/${locale}/accept-invitation/${id}`,
+          locale,
+        });
+      },
+    }),
+    nextCookies(),
+  ],
+});
+
+export type Session = typeof auth.$Infer.Session;
+export const isGoogleEnabled = googleEnabled;

@@ -1,36 +1,92 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Closewise
 
-## Getting Started
+Closewise — простая CRM для небольших команд (2–10 человек): клиенты и компании, сделки по воронке продаж, задачи и отчёты в одном рабочем пространстве. Бесплатный тариф Free и тариф Pro по подписке.
 
-First, run the development server:
+Продукт доступен на русском и английском языках.
 
-```bash
+## Стек
+
+- **Next.js 16** (App Router, TypeScript) — сайт, приложение и API
+- **Tailwind CSS 4 + shadcn/ui**, иконки lucide-react, уведомления Sonner
+- **next-intl** — RU/EN
+- **Neon (PostgreSQL)** + **Drizzle ORM** / drizzle-kit
+- **Better Auth** — email и пароль, подтверждение email, сброс пароля, рабочие пространства и роли (плагин `organization`), вход через Google
+- **nodemailer** (SMTP) + **React Email** — письма
+- **Vitest** — тесты
+
+## Быстрый старт
+
+Требования: Node.js 22+ (рекомендуется 24), npm.
+
+```powershell
+npm install
+Copy-Item .env.example .env.local   # заполните значения
+npm run db:migrate
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Приложение откроется на http://localhost:3000 (корень перенаправляет на `/ru` или `/en` по языку браузера).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Переменные окружения
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Полный список — в [.env.example](.env.example). Файл `.env.local` не коммитится.
 
-## Learn More
+| Переменная | Назначение |
+|---|---|
+| `DATABASE_URL` | Pooled-строка подключения Neon (ветка `dev`) |
+| `TEST_DATABASE_URL` | Ветка `test` для интеграционных тестов |
+| `BETTER_AUTH_SECRET` | Секрет сессий; сгенерируйте: `node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"` |
+| `BETTER_AUTH_URL`, `NEXT_PUBLIC_APP_URL` | Адрес приложения |
+| `GOOGLE_CLIENT_ID/SECRET` | Необязательно; без них кнопка Google скрыта |
+| `SMTP_*`, `MAIL_FROM` | Отправка писем |
 
-To learn more about Next.js, take a look at the following resources:
+### Почта (Mail.ru)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. В настройках ящика Mail.ru: «Безопасность» → «Пароли для внешних приложений» → создайте пароль с доступом к SMTP.
+2. Заполните `SMTP_USER` (адрес ящика), `SMTP_PASSWORD` (пароль приложения), `MAIL_FROM` (например, `"Closewise <you@mail.ru>"` — адрес должен совпадать с ящиком).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+В режиме разработки без настроенного SMTP письма не отправляются, а ссылка из письма выводится в консоль сервера. В production отсутствие SMTP — ошибка.
 
-## Deploy on Vercel
+### Neon
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Создайте проект в Neon, ветки `dev` и `test` (compute 0.25 CU достаточно).
+2. Скопируйте pooled-строки подключения в `DATABASE_URL` и `TEST_DATABASE_URL`.
+3. Примените миграции: `npm run db:migrate` (dev) и `npm run db:migrate:test` (test).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Команды
+
+| Команда | Что делает |
+|---|---|
+| `npm run dev` | Сервер разработки |
+| `npm run build` / `npm start` | Production-сборка и запуск |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | Проверка типов TypeScript |
+| `npm test` | Юнит-тесты (Vitest) |
+| `npm run db:generate` | Создать миграцию из `src/db/schema.ts` |
+| `npm run db:migrate` | Применить миграции к `DATABASE_URL` |
+| `npm run db:migrate:test` | Применить миграции к `TEST_DATABASE_URL` |
+| `npm run db:studio` | Drizzle Studio |
+| `npm run auth:generate` | Перегенерировать таблицы Better Auth в `src/db/auth-schema.ts` |
+
+## Структура
+
+```
+docs/               PRD и техническая спецификация
+messages/           Переводы RU/EN (сайт, приложение, письма)
+db/migrations/      SQL-миграции drizzle-kit
+scripts/            Служебные скрипты (генерация схемы Better Auth, миграции тестовой БД)
+src/app/[locale]/   Сайт, вход и регистрация, онбординг, приложение /app/{workspace}
+src/app/api/auth/   Обработчик Better Auth
+src/components/     UI-компоненты (ui — shadcn/ui)
+src/db/             Схема Drizzle и подключение
+src/emails/         Шаблоны писем
+src/i18n/           Настройки next-intl
+src/lib/            Авторизация, почта, валидация, утилиты
+src/server/         Серверные запросы и Server Actions
+src/proxy.ts        Локали и защита /app
+tests/              Тесты
+```
+
+## Деплой
+
+Инструкции по Stripe и Vercel будут дополнены по мере подключения оплаты.

@@ -1,0 +1,245 @@
+{
+  "metadata": {
+    "title": "Closewise — CRM for small teams",
+    "description": "Your team's clients, deals and tasks in one place. A sales pipeline, reminders and reports without the clutter."
+  },
+  "common": {
+    "brand": "Closewise",
+    "loading": "Loading…",
+    "continue": "Continue",
+    "back": "Back",
+    "skip": "Skip",
+    "cancel": "Cancel",
+    "close": "Close",
+    "save": "Save",
+    "orDivider": "or",
+    "language": "Language",
+    "languages": { "ru": "Русский", "en": "English" },
+    "theme": "Theme",
+    "themes": { "light": "Light", "dark": "Dark", "system": "System" },
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "startFree": "Start for free",
+    "openApp": "Open app"
+  },
+  "marketing": {
+    "nav": { "pricing": "Pricing" },
+    "hero": {
+      "eyebrow": "CRM for teams of 2 to 10",
+      "title": "Sales without spreadsheets or lost leads",
+      "subtitle": "Closewise keeps your team's clients, deals and tasks in one place. See how much money is in play at every stage and who needs a call next.",
+      "note": "Free for teams of up to 2. No card required."
+    },
+    "features": {
+      "pipeline": { "title": "Sales pipeline", "text": "Deals by stage, with the amount in play at each one." },
+      "tasks": { "title": "Tasks and reminders", "text": "Calls and meetings never slip — everything is sorted by due date." },
+      "team": { "title": "Built for teams", "text": "Everyone owns their deals, managers see the whole picture." }
+    },
+    "footer": "© {year} Closewise"
+  },
+  "auth": {
+    "signIn": {
+      "title": "Sign in to Closewise",
+      "subtitle": "Good to see you again",
+      "submit": "Sign in",
+      "forgot": "Forgot password?",
+      "noAccount": "Don't have an account?",
+      "signUpLink": "Sign up",
+      "google": "Sign in with Google",
+      "notVerified": "Your email isn't verified yet. We can send the email again.",
+      "resend": "Resend email"
+    },
+    "signUp": {
+      "title": "Create your account",
+      "subtitle": "Start for free — no card required",
+      "submit": "Sign up",
+      "hasAccount": "Already have an account?",
+      "signInLink": "Sign in",
+      "google": "Continue with Google",
+      "terms": "By signing up, you agree to the Terms of Service and Privacy Policy."
+    },
+    "fields": {
+      "name": "Name",
+      "namePlaceholder": "Anna Smith",
+      "email": "Email",
+      "emailPlaceholder": "anna@company.com",
+      "password": "Password",
+      "passwordHint": "At least 8 characters",
+      "newPassword": "New password",
+      "confirmPassword": "Repeat password"
+    },
+    "verify": {
+      "title": "Check your inbox",
+      "text": "We've sent a verification link to {email}. Open it to activate your account.",
+      "textNoEmail": "We've sent you a verification link. Open it to activate your account.",
+      "spam": "Nothing yet? Check your spam folder or send the email again.",
+      "resend": "Send again",
+      "resent": "Email sent again",
+      "invalidTitle": "This link is invalid",
+      "invalidText": "The link has expired or was already used. Sign in to get a new email.",
+      "toSignIn": "Go to sign in"
+    },
+    "forgot": {
+      "title": "Reset your password",
+      "subtitle": "Enter your email and we'll send you a reset link",
+      "submit": "Send link",
+      "sentTitle": "Email sent",
+      "sentText": "If an account with {email} exists, you'll receive an email with a password reset link.",
+      "backToSignIn": "Back to sign in"
+    },
+    "reset": {
+      "title": "New password",
+      "subtitle": "Choose a new password to sign in",
+      "submit": "Save password",
+      "success": "Password changed. Sign in with your new password.",
+      "invalidTitle": "This link is invalid",
+      "invalidText": "The reset link has expired or was already used. Request a new one.",
+      "requestNew": "Request a new link"
+    }
+  },
+  "validation": {
+    "nameRequired": "Enter your name",
+    "nameMax": "This value is too long",
+    "nameMin": "At least 2 characters",
+    "emailInvalid": "Enter a valid email",
+    "passwordMin": "Password must be at least 8 characters",
+    "passwordMax": "Password is too long",
+    "passwordRequired": "Enter your password",
+    "passwordMismatch": "Passwords don't match",
+    "currencyRequired": "Choose a currency"
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "INVALID_EMAIL_OR_PASSWORD": "Invalid email or password",
+    "USER_ALREADY_EXISTS": "An account with this email already exists",
+    "USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL": "An account with this email already exists",
+    "EMAIL_NOT_VERIFIED": "Email not verified",
+    "INVALID_TOKEN": "The link is invalid or has expired",
+    "PASSWORD_TOO_SHORT": "Password must be at least 8 characters",
+    "PASSWORD_TOO_LONG": "Password is too long",
+    "TOO_MANY_REQUESTS": "Too many attempts. Wait a minute and try again.",
+    "ORGANIZATION_ALREADY_EXISTS": "A workspace with this address already exists",
+    "USER_IS_ALREADY_A_MEMBER_OF_THIS_ORGANIZATION": "This user is already in the workspace",
+    "USER_IS_ALREADY_INVITED_TO_THIS_ORGANIZATION": "This email has already been invited"
+  },
+  "onboarding": {
+    "title": "Let's set up your workspace",
+    "titleNew": "New workspace",
+    "subtitle": "A workspace is your team's shared base of clients and deals.",
+    "stepOf": "Step {current} of {total}",
+    "workspace": {
+      "name": "Name",
+      "namePlaceholder": "e.g. North Studio",
+      "address": "Workspace address: {url}",
+      "currency": "Deal currency",
+      "currencyHint": "Used by default for deal amounts and reports.",
+      "submit": "Create workspace"
+    },
+    "currencies": {
+      "USD": "US dollar (USD)",
+      "EUR": "Euro (EUR)",
+      "GBP": "Pound sterling (GBP)",
+      "RUB": "Russian ruble (RUB)"
+    },
+    "invite": {
+      "title": "Invite your teammates",
+      "subtitle": "They'll get an email with a link. You can also do this later in settings.",
+      "email": "Teammate's email",
+      "role": "Role",
+      "roles": { "member": "Member", "admin": "Admin" },
+      "add": "Add another",
+      "remove": "Remove",
+      "submit": "Send invitations",
+      "sent": "{count, plural, one {# invitation sent} other {# invitations sent}}",
+      "failed": "Couldn't invite {email}: {reason}"
+    },
+    "created": "Workspace “{name}” created",
+    "toApp": "Go to the app"
+  },
+  "app": {
+    "nav": {
+      "dashboard": "Dashboard",
+      "deals": "Deals",
+      "contacts": "Contacts",
+      "companies": "Companies",
+      "tasks": "Tasks",
+      "settings": "Settings"
+    },
+    "workspaces": {
+      "label": "Workspaces",
+      "create": "Create workspace",
+      "switch": "Switch workspace"
+    },
+    "userMenu": {
+      "open": "Profile menu"
+    },
+    "toggleSidebar": "Show or hide the menu",
+    "plan": { "free": "Free", "pro": "Pro" },
+    "roles": { "owner": "Owner", "admin": "Admin", "member": "Member" },
+    "dashboard": {
+      "title": "Dashboard",
+      "welcome": "Welcome, {name}!",
+      "intro": "Your key numbers will show up here: open deals, deals won this month and today's tasks.",
+      "pipelineTitle": "“{name}” pipeline",
+      "pipelineHint": "Stages and the probability of closing a deal at each one.",
+      "probability": "{value}%",
+      "planTitle": "Plan",
+      "planText": "This workspace is on the {plan} plan.",
+      "currency": "Currency: {currency}"
+    },
+    "empty": {
+      "deals": { "title": "Your deals will live here", "text": "A kanban board by pipeline stage with amounts in play." },
+      "contacts": { "title": "Your contacts will live here", "text": "Every contact with history, deals and tasks." },
+      "companies": { "title": "Companies will live here", "text": "Client companies with their people and deals." },
+      "tasks": { "title": "Tasks will live here", "text": "Calls, meetings and to-dos grouped by due date." },
+      "settings": { "title": "Workspace settings", "text": "Team, pipelines and workspace preferences." }
+    },
+    "settings": {
+      "name": "Name",
+      "slug": "Address",
+      "currency": "Default currency",
+      "plan": "Plan",
+      "role": "Your role"
+    },
+    "notFound": {
+      "title": "Workspace not found",
+      "text": "It doesn't exist or you don't have access to it.",
+      "back": "To my workspaces"
+    }
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "It may have been moved or deleted.",
+    "home": "Go home"
+  },
+  "emails": {
+    "common": {
+      "fallback": "If the button doesn't work, paste this link into your browser:",
+      "footer": "Closewise — CRM for small teams. This is an automated email, no need to reply."
+    },
+    "verify": {
+      "subject": "Verify your email for Closewise",
+      "preview": "One step left to get started",
+      "heading": "{name}, please verify your email",
+      "body": "Thanks for signing up for Closewise. Click the button below to verify your address and sign in.",
+      "ignore": "If you didn't sign up for Closewise, you can safely ignore this email.",
+      "button": "Verify email"
+    },
+    "reset": {
+      "subject": "Reset your Closewise password",
+      "preview": "Your link to set a new password",
+      "heading": "{name}, let's reset your password",
+      "body": "We received a request to reset your password. Click the button below to set a new one. The link is valid for 1 hour.",
+      "ignore": "If you didn't request a reset, ignore this email — your password won't change.",
+      "button": "Set a new password"
+    },
+    "invite": {
+      "subject": "{inviter} invited you to “{workspace}” on Closewise",
+      "preview": "Join your team on Closewise",
+      "heading": "You're invited to “{workspace}”",
+      "body": "{inviter} invited you to work together in Closewise — with your team's shared clients, deals and tasks.",
+      "expires": "The invitation is valid for 7 days.",
+      "button": "Accept invitation"
+    }
+  }
+}
