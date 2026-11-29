@@ -20,6 +20,15 @@ import { deleteSoloWorkspaces, listSharedOwnedWorkspaces } from "@/server/accoun
 
 const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
 
+function isProviderPhotoUrl(value: unknown) {
+  if (typeof value !== "string" || value.length > 2048) return false;
+  try {
+    return new URL(value).protocol === "https:";
+  } catch {
+    return false;
+  }
+}
+
 const googleEnabled = Boolean(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET);
 
 export const auth = betterAuth({
@@ -71,6 +80,16 @@ export const auth = betterAuth({
   },
   databaseHooks: {
     user: {
+      create: {
+        // Sign-up may carry an image too: allow only our data URLs or a provider's https photo URL (Google).
+        before: async (data) => {
+          const image = (data as { image?: unknown }).image;
+          if (image != null && !imageSchema.safeParse(image).success && !isProviderPhotoUrl(image)) {
+            throw new APIError("BAD_REQUEST", { code: "IMAGE_INVALID" });
+          }
+          return { data };
+        },
+      },
       update: {
         // Profile photos are small data URLs (SPEC: no file storage); reject anything else from clients.
         before: async (data) => {
@@ -117,6 +136,11 @@ export const auth = betterAuth({
           if (currency && !(CURRENCIES as readonly string[]).includes(currency)) {
             throw new Error("Unsupported currency");
           }
+        },
+        // Workspace settings change only through the validated `updateWorkspace` Server Action
+        // (fixed slug, checked logo and currency), so Better Auth's own update endpoint is closed.
+        beforeUpdateOrganization: async () => {
+          throw new APIError("FORBIDDEN", { code: "FORBIDDEN" });
         },
         // A workspace has exactly one owner (PRD §2): the role is never granted later.
         beforeCreateInvitation: async ({ invitation }) => {
