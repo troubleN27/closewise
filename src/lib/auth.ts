@@ -20,10 +20,12 @@ import { deleteSoloWorkspaces, listSharedOwnedWorkspaces } from "@/server/accoun
 
 const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
 
+/** Google profile photos only: other external URLs would let anyone track teammates who load the avatar. */
 function isProviderPhotoUrl(value: unknown) {
   if (typeof value !== "string" || value.length > 2048) return false;
   try {
-    return new URL(value).protocol === "https:";
+    const url = new URL(value);
+    return url.protocol === "https:" && url.hostname.endsWith(".googleusercontent.com");
   } catch {
     return false;
   }
@@ -81,7 +83,7 @@ export const auth = betterAuth({
   databaseHooks: {
     user: {
       create: {
-        // Sign-up may carry an image too: allow only our data URLs or a provider's https photo URL (Google).
+        // Sign-up may carry an image too: allow only our data URLs or a Google profile photo URL.
         before: async (data) => {
           const image = (data as { image?: unknown }).image;
           if (image != null && !imageSchema.safeParse(image).success && !isProviderPhotoUrl(image)) {
