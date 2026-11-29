@@ -27,6 +27,21 @@ export type ResetPasswordInput = z.infer<typeof resetPasswordSchema>;
 
 /** Only same-origin relative paths are allowed as post-login redirects. */
 export function safeRedirectPath(value: string | null | undefined): string | null {
-  if (!value || !value.startsWith("/") || value.startsWith("//") || value.includes("\\")) return null;
-  return value;
+  // Browsers drop tabs/newlines in URLs ("/\t/evil.com" → "//evil.com"), so reject all
+  // control characters and whitespace before any prefix checks.
+  if (!value || /[\u0000-\u001F\u007F\s\\]/.test(value)) return null;
+  if (!value.startsWith("/") || value.startsWith("//")) return null;
+
+  const base = "http://closewise.invalid";
+  try {
+    const url = new URL(value, base);
+    if (url.origin !== base) return null;
+    // Dot-segment normalization can produce a protocol-relative path ("/.//x" → "//x"),
+    // so the normalized result is validated again.
+    const path = `${url.pathname}${url.search}${url.hash}`;
+    if (!path.startsWith("/") || path.startsWith("//") || path.includes("\\")) return null;
+    return path;
+  } catch {
+    return null;
+  }
 }

@@ -53,4 +53,22 @@ describe("safeRedirectPath", () => {
     expect(safeRedirectPath("/\\evil.example")).toBeNull();
     expect(safeRedirectPath(null)).toBeNull();
   });
+
+  it("rejects control characters and whitespace that browsers strip", () => {
+    expect(safeRedirectPath("/\t/evil.example")).toBeNull();
+    expect(safeRedirectPath("/\n/evil.example")).toBeNull();
+    expect(safeRedirectPath("/\r/evil.example")).toBeNull();
+    expect(safeRedirectPath("/ /evil.example")).toBeNull();
+    expect(safeRedirectPath("/\u0000/evil.example")).toBeNull();
+  });
+
+  it("rejects paths that normalize to protocol-relative URLs", () => {
+    expect(safeRedirectPath("/.//evil.example")).toBeNull();
+    expect(safeRedirectPath("/a/..//evil.example")).toBeNull();
+    expect(safeRedirectPath("/%2e//evil.example")).toBeNull();
+  });
+
+  it("keeps query and hash of same-origin paths", () => {
+    expect(safeRedirectPath("/en/app/acme/deals?view=list#top")).toBe("/en/app/acme/deals?view=list#top");
+  });
 });
