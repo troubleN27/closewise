@@ -14,16 +14,25 @@
     "save": "Save",
     "orDivider": "or",
     "language": "Language",
-    "languages": { "ru": "Русский", "en": "English" },
+    "languages": {
+      "ru": "Русский",
+      "en": "English"
+    },
     "theme": "Theme",
-    "themes": { "light": "Light", "dark": "Dark", "system": "System" },
+    "themes": {
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System"
+    },
     "signIn": "Sign in",
     "signOut": "Sign out",
     "startFree": "Start for free",
     "openApp": "Open app"
   },
   "marketing": {
-    "nav": { "pricing": "Pricing" },
+    "nav": {
+      "pricing": "Pricing"
+    },
     "hero": {
       "eyebrow": "CRM for teams of 2 to 10",
       "title": "Sales without spreadsheets or lost leads",
@@ -31,9 +40,18 @@
       "note": "Free for teams of up to 2. No card required."
     },
     "features": {
-      "pipeline": { "title": "Sales pipeline", "text": "Deals by stage, with the amount in play at each one." },
-      "tasks": { "title": "Tasks and reminders", "text": "Calls and meetings never slip — everything is sorted by due date." },
-      "team": { "title": "Built for teams", "text": "Everyone owns their deals, managers see the whole picture." }
+      "pipeline": {
+        "title": "Sales pipeline",
+        "text": "Deals by stage, with the amount in play at each one."
+      },
+      "tasks": {
+        "title": "Tasks and reminders",
+        "text": "Calls and meetings never slip — everything is sorted by due date."
+      },
+      "team": {
+        "title": "Built for teams",
+        "text": "Everyone owns their deals, managers see the whole picture."
+      }
     },
     "footer": "© {year} Closewise"
   },
@@ -106,7 +124,11 @@
     "passwordMax": "Password is too long",
     "passwordRequired": "Enter your password",
     "passwordMismatch": "Passwords don't match",
-    "currencyRequired": "Choose a currency"
+    "currencyRequired": "Choose a currency",
+    "imageInvalid": "PNG, JPG and WebP are supported",
+    "imageTooLarge": "The image is too large",
+    "reassignRequired": "Choose a member",
+    "confirmNameMismatch": "The name does not match"
   },
   "errors": {
     "generic": "Something went wrong. Please try again.",
@@ -120,7 +142,26 @@
     "TOO_MANY_REQUESTS": "Too many attempts. Wait a minute and try again.",
     "ORGANIZATION_ALREADY_EXISTS": "A workspace with this address already exists",
     "USER_IS_ALREADY_A_MEMBER_OF_THIS_ORGANIZATION": "This user is already in the workspace",
-    "USER_IS_ALREADY_INVITED_TO_THIS_ORGANIZATION": "This email has already been invited"
+    "USER_IS_ALREADY_INVITED_TO_THIS_ORGANIZATION": "This email has already been invited",
+    "UNAUTHORIZED": "Your session has expired. Please sign in again.",
+    "NOT_FOUND": "Not found, or you don’t have access",
+    "FORBIDDEN": "You don’t have permission to do this",
+    "VALIDATION": "Please check the entered data",
+    "CANNOT_CHANGE_OWN_ROLE": "You can’t change your own role",
+    "CANNOT_REMOVE_SELF": "Use “Leave workspace” to leave",
+    "INVALID_REASSIGNEE": "Choose another member of this workspace",
+    "OWNER_CANNOT_LEAVE": "The owner can’t leave the workspace",
+    "CONFIRM_NAME_MISMATCH": "The name does not match",
+    "ROLE_NOT_ALLOWED": "This role can’t be assigned",
+    "IMAGE_INVALID": "Could not save the image",
+    "INVALID_PASSWORD": "Incorrect password",
+    "OWNER_OF_SHARED_WORKSPACE": "First remove the members from your workspaces or delete them",
+    "YOU_ARE_NOT_THE_RECIPIENT_OF_THE_INVITATION": "This invitation was sent to another email",
+    "INVITATION_NOT_FOUND": "Invitation not found or expired",
+    "EMAIL_VERIFICATION_REQUIRED_BEFORE_ACCEPTING_OR_REJECTING_INVITATION": "Please verify your email first",
+    "YOU_ARE_NOT_ALLOWED_TO_INVITE_USERS_TO_THIS_ORGANIZATION": "You don’t have permission to invite",
+    "YOU_ARE_NOT_ALLOWED_TO_INVITE_USER_WITH_THIS_ROLE": "This role can’t be assigned",
+    "INVITER_IS_NO_LONGER_A_MEMBER_OF_THE_ORGANIZATION": "The inviter is no longer a member of the workspace"
   },
   "onboarding": {
     "title": "Let's set up your workspace",
@@ -146,7 +187,10 @@
       "subtitle": "They'll get an email with a link. You can also do this later in settings.",
       "email": "Teammate's email",
       "role": "Role",
-      "roles": { "member": "Member", "admin": "Admin" },
+      "roles": {
+        "member": "Member",
+        "admin": "Admin"
+      },
       "add": "Add another",
       "remove": "Remove",
       "submit": "Send invitations",
@@ -171,11 +215,19 @@
       "switch": "Switch workspace"
     },
     "userMenu": {
-      "open": "Profile menu"
+      "open": "Profile menu",
+      "profile": "Profile"
     },
     "toggleSidebar": "Show or hide the menu",
-    "plan": { "free": "Free", "pro": "Pro" },
-    "roles": { "owner": "Owner", "admin": "Admin", "member": "Member" },
+    "plan": {
+      "free": "Free",
+      "pro": "Pro"
+    },
+    "roles": {
+      "owner": "Owner",
+      "admin": "Admin",
+      "member": "Member"
+    },
     "dashboard": {
       "title": "Dashboard",
       "welcome": "Welcome, {name}!",
@@ -188,18 +240,133 @@
       "currency": "Currency: {currency}"
     },
     "empty": {
-      "deals": { "title": "Your deals will live here", "text": "A kanban board by pipeline stage with amounts in play." },
-      "contacts": { "title": "Your contacts will live here", "text": "Every contact with history, deals and tasks." },
-      "companies": { "title": "Companies will live here", "text": "Client companies with their people and deals." },
-      "tasks": { "title": "Tasks will live here", "text": "Calls, meetings and to-dos grouped by due date." },
-      "settings": { "title": "Workspace settings", "text": "Team, pipelines and workspace preferences." }
+      "deals": {
+        "title": "Your deals will live here",
+        "text": "A kanban board by pipeline stage with amounts in play."
+      },
+      "contacts": {
+        "title": "Your contacts will live here",
+        "text": "Every contact with history, deals and tasks."
+      },
+      "companies": {
+        "title": "Companies will live here",
+        "text": "Client companies with their people and deals."
+      },
+      "tasks": {
+        "title": "Tasks will live here",
+        "text": "Calls, meetings and to-dos grouped by due date."
+      }
     },
     "settings": {
-      "name": "Name",
-      "slug": "Address",
-      "currency": "Default currency",
-      "plan": "Plan",
-      "role": "Your role"
+      "tabs": {
+        "label": "Settings sections",
+        "workspace": "Workspace",
+        "members": "Members",
+        "profile": "Profile"
+      },
+      "image": {
+        "upload": "Upload",
+        "change": "Replace",
+        "remove": "Remove",
+        "hint": "PNG, JPG or WebP. The image is resized to 256×256.",
+        "failed": "Could not read the image"
+      },
+      "workspace": {
+        "title": "Workspace",
+        "description": "Name, logo and the default deal currency.",
+        "readOnly": "Only admins and the owner can change settings.",
+        "name": "Name",
+        "logo": "Logo",
+        "address": "Address",
+        "addressHint": "The address stays the same so your team’s links keep working.",
+        "currency": "Default currency",
+        "plan": "Plan",
+        "role": "Your role",
+        "save": "Save",
+        "saved": "Settings saved"
+      },
+      "danger": {
+        "title": "Delete workspace",
+        "text": "All contacts, companies, deals, tasks and notes will be permanently deleted.",
+        "button": "Delete workspace",
+        "dialogTitle": "Delete “{name}”?",
+        "dialogText": "This cannot be undone. Type the workspace name to confirm.",
+        "confirmLabel": "Workspace name",
+        "confirm": "Delete forever",
+        "deleted": "Workspace deleted"
+      },
+      "members": {
+        "title": "Members",
+        "description": "{count, plural, one {# member} other {# members}}",
+        "name": "Member",
+        "role": "Role",
+        "joined": "Joined",
+        "you": "you",
+        "actions": "Actions for {name}",
+        "roleFor": "Role of {name}",
+        "roleChanged": "Role updated",
+        "remove": "Remove from workspace",
+        "removeTitle": "Remove {name}?",
+        "removeText": "They will lose access to the workspace. Their deals and tasks move to the colleague you choose.",
+        "reassignLabel": "Reassign deals and tasks to",
+        "removeConfirm": "Remove",
+        "removed": "Member removed",
+        "leave": "Leave workspace",
+        "leaveTitle": "Leave “{name}”?",
+        "leaveText": "You will lose access to this workspace. Your deals and tasks move to the owner.",
+        "leaveConfirm": "Leave",
+        "left": "You left the workspace",
+        "ownerHint": "The owner cannot leave the workspace — it can only be deleted."
+      },
+      "invitations": {
+        "title": "Invitations",
+        "description": "Invitations are valid for 7 days. You can copy the link and send it yourself.",
+        "empty": "No pending invitations",
+        "invite": "Invite",
+        "inviteTitle": "Invite to workspace",
+        "inviteText": "We’ll email a link. The invitation can only be accepted with this email.",
+        "email": "Email",
+        "role": "Role",
+        "send": "Send invitation",
+        "sent": "Invitation sent to {email}",
+        "copy": "Copy link",
+        "copyFor": "Copy link for {email}",
+        "copied": "Link copied",
+        "cancel": "Revoke",
+        "cancelFor": "Revoke invitation for {email}",
+        "canceled": "Invitation revoked",
+        "expires": "until {date}"
+      },
+      "profile": {
+        "title": "Profile",
+        "description": "Your name, photo and the language of the app and emails.",
+        "name": "Name",
+        "email": "Email",
+        "photo": "Photo",
+        "language": "Language",
+        "save": "Save",
+        "saved": "Profile saved",
+        "password": {
+          "title": "Password",
+          "description": "Other sessions are signed out after the change.",
+          "current": "Current password",
+          "new": "New password",
+          "confirm": "Repeat new password",
+          "submit": "Change password",
+          "changed": "Password changed",
+          "none": "You sign in with Google — no password is set."
+        },
+        "delete": {
+          "title": "Delete account",
+          "text": "Your account and the workspaces where you are the only member will be permanently deleted.",
+          "blocked": "First remove the members or delete the workspaces you own: {names}.",
+          "button": "Delete account",
+          "dialogTitle": "Delete your account?",
+          "dialogText": "This cannot be undone.",
+          "password": "Password to confirm",
+          "confirm": "Delete forever"
+        }
+      }
     },
     "notFound": {
       "title": "Workspace not found",
@@ -240,6 +407,39 @@
       "body": "{inviter} invited you to work together in Closewise — with your team's shared clients, deals and tasks.",
       "expires": "The invitation is valid for 7 days.",
       "button": "Accept invitation"
+    }
+  },
+  "invitation": {
+    "metaTitle": "Workspace invitation",
+    "title": "Invitation to “{workspace}”",
+    "text": "{inviter} invited you to the “{workspace}” workspace as {role}.",
+    "forEmail": "Invitation for {email}",
+    "guestHint": "Sign in or sign up with this email to accept the invitation.",
+    "signIn": "Sign in",
+    "signUp": "Sign up",
+    "accept": "Accept invitation",
+    "decline": "Decline",
+    "accepted": "Welcome to “{workspace}”!",
+    "declined": "Invitation declined",
+    "wrongAccount": "The invitation was sent to {email}, but you are signed in as {current}.",
+    "switchAccount": "Sign out and use another email",
+    "openWorkspace": "Open workspace",
+    "toApp": "Go to the app",
+    "invalid": {
+      "title": "Invitation not found",
+      "text": "Check the link or ask your colleague to send a new invitation."
+    },
+    "expired": {
+      "title": "This invitation has expired",
+      "text": "Ask your colleague to send a new invitation."
+    },
+    "canceled": {
+      "title": "This invitation was revoked",
+      "text": "If this is a mistake, ask your colleague to invite you again."
+    },
+    "used": {
+      "title": "This invitation has already been used",
+      "text": "If you accepted it, the workspace is available in the app."
     }
   }
 }

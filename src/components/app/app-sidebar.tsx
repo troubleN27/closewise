@@ -89,7 +89,7 @@ export function AppSidebar({ workspace, workspaces, user }: AppSidebarProps) {
         </SidebarGroup>
       </SidebarContent>
       <SidebarFooter>
-        <UserMenu user={user} />
+        <UserMenu user={user} profileHref={`${base}/settings/profile`} />
       </SidebarFooter>
       <SidebarRail aria-label={t("toggleSidebar")} title={t("toggleSidebar")} />
     </Sidebar>

@@ -1,62 +1,36 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { toLocale } from "@/i18n/routing";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { PageHeader } from "@/components/app/page-header";
-import { requireSession } from "@/server/session";
-import { getUserWorkspace } from "@/server/workspaces";
+import { DeleteWorkspaceCard } from "@/components/settings/delete-workspace-card";
+import { WorkspaceSettingsForm } from "@/components/settings/workspace-settings-form";
+import { can, requireWorkspacePage } from "@/lib/access";
+import { CURRENCIES, type Currency } from "@/lib/validations/workspace";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/app/[workspace]/settings">): Promise<Metadata> {
-  const t = await getTranslations({ locale: toLocale((await params).locale), namespace: "app.nav" });
-  return { title: t("settings") };
+  const t = await getTranslations({ locale: toLocale((await params).locale), namespace: "app.settings.tabs" });
+  return { title: t("workspace") };
 }
 
-export default async function SettingsPage({ params }: PageProps<"/[locale]/app/[workspace]/settings">) {
+export default async function WorkspaceSettingsPage({ params }: PageProps<"/[locale]/app/[workspace]/settings">) {
   const { locale: rawLocale, workspace: slug } = await params;
   const locale = toLocale(rawLocale);
   setRequestLocale(locale);
+  const ctx = await requireWorkspacePage(locale, slug);
 
-  const session = await requireSession(locale);
-  const workspace = await getUserWorkspace(session.user.id, slug);
-  if (!workspace) notFound();
-
-  const [tNav, tEmpty, tSettings, tApp] = await Promise.all([
-    getTranslations("app.nav"),
-    getTranslations("app.empty.settings"),
-    getTranslations("app.settings"),
-    getTranslations("app"),
-  ]);
-  const role = workspace.role === "owner" || workspace.role === "admin" ? workspace.role : "member";
-  const rows = [
-    { label: tSettings("name"), value: workspace.name },
-    { label: tSettings("slug"), value: workspace.slug },
-    { label: tSettings("currency"), value: workspace.currency },
-    { label: tSettings("plan"), value: tApp(`plan.${workspace.plan === "pro" ? "pro" : "free"}`) },
-    { label: tSettings("role"), value: tApp(`roles.${role}`) },
-  ];
+  const appUrl = (process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000").replace(/^https?:\/\//, "");
+  const currency: Currency = (CURRENCIES as readonly string[]).includes(ctx.currency)
+    ? (ctx.currency as Currency)
+    : "USD";
 
   return (
     <>
-      <PageHeader title={tNav("settings")} />
-      <div className="p-4 sm:p-6">
-        <Card className="max-w-2xl">
-          <CardHeader>
-            <CardTitle>{tEmpty("title")}</CardTitle>
-            <CardDescription>{tEmpty("text")}</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <dl className="divide-y text-sm">
-              {rows.map((row) => (
-                <div key={row.label} className="grid gap-1 py-3 sm:grid-cols-3">
-                  <dt className="text-muted-foreground">{row.label}</dt>
-                  <dd className="font-medium sm:col-span-2">{row.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </CardContent>
-        </Card>
-      </div>
+      <WorkspaceSettingsForm
+        slug={ctx.slug}
+        canEdit={can(ctx.role, "workspace.settings")}
+        address={`${appUrl}/${locale}/app/${ctx.slug}`}
+        defaults={{ name: ctx.name, currency, logo: ctx.logo }}
+      />
+      {can(ctx.role, "workspace.delete") ? <DeleteWorkspaceCard slug={ctx.slug} name={ctx.name} /> : null}
     </>
   );
 }

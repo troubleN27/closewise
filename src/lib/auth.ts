@@ -3,6 +3,7 @@ import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { nextCookies } from "better-auth/next-js";
 import { organization } from "better-auth/plugins/organization";
+import { APIError } from "better-auth/api";
 import { db } from "@/db";
 import * as schema from "@/db/schema";
 import { toLocale } from "@/i18n/routing";
@@ -13,7 +14,9 @@ import {
   rateLimitStorage,
 } from "@/lib/auth-schema-options";
 import { CURRENCIES } from "@/lib/validations/workspace";
+import { imageSchema } from "@/lib/validations/settings";
 import { setupWorkspaceDefaults } from "@/server/workspace-setup";
+import { deleteSoloWorkspaces, listSharedOwnedWorkspaces } from "@/server/account-deletion";
 
 const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
 
@@ -52,6 +55,34 @@ export const auth = betterAuth({
       });
     },
   },
+  user: {
+    ...authDatabaseOptions.user,
+    deleteUser: {
+      enabled: true,
+      // PRD §6: blocked while the user is the owner of a workspace with other members.
+      beforeDelete: async (user) => {
+        const shared = await listSharedOwnedWorkspaces(user.id);
+        if (shared.length > 0) {
+          throw new APIError("BAD_REQUEST", { code: "OWNER_OF_SHARED_WORKSPACE", message: shared.join(", ") });
+        }
+        await deleteSoloWorkspaces(user.id);
+      },
+    },
+  },
+  databaseHooks: {
+    user: {
+      update: {
+        // Profile photos are small data URLs (SPEC: no file storage); reject anything else from clients.
+        before: async (data) => {
+          const image = (data as { image?: unknown }).image;
+          if (image != null && !imageSchema.safeParse(image).success) {
+            throw new APIError("BAD_REQUEST", { code: "IMAGE_INVALID" });
+          }
+          return { data };
+        },
+      },
+    },
+  },
   socialProviders: googleEnabled
     ? {
         google: {
@@ -77,6 +108,8 @@ export const auth = betterAuth({
     organization({
       creatorRole: "owner",
       invitationExpiresIn: 60 * 60 * 24 * 7,
+      cancelPendingInvitationsOnReInvite: true,
+      requireEmailVerificationOnInvitation: true,
       schema: organizationSchemaOptions,
       organizationHooks: {
         beforeCreateOrganization: async ({ organization }) => {
@@ -84,6 +117,13 @@ export const auth = betterAuth({
           if (currency && !(CURRENCIES as readonly string[]).includes(currency)) {
             throw new Error("Unsupported currency");
           }
+        },
+        // A workspace has exactly one owner (PRD §2): the role is never granted later.
+        beforeCreateInvitation: async ({ invitation }) => {
+          if (invitation.role === "owner") throw new APIError("FORBIDDEN", { code: "ROLE_NOT_ALLOWED" });
+        },
+        beforeUpdateMemberRole: async ({ newRole }) => {
+          if (newRole.split(",").includes("owner")) throw new APIError("FORBIDDEN", { code: "ROLE_NOT_ALLOWED" });
         },
         afterCreateOrganization: async ({ organization, user }) => {
           await setupWorkspaceDefaults({

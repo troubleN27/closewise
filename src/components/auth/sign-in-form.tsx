@@ -52,7 +52,7 @@ export function SignInForm({ googleEnabled, next }: { googleEnabled: boolean; ne
     setResending(true);
     const { error } = await authClient.sendVerificationEmail({
       email: unverifiedEmail,
-      callbackURL: `/${locale}/app`,
+      callbackURL: destination,
     });
     setResending(false);
     if (error) {

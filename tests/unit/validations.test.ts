@@ -1,6 +1,16 @@
 import { describe, expect, it } from "vitest";
 import { resetPasswordSchema, safeRedirectPath, signUpSchema } from "@/lib/validations/auth";
 import { createWorkspaceSchema, inviteSchema } from "@/lib/validations/workspace";
+import {
+  MAX_IMAGE_BYTES,
+  changePasswordSchema,
+  imageSchema,
+  inviteMemberSchema,
+  memberRoleSchema,
+  profileSchema,
+  workspaceSettingsSchema,
+} from "@/lib/validations/settings";
+import { invitationState } from "@/lib/invitations";
 
 describe("signUpSchema", () => {
   it("normalizes email and accepts valid input", () => {
@@ -70,5 +80,51 @@ describe("safeRedirectPath", () => {
 
   it("keeps query and hash of same-origin paths", () => {
     expect(safeRedirectPath("/en/app/acme/deals?view=list#top")).toBe("/en/app/acme/deals?view=list#top");
+  });
+});
+
+describe("settings schemas", () => {
+  const png = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==";
+
+  it("accepts small image data URLs and null", () => {
+    expect(imageSchema.safeParse(png).success).toBe(true);
+    expect(profileSchema.safeParse({ name: "Anna", image: null, locale: "ru" }).success).toBe(true);
+    expect(profileSchema.safeParse({ name: "Anna", locale: "en" }).success).toBe(true);
+  });
+
+  it("rejects other images, URLs and oversized data", () => {
+    expect(imageSchema.safeParse("data:image/svg+xml;base64,PHN2Zz4=").error?.issues[0].message).toBe("imageInvalid");
+    expect(imageSchema.safeParse("https://example.com/a.png").success).toBe(false);
+    const big = `data:image/webp;base64,${"A".repeat(Math.ceil((MAX_IMAGE_BYTES * 4) / 3) + 8)}`;
+    expect(imageSchema.safeParse(big).error?.issues.some((i) => i.message === "imageTooLarge")).toBe(true);
+  });
+
+  it("never allows the owner role in invitations or role changes", () => {
+    expect(inviteMemberSchema.safeParse({ email: "a@b.co", role: "owner" }).success).toBe(false);
+    expect(inviteMemberSchema.parse({ email: " A@B.co ", role: "admin" })).toEqual({ email: "a@b.co", role: "admin" });
+    expect(
+      memberRoleSchema.safeParse({ memberId: "7b0a3c1e-1d2f-4a5b-8c9d-0e1f2a3b4c5d", role: "owner" }).success,
+    ).toBe(false);
+  });
+
+  it("validates workspace settings", () => {
+    expect(workspaceSettingsSchema.safeParse({ name: "A", currency: "USD" }).error?.issues[0].message).toBe("nameMin");
+    expect(workspaceSettingsSchema.safeParse({ name: "Acme", currency: "JPY" }).success).toBe(false);
+  });
+
+  it("requires matching new passwords", () => {
+    const result = changePasswordSchema.safeParse({ currentPassword: "x", newPassword: "12345678", confirm: "1234567" });
+    expect(result.error?.issues[0].message).toBe("passwordMismatch");
+  });
+});
+
+describe("invitationState", () => {
+  const now = new Date("2026-11-30T12:00:00Z");
+  it("maps status and expiry", () => {
+    expect(invitationState("pending", new Date("2026-12-01T00:00:00Z"), now)).toBe("active");
+    expect(invitationState("pending", new Date("2026-11-30T11:59:59Z"), now)).toBe("expired");
+    expect(invitationState("accepted", new Date("2026-12-01T00:00:00Z"), now)).toBe("used");
+    expect(invitationState("canceled", new Date("2026-12-01T00:00:00Z"), now)).toBe("canceled");
+    expect(invitationState("rejected", new Date("2026-12-01T00:00:00Z"), now)).toBe("canceled");
   });
 });

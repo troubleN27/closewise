@@ -14,16 +14,24 @@ import { authClient } from "@/lib/auth-client";
 import { useAuthErrorMessage } from "@/lib/auth-errors";
 import { signUpSchema, type SignUpInput } from "@/lib/validations/auth";
 
-export function SignUpForm({ googleEnabled }: { googleEnabled: boolean }) {
+type SignUpFormProps = {
+  googleEnabled: boolean;
+  /** Where to land after email verification (e.g. back to an invitation). */
+  next?: string | null;
+  defaultEmail?: string;
+};
+
+export function SignUpForm({ googleEnabled, next = null, defaultEmail = "" }: SignUpFormProps) {
   const t = useTranslations("auth");
   const tCommon = useTranslations("common");
   const locale = useLocale();
   const router = useRouter();
   const errorMessage = useAuthErrorMessage();
+  const destination = next ?? `/${locale}/app`;
 
   const form = useForm<SignUpInput>({
     resolver: zodResolver(signUpSchema),
-    defaultValues: { name: "", email: "", password: "" },
+    defaultValues: { name: "", email: defaultEmail, password: "" },
   });
   const { errors, isSubmitting } = form.formState;
 
@@ -31,7 +39,7 @@ export function SignUpForm({ googleEnabled }: { googleEnabled: boolean }) {
     const { error } = await authClient.signUp.email({
       ...values,
       locale,
-      callbackURL: `/${locale}/app`,
+      callbackURL: destination,
     });
     if (error) {
       toast.error(errorMessage(error));
@@ -45,7 +53,7 @@ export function SignUpForm({ googleEnabled }: { googleEnabled: boolean }) {
       <FieldGroup>
         {googleEnabled ? (
           <>
-            <GoogleButton label={t("signUp.google")} callbackURL={`/${locale}/app`} />
+            <GoogleButton label={t("signUp.google")} callbackURL={destination} />
             <FieldSeparator>{tCommon("orDivider")}</FieldSeparator>
           </>
         ) : null}

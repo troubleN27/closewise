@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { toLocale } from "@/i18n/routing";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { PageHeader } from "@/components/app/page-header";
 import { getDefaultPipeline } from "@/server/pipelines";
+import { requireWorkspacePage } from "@/lib/access";
 import { requireSession } from "@/server/session";
-import { getUserWorkspace } from "@/server/workspaces";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/app/[workspace]/dashboard">): Promise<Metadata> {
   const t = await getTranslations({ locale: toLocale((await params).locale), namespace: "app.nav" });
@@ -20,15 +19,14 @@ export default async function DashboardPage({ params }: PageProps<"/[locale]/app
   setRequestLocale(locale);
 
   const session = await requireSession(locale);
-  const workspace = await getUserWorkspace(session.user.id, slug);
-  if (!workspace) notFound();
+  const workspace = await requireWorkspacePage(locale, slug);
 
   const [t, tApp, pipeline] = await Promise.all([
     getTranslations("app.dashboard"),
     getTranslations("app"),
-    getDefaultPipeline(workspace.id),
+    getDefaultPipeline(workspace.organizationId),
   ]);
-  const plan = workspace.plan === "pro" ? "pro" : "free";
+  const plan = workspace.plan;
 
   return (
     <>
