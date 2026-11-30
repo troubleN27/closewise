@@ -98,3 +98,13 @@ export async function getInvitationDetails(invitationId: string) {
   return row ? { ...row, role: toRole(row.role), state: invitationState(row.status, row.expiresAt) } : null;
 }
 
+/** Members as owner choices for CRM forms and filters. */
+export async function listMemberOptions(ctx: WorkspaceContext) {
+  const rows = await db
+    .select({ userId: member.userId, name: user.name })
+    .from(member)
+    .innerJoin(user, eq(member.userId, user.id))
+    .where(eq(member.organizationId, ctx.organizationId))
+    .orderBy(asc(user.name));
+  return rows;
+}

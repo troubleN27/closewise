@@ -1,7 +1,7 @@
 import "server-only";
 import { and, eq } from "drizzle-orm";
 import type { db } from "@/db";
-import { pipelines, stages } from "@/db/schema";
+import { companies, contacts, deals, pipelines, stages, tasks } from "@/db/schema";
 
 type Tx = Parameters<Parameters<typeof db.transaction>[0]>[0];
 
@@ -22,4 +22,20 @@ export async function reassignMemberRecords(
     .update(stages)
     .set({ createdBy: toUserId })
     .where(and(eq(stages.organizationId, organizationId), eq(stages.createdBy, fromUserId)));
+  await tx
+    .update(companies)
+    .set({ ownerId: toUserId })
+    .where(and(eq(companies.organizationId, organizationId), eq(companies.ownerId, fromUserId)));
+  await tx
+    .update(contacts)
+    .set({ ownerId: toUserId })
+    .where(and(eq(contacts.organizationId, organizationId), eq(contacts.ownerId, fromUserId)));
+  await tx
+    .update(deals)
+    .set({ ownerId: toUserId })
+    .where(and(eq(deals.organizationId, organizationId), eq(deals.ownerId, fromUserId)));
+  await tx
+    .update(tasks)
+    .set({ assigneeId: toUserId })
+    .where(and(eq(tasks.organizationId, organizationId), eq(tasks.assigneeId, fromUserId)));
 }

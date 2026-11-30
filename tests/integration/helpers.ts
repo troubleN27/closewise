@@ -2,7 +2,19 @@ import { randomUUID } from "node:crypto";
 import { and, eq, inArray } from "drizzle-orm";
 import { vi } from "vitest";
 import { db } from "@/db";
-import { invitation, member, organization, pipelines, stages, subscriptions, user } from "@/db/schema";
+import {
+  activities,
+  companies,
+  contacts,
+  invitation,
+  member,
+  notes,
+  organization,
+  pipelines,
+  stages,
+  subscriptions,
+  user,
+} from "@/db/schema";
 import { getSession } from "@/server/session";
 
 export type TestUser = { id: string; email: string; name: string };
@@ -117,4 +129,62 @@ export async function cleanup() {
   if (createdUsers.length > 0) {
     await db.delete(user).where(inArray(user.id, createdUsers.splice(0)));
   }
+}
+
+/** CRM fixtures written straight to the database (bypassing actions). */
+export async function insertCompany(organizationId: string, owner: TestUser, name = "Acme") {
+  const [row] = await db
+    .insert(companies)
+    .values({ organizationId, name, ownerId: owner.id, createdBy: owner.id })
+    .returning({ id: companies.id });
+  return row.id;
+}
+
+export async function insertContact(
+  organizationId: string,
+  owner: TestUser,
+  values: Partial<typeof contacts.$inferInsert> = {},
+) {
+  const [row] = await db
+    .insert(contacts)
+    .values({ organizationId, firstName: "Test", ownerId: owner.id, createdBy: owner.id, ...values })
+    .returning({ id: contacts.id });
+  return row.id;
+}
+
+export async function insertNote(
+  organizationId: string,
+  author: TestUser,
+  parent: { contactId?: string; companyId?: string },
+  body = "Note",
+) {
+  const [row] = await db
+    .insert(notes)
+    .values({ organizationId, body, authorId: author.id, createdBy: author.id, ...parent })
+    .returning({ id: notes.id });
+  return row.id;
+}
+
+export async function contactRow(id: string) {
+  const [row] = await db.select().from(contacts).where(eq(contacts.id, id));
+  return row ?? null;
+}
+
+export async function companyRow(id: string) {
+  const [row] = await db.select().from(companies).where(eq(companies.id, id));
+  return row ?? null;
+}
+
+export async function noteRow(id: string) {
+  const [row] = await db.select().from(notes).where(eq(notes.id, id));
+  return row ?? null;
+}
+
+export async function activityActions(entityId: string) {
+  const rows = await db
+    .select({ action: activities.action, meta: activities.meta })
+    .from(activities)
+    .where(eq(activities.entityId, entityId))
+    .orderBy(activities.createdAt);
+  return rows;
 }

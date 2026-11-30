@@ -128,7 +128,16 @@
     "imageInvalid": "PNG, JPG and WebP are supported",
     "imageTooLarge": "The image is too large",
     "reassignRequired": "Choose a member",
-    "confirmNameMismatch": "The name does not match"
+    "confirmNameMismatch": "The name does not match",
+    "firstNameRequired": "Enter a first name",
+    "valueTooLong": "This value is too long",
+    "phoneInvalid": "Enter a valid phone number",
+    "tagTooLong": "This tag is too long",
+    "tooManyTags": "Up to 20 tags",
+    "tagRequired": "Enter a tag",
+    "companyNameRequired": "Enter a name",
+    "websiteInvalid": "Enter a valid website address",
+    "noteRequired": "Write the note text"
   },
   "errors": {
     "generic": "Something went wrong. Please try again.",
@@ -161,7 +170,9 @@
     "EMAIL_VERIFICATION_REQUIRED_BEFORE_ACCEPTING_OR_REJECTING_INVITATION": "Please verify your email first",
     "YOU_ARE_NOT_ALLOWED_TO_INVITE_USERS_TO_THIS_ORGANIZATION": "You don’t have permission to invite",
     "YOU_ARE_NOT_ALLOWED_TO_INVITE_USER_WITH_THIS_ROLE": "This role can’t be assigned",
-    "INVITER_IS_NO_LONGER_A_MEMBER_OF_THE_ORGANIZATION": "The inviter is no longer a member of the workspace"
+    "INVITER_IS_NO_LONGER_A_MEMBER_OF_THE_ORGANIZATION": "The inviter is no longer a member of the workspace",
+    "INVALID_OWNER": "The owner must be a member of this workspace",
+    "INVALID_COMPANY": "Company not found"
   },
   "onboarding": {
     "title": "Let's set up your workspace",
@@ -372,6 +383,224 @@
       "title": "Workspace not found",
       "text": "It doesn't exist or you don't have access to it.",
       "back": "To my workspaces"
+    },
+    "table": {
+      "columns": "Columns",
+      "selectAll": "Select all on this page",
+      "selectRow": "Select row",
+      "sortBy": "Sort by {column}",
+      "range": "{from}–{to} of {total}",
+      "prev": "Previous",
+      "next": "Next",
+      "pagination": "Pages",
+      "selected": "{count} selected",
+      "clearSelection": "Clear selection",
+      "search": "Search",
+      "reset": "Reset",
+      "filters": "Filters",
+      "export": "Export CSV",
+      "createdFrom": "Created from",
+      "createdTo": "to",
+      "anyOwner": "All owners",
+      "noValue": "—",
+      "actions": "Actions",
+      "open": "Open",
+      "edit": "Edit",
+      "delete": "Delete",
+      "bulkAssign": "Change owner",
+      "bulkTag": "Add tag",
+      "bulkDelete": "Delete",
+      "assigned": "Owner changed: {count}",
+      "tagged": "Tag added: {count}",
+      "deleted": "Deleted: {count}",
+      "apply": "Apply",
+      "tagLabel": "Tag",
+      "ownerLabel": "New owner",
+      "notFoundTitle": "Nothing found",
+      "notFoundText": "Change the search or reset the filters.",
+      "createdToLabel": "Created to"
+    },
+    "contacts": {
+      "new": "New contact",
+      "createTitle": "New contact",
+      "editTitle": "Edit contact",
+      "sheetDescription": "Only the first name is required.",
+      "searchPlaceholder": "Name, email, phone…",
+      "anySource": "All sources",
+      "anyTag": "All tags",
+      "anyCompany": "All companies",
+      "created": "Contact added",
+      "saved": "Changes saved",
+      "deletedOne": "Contact deleted",
+      "back": "All contacts",
+      "empty": {
+        "title": "Add your first contact",
+        "text": "Keep contacts with their history, deals and tasks in one place."
+      },
+      "fields": {
+        "name": "Name",
+        "firstName": "First name",
+        "lastName": "Last name",
+        "email": "Email",
+        "phone": "Phone",
+        "position": "Job title",
+        "company": "Company",
+        "source": "Source",
+        "tags": "Tags",
+        "owner": "Owner",
+        "notes": "Note",
+        "createdAt": "Created"
+      },
+      "tagsHint": "Comma-separated, e.g. VIP, partner",
+      "sources": {
+        "website": "Website",
+        "referral": "Referral",
+        "ads": "Ads",
+        "cold": "Cold outreach",
+        "other": "Other"
+      },
+      "duplicate": {
+        "title": "A similar contact already exists",
+        "text": "{name} has the same {matchedBy, select, email {email} other {phone number}}.",
+        "open": "Open existing",
+        "createAnyway": "Create anyway",
+        "saveAnyway": "Save anyway"
+      },
+      "deleteMany": {
+        "title": "Delete the selected contacts?",
+        "text": "{count} contacts will be deleted. Their deals and tasks stay without the link; their notes are deleted. This can't be undone."
+      },
+      "deleteOne": {
+        "title": "Delete contact {name}?",
+        "text": "Deals and tasks stay without the link to this contact; notes are deleted. This can't be undone."
+      }
+    },
+    "companies": {
+      "new": "New company",
+      "createTitle": "New company",
+      "editTitle": "Edit company",
+      "sheetDescription": "Only the name is required.",
+      "searchPlaceholder": "Name, website, address…",
+      "industryPlaceholder": "Industry",
+      "anySize": "Any size",
+      "created": "Company added",
+      "saved": "Changes saved",
+      "deletedOne": "Company deleted",
+      "back": "All companies",
+      "employees": "People",
+      "noEmployees": "No contacts are linked to this company yet.",
+      "empty": {
+        "title": "Add your first company",
+        "text": "Companies bring together their people, deals and tasks."
+      },
+      "fields": {
+        "name": "Name",
+        "website": "Website",
+        "industry": "Industry",
+        "size": "Size",
+        "address": "Address",
+        "owner": "Owner",
+        "notes": "Note",
+        "contactCount": "Contacts",
+        "createdAt": "Created"
+      },
+      "sizes": {
+        "1-10": "1–10 employees",
+        "11-50": "11–50 employees",
+        "51-200": "51–200 employees",
+        "201-1000": "201–1,000 employees",
+        "1000+": "1,000+ employees"
+      },
+      "deleteMany": {
+        "title": "Delete the selected companies?",
+        "text": "{count} companies will be deleted. Contacts, deals and tasks stay without the link; notes are deleted. This can't be undone."
+      },
+      "deleteOne": {
+        "title": "Delete company {name}?",
+        "text": "Contacts, deals and tasks stay without the link to this company; notes are deleted. This can't be undone."
+      }
+    },
+    "picker": {
+      "companyPlaceholder": "Select a company",
+      "companySearch": "Find a company…",
+      "noCompany": "No company",
+      "noCompanies": "No companies found",
+      "createCompany": "Create “{name}”",
+      "ownerPlaceholder": "Select an owner",
+      "noOwner": "Unassigned",
+      "me": "{name} (you)",
+      "notSet": "Not set"
+    },
+    "card": {
+      "tabs": {
+        "overview": "Overview",
+        "deals": "Deals",
+        "tasks": "Tasks",
+        "notes": "Notes",
+        "activity": "Activity"
+      },
+      "details": "Details",
+      "noDeals": "No deals yet.",
+      "noTasks": "No tasks yet.",
+      "dealStatus": {
+        "open": "Open",
+        "won": "Won",
+        "lost": "Lost"
+      },
+      "due": "Due",
+      "noDue": "No due date",
+      "done": "Done",
+      "website": "Open website"
+    },
+    "notes": {
+      "placeholder": "Write a note…",
+      "add": "Add note",
+      "added": "Note added",
+      "saved": "Note saved",
+      "deleted": "Note deleted",
+      "edited": "edited",
+      "empty": "No notes yet.",
+      "unknownAuthor": "Former member",
+      "deleteTitle": "Delete this note?",
+      "deleteText": "This can't be undone.",
+      "actions": "Note actions"
+    },
+    "activity": {
+      "empty": "The history of changes will appear here.",
+      "unknownActor": "Former member",
+      "created": "created the record",
+      "updated": "updated details",
+      "note_added": "added a note",
+      "stage_changed": "moved the deal to another stage",
+      "won": "marked the deal as won",
+      "lost": "marked the deal as lost",
+      "reopened": "reopened the deal",
+      "task_completed": "completed a task",
+      "other": "made changes",
+      "entity": {
+        "contact": "Contact",
+        "company": "Company",
+        "deal": "Deal",
+        "task": "Task"
+      },
+      "tagAdded": "tag added",
+      "empty_value": "empty",
+      "fields": {
+        "firstName": "first name",
+        "lastName": "last name",
+        "email": "email",
+        "phone": "phone",
+        "position": "job title",
+        "company": "company",
+        "source": "source",
+        "tags": "tags",
+        "owner": "owner",
+        "name": "name",
+        "website": "website",
+        "industry": "industry",
+        "size": "size",
+        "address": "address"
+      }
     }
   },
   "notFound": {

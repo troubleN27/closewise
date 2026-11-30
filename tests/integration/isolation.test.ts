@@ -3,14 +3,36 @@ import { AccessError, requireWorkspace, requireWorkspacePage } from "@/lib/acces
 import { cancelInvitation, inviteMember, leaveWorkspace, removeMember, updateMemberRole } from "@/server/member-actions";
 import { listMembers, listPendingInvitations } from "@/server/members";
 import { deleteWorkspace, updateWorkspace } from "@/server/settings-actions";
+import { listActivityFeed } from "@/server/activities";
+import { assignCompanies, createCompany, deleteCompanies, updateCompany } from "@/server/company-actions";
+import { getCompany, listCompanies } from "@/server/companies";
+import {
+  assignContacts,
+  createContact,
+  deleteContacts,
+  findCompanyOptions,
+  tagContacts,
+  updateContact,
+} from "@/server/contact-actions";
+import { getContact, listContacts } from "@/server/contacts";
+import { contactsCsv } from "@/server/exports";
+import { addNote, deleteNote, updateNote } from "@/server/note-actions";
+import { listNotes } from "@/server/notes";
+import { parseCompanyFilters, parseContactFilters } from "@/lib/crm-filters";
 import {
   addMember,
   cleanup,
+  companyRow,
+  contactRow,
   createInvitation,
   createUser,
   createWorkspace,
+  insertCompany,
+  insertContact,
+  insertNote,
   invitationStatus,
   memberRole,
+  noteRow,
   signInAs,
   workspaceName,
   type TestUser,
@@ -31,6 +53,11 @@ describe("workspace isolation", () => {
   let memberBId: string;
   let invitationA: string;
   let invitationB: string;
+  let contactA: string;
+  let contactB: string;
+  let companyA: string;
+  let companyB: string;
+  let noteB: string;
 
   beforeAll(async () => {
     [ownerA, memberA, ownerB, memberB] = await Promise.all([
@@ -44,6 +71,15 @@ describe("workspace isolation", () => {
     memberBId = (await addMember(b.id, memberB, "member")).id;
     invitationA = (await createInvitation(a.id, ownerA, "guest-a@closewise.test")).id;
     invitationB = (await createInvitation(b.id, ownerB, "guest-b@closewise.test")).id;
+    [companyA, companyB] = await Promise.all([
+      insertCompany(a.id, ownerA, "Alpha Co"),
+      insertCompany(b.id, ownerB, "Beta Co"),
+    ]);
+    [contactA, contactB] = await Promise.all([
+      insertContact(a.id, ownerA, { firstName: "Alice", email: "same@closewise.test", tags: ["a"] }),
+      insertContact(b.id, ownerB, { firstName: "Bob", email: "same@closewise.test", companyId: companyB, tags: ["b"] }),
+    ]);
+    noteB = await insertNote(b.id, ownerB, { contactId: contactB }, "Secret");
   });
 
   afterAll(cleanup);
@@ -133,6 +169,87 @@ describe("workspace isolation", () => {
       expect(await updateWorkspace(a.slug, { name: "Nope", currency: "USD" })).toEqual({ ok: false, error: "UNAUTHORIZED" });
       expect(await cancelInvitation(a.slug, invitationA)).toEqual({ ok: false, error: "UNAUTHORIZED" });
       expect(await invitationStatus(invitationA)).toBe("pending");
+    });
+  });
+
+  describe("CRM records (contacts, companies, notes, activity)", () => {
+    it("server loads never return another workspace's records", async () => {
+      signInAs(ownerA);
+      const ctx = await requireWorkspace(a.slug);
+      expect(await getContact(ctx, contactB)).toBeNull();
+      expect(await getCompany(ctx, companyB)).toBeNull();
+      expect(await listNotes(ctx, "contact", contactB)).toEqual([]);
+      expect(await listActivityFeed(ctx, "contact", contactB)).toEqual([]);
+      expect((await listContacts(ctx, parseContactFilters({}))).rows.map((row) => row.id)).toEqual([contactA]);
+      expect((await listContacts(ctx, parseContactFilters({ company: companyB }))).rows).toEqual([]);
+      expect((await listCompanies(ctx, parseCompanyFilters({}))).rows.map((row) => row.id)).toEqual([companyA]);
+      const options = await findCompanyOptions(a.slug, "");
+      expect(options.ok && options.data.map((option) => option.id)).toEqual([companyA]);
+      expect(await findCompanyOptions(b.slug, "")).toEqual({ ok: false, error: "NOT_FOUND" });
+    });
+
+    it("duplicate checks look only inside the workspace", async () => {
+      signInAs(ownerA);
+      const result = await createContact(a.slug, { firstName: "Al", email: "SAME@closewise.test", tags: [] });
+      expect(result.ok && result.data.status === "duplicate" && result.data.duplicate.id).toBe(contactA);
+    });
+
+    it("cannot change, tag, reassign or delete another workspace's contacts and companies", async () => {
+      signInAs(ownerA);
+      const input = { firstName: "Hacked", tags: [] };
+      const notFound = { ok: false, error: "NOT_FOUND" };
+      expect(await updateContact(a.slug, contactB, input)).toEqual(notFound);
+      expect(await updateContact(b.slug, contactB, input)).toEqual(notFound);
+      expect(await updateCompany(a.slug, companyB, { name: "Hacked" })).toEqual(notFound);
+      expect(await deleteContacts(a.slug, [contactB])).toEqual(notFound);
+      expect(await deleteCompanies(a.slug, [companyB])).toEqual(notFound);
+      expect(await deleteContacts(b.slug, [contactB])).toEqual(notFound);
+      expect(await assignContacts(a.slug, { ids: [contactB], ownerId: ownerA.id })).toEqual(notFound);
+      expect(await assignCompanies(a.slug, { ids: [companyB], ownerId: ownerA.id })).toEqual(notFound);
+      expect(await tagContacts(a.slug, { ids: [contactB], tag: "pwned" })).toEqual({ ok: true, data: { count: 0 } });
+
+      expect(await contactRow(contactB)).toMatchObject({ firstName: "Bob", ownerId: ownerB.id, tags: ["b"] });
+      expect((await companyRow(companyB))?.name).toBe("Beta Co");
+    });
+
+    it("rejects related IDs (company, owner) from another workspace", async () => {
+      signInAs(ownerA);
+      const invalidCompany = { ok: false, error: "INVALID_COMPANY" };
+      const invalidOwner = { ok: false, error: "INVALID_OWNER" };
+      expect(await createContact(a.slug, { firstName: "X", companyId: companyB, tags: [] })).toEqual(invalidCompany);
+      expect(await createContact(a.slug, { firstName: "X", ownerId: ownerB.id, tags: [] })).toEqual(invalidOwner);
+      expect(await updateContact(a.slug, contactA, { firstName: "Alice", companyId: companyB, tags: [] })).toEqual(
+        invalidCompany,
+      );
+      expect(await createCompany(a.slug, { name: "X", ownerId: ownerB.id })).toEqual(invalidOwner);
+      expect(await assignContacts(a.slug, { ids: [contactA], ownerId: ownerB.id })).toEqual(invalidOwner);
+      expect((await contactRow(contactA))?.companyId).toBeNull();
+    });
+
+    it("cannot add, edit or delete notes of another workspace", async () => {
+      signInAs(ownerA);
+      const notFound = { ok: false, error: "NOT_FOUND" };
+      expect(await addNote(a.slug, { entityType: "contact", entityId: contactB, body: "x" })).toEqual(notFound);
+      expect(await addNote(a.slug, { entityType: "company", entityId: companyB, body: "x" })).toEqual(notFound);
+      expect(await updateNote(a.slug, { id: noteB, body: "Hacked" })).toEqual(notFound);
+      expect(await deleteNote(a.slug, noteB)).toEqual(notFound);
+      expect(await deleteNote(b.slug, noteB)).toEqual(notFound);
+      expect((await noteRow(noteB))?.body).toBe("Secret");
+    });
+
+    it("CSV export: another workspace is a 404, no session is a 401", async () => {
+      const request = () => new Request("http://localhost/en/app/x/contacts/export");
+      signInAs(ownerA);
+      expect((await contactsCsv(request(), { locale: "en", workspace: b.slug })).status).toBe(404);
+      signInAs(null);
+      expect((await contactsCsv(request(), { locale: "en", workspace: a.slug })).status).toBe(401);
+    });
+
+    it("rejects CRM actions without a session", async () => {
+      signInAs(null);
+      expect(await createContact(a.slug, { firstName: "X", tags: [] })).toEqual({ ok: false, error: "UNAUTHORIZED" });
+      expect(await deleteContacts(a.slug, [contactA])).toEqual({ ok: false, error: "UNAUTHORIZED" });
+      expect(await contactRow(contactA)).not.toBeNull();
     });
   });
 });
