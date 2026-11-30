@@ -133,9 +133,10 @@ export function DealCardBody({
   return (
     <article
       className={cn(
-        "grid gap-2 rounded-xl bg-surface-2 p-3 text-sm ring-1 ring-white/[0.06] transition-[box-shadow,transform,background-color] duration-200 hover:bg-surface-3 hover:ring-white/[0.12]",
+        "grid gap-2 rounded-xl bg-surface-2 p-3 text-sm ring-1 ring-white/[0.06] transition-[box-shadow,background-color] duration-200 hover:bg-surface-3 hover:ring-white/[0.12]",
         overlay &&
-          "-rotate-[1.5deg] cursor-grabbing bg-surface-3 shadow-[0_24px_50px_-18px_rgb(0_0_0/90%),0_0_0_1px_rgb(0_201_255/45%),0_0_30px_-8px_rgb(0_201_255/45%)]",
+          // No rotate/scale here: dnd-kit measures this node for keyboard moves.
+          "cursor-grabbing bg-surface-3 shadow-[0_24px_50px_-18px_rgb(0_0_0/90%),0_0_0_1px_rgb(0_201_255/45%),0_0_30px_-8px_rgb(0_201_255/45%)]",
       )}
     >
       <div className="flex items-start gap-1">
@@ -149,10 +150,10 @@ export function DealCardBody({
         </Link>
         {menu}
       </div>
-      <div className="flex items-center justify-between gap-2 pl-5">
+      <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 pl-5">
         <span className="text-[0.9375rem] font-bold tracking-[-0.01em] tabular-nums">{money(deal.amount, deal.currency)}</span>
         {deal.overdue ? (
-          <span className="inline-flex h-5 items-center gap-1 rounded-full border border-destructive/25 bg-destructive/10 px-2 text-[0.6875rem] font-medium text-destructive">
+          <span className="inline-flex h-5 shrink-0 items-center gap-1 rounded-full border border-destructive/25 bg-destructive/10 px-2 text-[0.6875rem] font-medium whitespace-nowrap text-destructive">
             <AlertCircleIcon className="size-3" aria-hidden />
             {t("overdueTask")}
           </span>
