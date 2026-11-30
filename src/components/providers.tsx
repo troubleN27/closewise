@@ -7,7 +7,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
   return (
     <TooltipProvider delayDuration={300}>
       {children}
-      <Toaster position="top-center" richColors closeButton />
+      <Toaster position="top-center" closeButton />
     </TooltipProvider>
   );
 }
