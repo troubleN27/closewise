@@ -33,8 +33,9 @@ import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrig
 import { Spinner } from "@/components/ui/spinner";
 import { FormField } from "@/components/auth/form-field";
 import { useRouter } from "@/i18n/navigation";
-import { useAuthErrorMessage } from "@/lib/auth-errors";
+import { useActionError } from "@/components/billing/upgrade-dialog";
 import type { ActionResult } from "@/lib/access";
+import { isPipelineLocked, type PlanId } from "@/lib/plans";
 import { pipelineNameSchema, stageSchema } from "@/lib/validations/deals";
 import {
   createPipeline,
@@ -50,12 +51,12 @@ import type { PipelineWithStages } from "@/server/pipelines";
 type Stage = PipelineWithStages["stages"][number];
 
 function useAction() {
-  const errorMessage = useAuthErrorMessage();
+  const showError = useActionError();
   const router = useRouter();
   return async <T,>(action: () => Promise<ActionResult<T>>, success: string) => {
     const result = await action();
     if (!result.ok) {
-      toast.error(errorMessage({ code: result.error }));
+      showError(result);
       return false;
     }
     toast.success(success);
@@ -65,7 +66,15 @@ function useAction() {
 }
 
 /** Pipeline and stage settings (SPEC §6.3, admins and the owner). */
-export function PipelinesSettings({ slug, pipelines }: { slug: string; pipelines: PipelineWithStages[] }) {
+export function PipelinesSettings({
+  slug,
+  pipelines,
+  plan,
+}: {
+  slug: string;
+  pipelines: PipelineWithStages[];
+  plan: PlanId;
+}) {
   const t = useTranslations("app.pipelines");
   const locale = useLocale();
   const run = useAction();
@@ -84,7 +93,13 @@ export function PipelinesSettings({ slug, pipelines }: { slug: string; pipelines
         </Button>
       </div>
       {pipelines.map((pipeline) => (
-        <PipelineCard key={pipeline.id} slug={slug} pipeline={pipeline} pipelines={pipelines} />
+        <PipelineCard
+          key={pipeline.id}
+          slug={slug}
+          pipeline={pipeline}
+          pipelines={pipelines}
+          locked={isPipelineLocked(plan, pipeline)}
+        />
       ))}
       <NameDialog
         open={creating}
@@ -97,11 +112,22 @@ export function PipelinesSettings({ slug, pipelines }: { slug: string; pipelines
   );
 }
 
-function PipelineCard({ slug, pipeline, pipelines }: { slug: string; pipeline: PipelineWithStages; pipelines: PipelineWithStages[] }) {
+function PipelineCard({
+  slug,
+  pipeline,
+  pipelines,
+  locked,
+}: {
+  slug: string;
+  pipeline: PipelineWithStages;
+  pipelines: PipelineWithStages[];
+  locked: boolean;
+}) {
+  const tBilling = useTranslations("app.billing");
   const t = useTranslations("app.pipelines");
   const tTable = useTranslations("app.table");
   const run = useAction();
-  const errorMessage = useAuthErrorMessage();
+  const showError = useActionError();
   const [stages, setStages] = useState(pipeline.stages);
   const [source, setSource] = useState(pipeline.stages);
   const [renaming, setRenaming] = useState(false);
@@ -127,7 +153,7 @@ function PipelineCard({ slug, pipeline, pipelines }: { slug: string; pipeline: P
     const result = await reorderStages(slug, { pipelineId: pipeline.id, ids: next.map((s) => s.id) });
     if (!result.ok) {
       setStages(before);
-      toast.error(errorMessage({ code: result.error }));
+      showError(result);
     }
   }
 
@@ -140,6 +166,11 @@ function PipelineCard({ slug, pipeline, pipelines }: { slug: string; pipeline: P
         <CardTitle className="mr-auto flex items-center gap-2">
           {pipeline.name}
           {pipeline.isDefault ? <Badge variant="secondary">{t("default")}</Badge> : null}
+          {locked ? (
+            <Badge variant="outline" title={tBilling("lockedPipeline")}>
+              {tBilling("lockedBadge")}
+            </Badge>
+          ) : null}
         </CardTitle>
         <Button variant="ghost" size="sm" onClick={() => setRenaming(true)}>
           <PencilIcon aria-hidden />

@@ -22,7 +22,7 @@ import { ConfirmDialog } from "@/components/crm/confirm-dialog";
 import { DealSheet, type DealDefaults, type EditableDeal } from "@/components/crm/deal-sheet";
 import type { MemberOption } from "@/components/crm/owner-select";
 import { useRouter } from "@/i18n/navigation";
-import { useAuthErrorMessage } from "@/lib/auth-errors";
+import { useActionError } from "@/components/billing/upgrade-dialog";
 import { LOST_REASONS, type LostReason } from "@/lib/crm-constants";
 import { deleteDeals, markDealLost, markDealWon, moveDeal, reopenDeal } from "@/server/deal-actions";
 import type { PipelineWithStages } from "@/server/pipelines";
@@ -36,12 +36,12 @@ type Common = {
 };
 
 function useRun() {
-  const errorMessage = useAuthErrorMessage();
+  const showError = useActionError();
   const router = useRouter();
   return async (action: () => Promise<{ ok: true } | { ok: false; error: string }>, success: string) => {
     const result = await action();
     if (!result.ok) {
-      toast.error(errorMessage({ code: result.error }));
+      showError(result);
       return false;
     }
     toast.success(success);
@@ -54,7 +54,7 @@ function useRun() {
 export function DealCardActions({ deal, canDelete, ...common }: Common & { deal: EditableDeal; canDelete: boolean }) {
   const t = useTranslations("app.deals");
   const tTable = useTranslations("app.table");
-  const errorMessage = useAuthErrorMessage();
+  const showError = useActionError();
   const router = useRouter();
   const [editing, setEditing] = useState(false);
   const [deleting, setDeleting] = useState(false);
@@ -62,7 +62,7 @@ export function DealCardActions({ deal, canDelete, ...common }: Common & { deal:
   async function remove() {
     const result = await deleteDeals(common.slug, [deal.id]);
     if (!result.ok) {
-      toast.error(errorMessage({ code: result.error }));
+      showError(result);
       return false;
     }
     toast.success(t("deletedOne"));

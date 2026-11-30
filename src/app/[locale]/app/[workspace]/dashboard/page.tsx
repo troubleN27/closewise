@@ -8,6 +8,7 @@ import { KeyMetrics, ProReports, StageTotals } from "@/components/dashboard/dash
 import { TimezoneSync } from "@/components/dashboard/timezone-sync";
 import { requireWorkspacePage } from "@/lib/access";
 import { parseDashboardFilters } from "@/lib/crm-filters";
+import { withSampleProReports } from "@/lib/dashboard-sample";
 import { TIME_ZONE_COOKIE, toTimeZone } from "@/lib/timezone";
 import { getDashboard, resolveDashboardScope } from "@/server/dashboard";
 
@@ -46,7 +47,7 @@ export default async function DashboardPage({ params, searchParams }: PageProps<
         />
         <KeyMetrics data={data} slug={ctx.slug} />
         <StageTotals data={data} isDefault={!scope.pipelineId && pipelines.length > 1} />
-        <ProReports data={data} />
+        {data.pro ? <ProReports data={data} /> : <ProReports data={withSampleProReports(data)} locked />}
       </div>
     </>
   );

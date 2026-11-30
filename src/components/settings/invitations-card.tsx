@@ -23,7 +23,7 @@ import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Spinner } from "@/components/ui/spinner";
 import { FormField } from "@/components/auth/form-field";
-import { useAuthErrorMessage } from "@/lib/auth-errors";
+import { useActionError } from "@/components/billing/upgrade-dialog";
 import { ASSIGNABLE_ROLES, type Role } from "@/lib/permissions";
 import { inviteMemberSchema, type InviteMemberInput } from "@/lib/validations/settings";
 import { cancelInvitation, inviteMember } from "@/server/member-actions";
@@ -73,14 +73,14 @@ function InvitationRow({ slug, invitation }: { slug: string; invitation: Invitat
   const tRoles = useTranslations("app.roles");
   const format = useFormatter();
   const router = useRouter();
-  const errorMessage = useAuthErrorMessage();
+  const showError = useActionError();
   const [isPending, startTransition] = useTransition();
 
   function onCancel() {
     startTransition(async () => {
       const result = await cancelInvitation(slug, invitation.id);
       if (!result.ok) {
-        toast.error(errorMessage({ code: result.error }));
+        showError(result);
         return;
       }
       toast.success(t("canceled"));
@@ -128,7 +128,7 @@ function InviteDialog({ slug }: { slug: string }) {
   const tRoles = useTranslations("app.roles");
   const tCommon = useTranslations("common");
   const router = useRouter();
-  const errorMessage = useAuthErrorMessage();
+  const showError = useActionError();
   const [open, setOpen] = useState(false);
 
   const form = useForm<InviteMemberInput>({
@@ -140,7 +140,7 @@ function InviteDialog({ slug }: { slug: string }) {
   async function onSubmit(values: InviteMemberInput) {
     const result = await inviteMember(slug, values);
     if (!result.ok) {
-      toast.error(errorMessage({ code: result.error }));
+      showError(result);
       return;
     }
     toast.success(t("sent", { email: values.email }), {

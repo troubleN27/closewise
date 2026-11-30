@@ -23,7 +23,7 @@ import { CompanyPicker, type CompanyOption } from "@/components/crm/company-pick
 import { OwnerSelect, type MemberOption } from "@/components/crm/owner-select";
 import { TextareaField } from "@/components/crm/textarea-field";
 import { Link, useRouter } from "@/i18n/navigation";
-import { useAuthErrorMessage } from "@/lib/auth-errors";
+import { useActionError } from "@/components/billing/upgrade-dialog";
 import { CONTACT_SOURCES } from "@/lib/crm-constants";
 import { contactSchema, type ContactData } from "@/lib/validations/crm";
 import { createContact, updateContact, type SaveContactResult } from "@/server/contact-actions";
@@ -103,7 +103,7 @@ function ContactForm({ slug, onOpenChange, contact, members, currentUserId, defa
   const tSources = useTranslations("app.contacts.sources");
   const tPicker = useTranslations("app.picker");
   const tCommon = useTranslations("common");
-  const errorMessage = useAuthErrorMessage();
+  const showError = useActionError();
   const router = useRouter();
 
   const [company, setCompany] = useState<CompanyOption | null>(
@@ -124,7 +124,7 @@ function ContactForm({ slug, onOpenChange, contact, members, currentUserId, defa
       ? await updateContact(slug, contact.id, data, { force })
       : await createContact(slug, data, { force });
     if (!result.ok) {
-      toast.error(errorMessage({ code: result.error }));
+      showError(result);
       return;
     }
     if (result.data.status === "duplicate") {

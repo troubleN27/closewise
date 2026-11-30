@@ -19,5 +19,5 @@ export default async function PipelinesSettingsPage({ params }: PageProps<"/[loc
   const ctx = await requireWorkspacePage(locale, slug);
   if (!can(ctx.role, "pipelines.manage")) notFound();
   const pipelines = await listPipelines(ctx);
-  return <PipelinesSettings slug={ctx.slug} pipelines={pipelines} />;
+  return <PipelinesSettings slug={ctx.slug} pipelines={pipelines} plan={ctx.plan} />;
 }

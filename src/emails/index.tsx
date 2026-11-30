@@ -78,3 +78,35 @@ export async function sendInvitationEmail(params: {
     ),
   });
 }
+
+type BillingEmail = { to: string; name: string; workspaceName: string; url: string; locale: Locale };
+type BillingEmailKind = "trialStarted" | "trialEnding" | "paymentFailed";
+
+/** Billing emails to the workspace owner (PRD §11): trial started, trial ending, payment problem. */
+async function sendBillingEmail(kind: BillingEmailKind, params: BillingEmail & { date?: string }) {
+  const t = await getTranslations({ locale: params.locale, namespace: "emails" });
+  const shared = await common(params.locale);
+  const values = { name: params.name, workspace: params.workspaceName, date: params.date ?? "" };
+  const text = (key: "subject" | "preview" | "heading" | "body" | "note" | "button") =>
+    t(`${kind}.${key}` as `trialStarted.${typeof key}`, values);
+  await sendMail({
+    to: params.to,
+    subject: text("subject"),
+    actionUrl: params.url,
+    template: (
+      <ActionEmail
+        lang={params.locale}
+        preview={text("preview")}
+        heading={text("heading")}
+        paragraphs={[text("body"), text("note")]}
+        buttonLabel={text("button")}
+        url={params.url}
+        {...shared}
+      />
+    ),
+  });
+}
+
+export const sendTrialStartedEmail = (params: BillingEmail & { date: string }) => sendBillingEmail("trialStarted", params);
+export const sendTrialEndingEmail = (params: BillingEmail & { date: string }) => sendBillingEmail("trialEnding", params);
+export const sendPaymentFailedEmail = (params: BillingEmail) => sendBillingEmail("paymentFailed", params);

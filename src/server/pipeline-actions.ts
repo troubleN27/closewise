@@ -9,6 +9,8 @@ import { locales } from "@/i18n/routing";
 import { ActionError, workspaceAction, type WorkspaceContext } from "@/lib/access";
 import { recordActivity } from "@/lib/activity";
 import { buildDefaultPipeline } from "@/lib/default-pipeline";
+import { assertLimit } from "@/lib/limits";
+import { isPipelineLocked } from "@/lib/plans";
 import { pipelineNameSchema, reorderSchema, stageSchema } from "@/lib/validations/deals";
 import { findStage, parseInput } from "@/server/crm-refs";
 import { moveDealsToStage } from "@/server/deal-positions";
@@ -29,13 +31,21 @@ async function findPipeline(ctx: WorkspaceContext, id: string) {
   return row;
 }
 
-const createPipelineSchema = pipelineNameSchema.extend({ locale: z.enum(locales) });
+/** A pipeline that can be changed on the current plan (on Free only the default one, SPEC §7.3). */
+async function findWritablePipeline(ctx: WorkspaceContext, id: string) {
+  const row = await findPipeline(ctx, id);
+  if (isPipelineLocked(ctx.plan, row)) throw new ActionError("PIPELINE_LOCKED");
+  return row;
+}
+
+const createPipelineSchema =pipelineNameSchema.extend({ locale: z.enum(locales) });
 
 /** New pipeline with the standard stages in the user's language. */
 export async function createPipeline(slug: string, input: unknown) {
   return workspaceAction(slug, { action: "pipelines.manage" }, async (ctx) => {
     const data = parseInput(createPipelineSchema, input);
     const template = buildDefaultPipeline(data.locale);
+    await assertLimit(ctx, "pipelines");
     const id = await db.transaction(async (tx) => {
       const [{ max }] = await tx
         .select({ max: sql<number | null>`max(${pipelines.position})` })
@@ -69,7 +79,7 @@ export async function renamePipeline(slug: string, id: unknown, input: unknown) 
   return workspaceAction(slug, { action: "pipelines.manage" }, async (ctx) => {
     const pipelineId = parseInput(z.uuid(), id);
     const data = parseInput(pipelineNameSchema, input);
-    await findPipeline(ctx, pipelineId);
+    await findWritablePipeline(ctx, pipelineId);
     await db
       .update(pipelines)
       .set({ name: data.name })
@@ -87,6 +97,8 @@ export async function deletePipeline(slug: string, id: unknown, targetStageId: u
     if (pipeline.isDefault) throw new ActionError("DEFAULT_PIPELINE");
     const target = await findStage(ctx, parseInput(z.uuid(), targetStageId));
     if (target.pipelineId === pipelineId) throw new ActionError("INVALID_STAGE");
+    // Deleting a view-only pipeline is allowed (it frees the limit); its deals may only go to an editable one.
+    await findWritablePipeline(ctx, target.pipelineId);
 
     await db.transaction(async (tx) => {
       const own = await tx
@@ -122,7 +134,7 @@ export async function createStage(slug: string, pipelineId: unknown, input: unkn
   return workspaceAction(slug, { action: "pipelines.manage" }, async (ctx) => {
     const id = parseInput(z.uuid(), pipelineId);
     const data = parseInput(stageSchema, input);
-    await findPipeline(ctx, id);
+    await findWritablePipeline(ctx, id);
     const stageId = await db.transaction(async (tx) => {
       const [{ count }] = await tx
         .select({ count: sql<number>`count(*)::int` })
@@ -155,7 +167,8 @@ export async function updateStage(slug: string, id: unknown, input: unknown) {
   return workspaceAction(slug, { action: "pipelines.manage" }, async (ctx) => {
     const stageId = parseInput(z.uuid(), id);
     const data = parseInput(stageSchema, input);
-    await findStage(ctx, stageId);
+    const stage = await findStage(ctx, stageId);
+    await findWritablePipeline(ctx, stage.pipelineId);
     await db
       .update(stages)
       .set({ name: data.name, probability: data.probability })
@@ -169,7 +182,7 @@ export async function updateStage(slug: string, id: unknown, input: unknown) {
 export async function reorderStages(slug: string, input: unknown) {
   return workspaceAction(slug, { action: "pipelines.manage" }, async (ctx) => {
     const data = parseInput(reorderSchema, input);
-    await findPipeline(ctx, data.pipelineId);
+    await findWritablePipeline(ctx, data.pipelineId);
     await db.transaction(async (tx) => {
       const current = await tx
         .select({ id: stages.id })
@@ -196,6 +209,7 @@ export async function deleteStage(slug: string, id: unknown, targetStageId: unkn
   return workspaceAction(slug, { action: "pipelines.manage" }, async (ctx) => {
     const stageId = parseInput(z.uuid(), id);
     const stage = await findStage(ctx, stageId);
+    await findWritablePipeline(ctx, stage.pipelineId);
     const target = await findStage(ctx, parseInput(z.uuid(), targetStageId), stage.pipelineId);
     if (target.id === stage.id) throw new ActionError("INVALID_STAGE");
 

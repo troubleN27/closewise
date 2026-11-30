@@ -55,6 +55,8 @@ export const subscriptions = pgTable(
     trialEnd: timestamp("trial_end", { withTimezone: true }),
     cancelAtPeriodEnd: boolean("cancel_at_period_end").notNull().default(false),
     pastDueSince: timestamp("past_due_since", { withTimezone: true }),
+    /** The workspace already had a Pro trial — Checkout grants the 14-day trial only once (SPEC §7.4). */
+    trialUsed: boolean("trial_used").notNull().default(false),
     ...timestamps,
   },
   (t) => [
@@ -62,6 +64,13 @@ export const subscriptions = pgTable(
     check("subscriptions_interval_check", sql`${t.interval} is null or ${t.interval} in ('month', 'year')`),
   ],
 );
+
+/** Processed Stripe webhook events — a repeated delivery is acknowledged without processing (SPEC §7.5). */
+export const stripeEvents = pgTable("stripe_events", {
+  id: text("id").primaryKey(),
+  type: text("type").notNull(),
+  processedAt: timestamp("processed_at", { withTimezone: true }).defaultNow().notNull(),
+});
 
 export const pipelines = pgTable(
   "pipelines",

@@ -34,7 +34,10 @@ export async function inviteMember(slug: string, input: unknown) {
       revalidateWorkspace();
       return { id: created.id, link: invitationLink(created.id) };
     } catch (error) {
-      if (error instanceof APIError) throw new ActionError(String(error.body?.code ?? "generic"));
+      if (error instanceof APIError) {
+        const code = String(error.body?.code ?? "generic");
+        throw new ActionError(code, code === "LIMIT_REACHED" ? { limit: "members" } : undefined);
+      }
       throw error;
     }
   });

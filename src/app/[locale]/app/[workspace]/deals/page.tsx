@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { EyeIcon } from "lucide-react";
+import { isPipelineLocked } from "@/lib/plans";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { toLocale } from "@/i18n/routing";
 import { PageHeader } from "@/components/app/page-header";
@@ -21,7 +23,12 @@ export default async function DealsPage({ params, searchParams }: PageProps<"/[l
   const ctx = await requireWorkspacePage(locale, slug);
   const filters = parseDealFilters(await searchParams);
 
-  const [t, pipelines, members] = await Promise.all([getTranslations("app.nav"), listPipelines(ctx), listMemberOptions(ctx)]);
+  const [t, tBilling, pipelines, members] = await Promise.all([
+    getTranslations("app.nav"),
+    getTranslations("app.billing"),
+    listPipelines(ctx),
+    listMemberOptions(ctx),
+  ]);
   const pipeline = pickPipeline(pipelines, filters.pipeline);
   if (!pipeline) throw new Error("Workspace has no pipeline");
 
@@ -35,6 +42,12 @@ export default async function DealsPage({ params, searchParams }: PageProps<"/[l
   return (
     <>
       <PageHeader title={t("deals")} />
+      {isPipelineLocked(ctx.plan, pipeline) ? (
+        <p role="status" className="flex items-center gap-2 border-b border-warning/30 bg-warning/10 px-4 py-2 text-sm sm:px-6">
+          <EyeIcon className="size-4 shrink-0 text-warning" aria-hidden />
+          {tBilling("lockedPipeline")}
+        </p>
+      ) : null}
       <DealsView
         slug={ctx.slug}
         locale={locale}

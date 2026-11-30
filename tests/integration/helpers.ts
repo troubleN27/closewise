@@ -83,6 +83,22 @@ export async function createInvitation(organizationId: string, inviter: TestUser
   return row;
 }
 
+/** Sets the stored Stripe state of a workspace (the effective plan follows SPEC §7.2). */
+export async function setSubscription(
+  organizationId: string,
+  values: Partial<typeof subscriptions.$inferInsert> & { status: string | null },
+) {
+  await db
+    .update(subscriptions)
+    .set({ plan: values.status === "trialing" || values.status === "active" ? "pro" : "free", ...values })
+    .where(eq(subscriptions.organizationId, organizationId));
+}
+
+export async function subscriptionRow(organizationId: string) {
+  const [row] = await db.select().from(subscriptions).where(eq(subscriptions.organizationId, organizationId));
+  return row ?? null;
+}
+
 /** Makes `getSession()` return this user (or no session for `null`). */
 export function signInAs(testUser: TestUser | null) {
   const session = testUser

@@ -45,6 +45,23 @@ const MIN_ROLE: Record<Action, Role> = {
   "workspace.delete": "owner",
 };
 
+/** Actions that change data — refused for a member in read-only mode (SPEC §7.3). */
+const WRITE_ACTIONS: ReadonlySet<Action> = new Set<Action>([
+  "record.create",
+  "record.edit",
+  "record.delete",
+  "note.manageOthers",
+  "task.deleteOthers",
+  "csv.import",
+  "pipelines.manage",
+  "members.manage",
+  "workspace.settings",
+]);
+
+export function isWriteAction(action: Action): boolean {
+  return WRITE_ACTIONS.has(action);
+}
+
 export function isRole(value: unknown): value is Role {
   return typeof value === "string" && (ROLES as readonly string[]).includes(value);
 }

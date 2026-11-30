@@ -5,6 +5,7 @@ import { Link } from "@/i18n/navigation";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { ProUpgradeButton } from "@/components/billing/upgrade-dialog";
 import { RevenueChart } from "@/components/dashboard/revenue-chart";
 import type { DashboardData } from "@/server/dashboard";
 import { cn } from "@/lib/utils";
@@ -126,9 +127,38 @@ export async function StageTotals({ data, isDefault }: { data: DashboardData; is
   );
 }
 
-/** Pro reports; open to every plan until billing arrives (Stage 6 gates them). */
-export async function ProReports({ data }: { data: DashboardData }) {
+/**
+ * Pro reports (SPEC §8). On Free `locked` is set: `data` holds fixed sample values, shown blurred
+ * and inert under an "Available in Pro" call to action.
+ */
+export async function ProReports({ data, locked = false }: { data: DashboardData; locked?: boolean }) {
   const t = await getTranslations("app.dashboard");
+  const reports = (
+    <div className="grid gap-4 lg:grid-cols-3">
+      <Card className="lg:col-span-2">
+        <CardHeader>
+          <CardTitle>{t("revenue.title")}</CardTitle>
+          <CardDescription>{t("revenue.description")}</CardDescription>
+        </CardHeader>
+        <CardContent className="grid gap-2">
+          {data.revenue.months.some((month) => month.amount > 0) ? (
+            <RevenueChart months={data.revenue.months} currency={data.currency} />
+          ) : (
+            <p className="text-sm text-muted-foreground">{t("revenue.empty")}</p>
+          )}
+          <OtherCurrency count={data.revenue.otherCurrency} />
+        </CardContent>
+      </Card>
+      <div className="grid gap-4">
+        <Forecast data={data} />
+        <Cycle data={data} />
+      </div>
+      <Conversion data={data} />
+      <LostReasons data={data} />
+      <Members data={data} />
+    </div>
+  );
+
   return (
     <section aria-labelledby="pro-reports" className="grid gap-4">
       <div className="flex flex-wrap items-center gap-2">
@@ -139,29 +169,23 @@ export async function ProReports({ data }: { data: DashboardData }) {
         <Badge variant="secondary">{t("pro.badge")}</Badge>
         <p className="w-full text-sm text-muted-foreground sm:w-auto">{t("pro.description")}</p>
       </div>
-      <div className="grid gap-4 lg:grid-cols-3">
-        <Card className="lg:col-span-2">
-          <CardHeader>
-            <CardTitle>{t("revenue.title")}</CardTitle>
-            <CardDescription>{t("revenue.description")}</CardDescription>
-          </CardHeader>
-          <CardContent className="grid gap-2">
-            {data.revenue.months.some((month) => month.amount > 0) ? (
-              <RevenueChart months={data.revenue.months} currency={data.currency} />
-            ) : (
-              <p className="text-sm text-muted-foreground">{t("revenue.empty")}</p>
-            )}
-            <OtherCurrency count={data.revenue.otherCurrency} />
-          </CardContent>
-        </Card>
-        <div className="grid gap-4">
-          <Forecast data={data} />
-          <Cycle data={data} />
+      {locked ? (
+        <div className="relative overflow-hidden rounded-xl">
+          <div aria-hidden inert className="pointer-events-none select-none blur-[6px] saturate-50">
+            {reports}
+          </div>
+          <div className="absolute inset-0 flex items-start justify-center bg-background/40 p-4 pt-16 sm:items-center sm:pt-4">
+            <div className="grid max-w-sm justify-items-center gap-3 rounded-xl border bg-card p-6 text-center shadow-lg">
+              <Badge variant="outline">{t("pro.sample")}</Badge>
+              <p className="text-base font-semibold">{t("pro.locked")}</p>
+              <p className="text-sm text-muted-foreground">{t("pro.lockedText")}</p>
+              <ProUpgradeButton label={t("pro.locked")} />
+            </div>
+          </div>
         </div>
-        <Conversion data={data} />
-        <LostReasons data={data} />
-        <Members data={data} />
-      </div>
+      ) : (
+        reports
+      )}
     </section>
   );
 }

@@ -7,6 +7,7 @@ import { contacts } from "@/db/schema";
 import { ActionError, workspaceAction } from "@/lib/access";
 import { deleteActivities, recordActivity } from "@/lib/activity";
 import { diffFields } from "@/lib/changes";
+import { assertLimit } from "@/lib/limits";
 import {
   bulkOwnerSchema,
   bulkTagSchema,
@@ -44,7 +45,11 @@ export async function createContact(slug: string, input: unknown, options?: unkn
   return workspaceAction(slug, { action: "record.create" }, async (ctx): Promise<SaveContactResult> => {
     const data = parseInput(contactSchema, input);
     const { force } = parseInput(saveOptions, options ?? {});
-    await Promise.all([assertCompany(ctx, data.companyId), assertMember(ctx, data.ownerId)]);
+    await Promise.all([
+      assertCompany(ctx, data.companyId),
+      assertMember(ctx, data.ownerId),
+      assertLimit(ctx, "contacts"),
+    ]);
 
     if (!force) {
       const duplicate = await findDuplicateContact(ctx, data);

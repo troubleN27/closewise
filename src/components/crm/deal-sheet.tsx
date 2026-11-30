@@ -16,7 +16,7 @@ import { ContactPicker, type ContactOption } from "@/components/crm/contact-pick
 import { OwnerSelect, type MemberOption } from "@/components/crm/owner-select";
 import { TextareaField } from "@/components/crm/textarea-field";
 import { useRouter } from "@/i18n/navigation";
-import { useAuthErrorMessage } from "@/lib/auth-errors";
+import { useActionError } from "@/components/billing/upgrade-dialog";
 import { CONTACT_SOURCES } from "@/lib/crm-constants";
 import { dealSchema, type DealData } from "@/lib/validations/deals";
 import { CURRENCIES } from "@/lib/validations/workspace";
@@ -132,7 +132,7 @@ function DealForm(props: Props) {
   const tPicker = useTranslations("app.picker");
   const tValidation = useTranslations("validation");
   const tCommon = useTranslations("common");
-  const errorMessage = useAuthErrorMessage();
+  const showError = useActionError();
   const router = useRouter();
 
   const [contact, setContact] = useState<ContactOption | { id: string; name: string } | null>(
@@ -161,7 +161,7 @@ function DealForm(props: Props) {
   async function save(data: DealData) {
     const result = deal ? await updateDeal(slug, deal.id, data) : await createDeal(slug, data);
     if (!result.ok) {
-      toast.error(errorMessage({ code: result.error }));
+      showError(result);
       return;
     }
     toast.success(deal ? t("saved") : t("created"));

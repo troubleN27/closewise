@@ -111,7 +111,7 @@ export async function setTaskCompleted(slug: string, id: unknown, completed: unk
 
 /** Members delete tasks they created or are assigned to; admins and the owner delete any. */
 export async function deleteTask(slug: string, id: unknown) {
-  return workspaceAction(slug, { action: "record.view" }, async (ctx) => {
+  return workspaceAction(slug, { action: "record.edit" }, async (ctx) => {
     const task = await findTask(ctx, parseInput(z.uuid(), id));
     if (!canDeleteTask(ctx.role, ctx.userId, task)) throw new ActionError("FORBIDDEN");
     await db.transaction(async (tx) => {

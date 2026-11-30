@@ -8,6 +8,7 @@ import { deals } from "@/db/schema";
 import { ActionError, workspaceAction, type WorkspaceContext } from "@/lib/access";
 import { deleteActivities, recordActivity } from "@/lib/activity";
 import { diffFields } from "@/lib/changes";
+import { assertLimit, assertPipelineWritable } from "@/lib/limits";
 import { bulkOwnerSchema, idsSchema } from "@/lib/validations/crm";
 import { dealSchema, lostSchema, moveDealSchema, type DealData } from "@/lib/validations/deals";
 import { searchContactOptions } from "@/server/contacts";
@@ -65,6 +66,7 @@ export async function createDeal(slug: string, input: unknown) {
   return workspaceAction(slug, { action: "record.create" }, async (ctx) => {
     const data = parseInput(dealSchema, input);
     const stage = await checkRefs(ctx, data);
+    await Promise.all([assertPipelineWritable(ctx, data.pipelineId), assertLimit(ctx, "openDeals")]);
     const id = await db.transaction(async (tx) => {
       const position = await endPosition(tx, ctx, stage.id);
       const [row] = await tx
@@ -96,6 +98,10 @@ export async function updateDeal(slug: string, id: unknown, input: unknown) {
     const data = parseInput(dealSchema, input);
     const current = await findDeal(ctx, dealId);
     const stage = await checkRefs(ctx, data);
+    await Promise.all([
+      assertPipelineWritable(ctx, current.pipelineId),
+      data.pipelineId !== current.pipelineId ? assertPipelineWritable(ctx, data.pipelineId) : null,
+    ]);
     const stageChanged = current.stageId !== stage.id;
     const changes = await readableChanges(
       ctx,
@@ -146,6 +152,7 @@ export async function moveDeal(slug: string, input: unknown) {
     const data = parseInput(moveDealSchema, input);
     const deal = await findDeal(ctx, data.dealId);
     if (deal.status !== "open") throw new ActionError("DEAL_CLOSED");
+    await assertPipelineWritable(ctx, deal.pipelineId);
     const stage = await findStage(ctx, data.stageId, deal.pipelineId);
     const fromStage = deal.stageId !== stage.id ? await findStage(ctx, deal.stageId).catch(() => null) : null;
 
@@ -180,6 +187,7 @@ export async function markDealWon(slug: string, id: unknown) {
   return workspaceAction(slug, { action: "record.edit" }, async (ctx) => {
     const deal = await findDeal(ctx, parseInput(z.uuid(), id));
     if (deal.status !== "open") throw new ActionError("DEAL_CLOSED");
+    await assertPipelineWritable(ctx, deal.pipelineId);
     await db.transaction(async (tx) => {
       await tx
         .update(deals)
@@ -202,6 +210,7 @@ export async function markDealLost(slug: string, id: unknown, input: unknown) {
     const deal = await findDeal(ctx, parseInput(z.uuid(), id));
     const data = parseInput(lostSchema, input);
     if (deal.status !== "open") throw new ActionError("DEAL_CLOSED");
+    await assertPipelineWritable(ctx, deal.pipelineId);
     await db.transaction(async (tx) => {
       await tx
         .update(deals)
@@ -224,6 +233,9 @@ export async function reopenDeal(slug: string, id: unknown) {
   return workspaceAction(slug, { action: "record.edit" }, async (ctx) => {
     const deal = await findDeal(ctx, parseInput(z.uuid(), id));
     if (deal.status === "open") throw new ActionError("DEAL_OPEN");
+    await assertPipelineWritable(ctx, deal.pipelineId);
+    // A reopened deal is an open deal again — it counts toward the Free limit (sample deals do not).
+    if (!deal.isSample) await assertLimit(ctx, "openDeals");
     await db.transaction(async (tx) => {
       const position = await endPosition(tx, ctx, deal.stageId);
       await tx

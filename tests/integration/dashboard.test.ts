@@ -15,6 +15,7 @@ import {
   insertTask,
   signInAs,
   type TestUser,
+  setSubscription,
 } from "./helpers";
 
 /** Fixed clock: 15 June 2026, 12:00 UTC; the period is June 2026. */
@@ -48,6 +49,8 @@ describe("dashboard calculations", () => {
     rep = await createUser("DashRep");
     outsider = await createUser("DashOutsider");
     ws = await createWorkspace("Dash", owner);
+    // Pro: these tests cover CRM behaviour, not plan limits (see limits.test.ts).
+    await setSubscription(ws.id, { status: "active" });
     await addMember(ws.id, rep, "member");
     foreign = await createWorkspace("DashForeign", outsider);
 

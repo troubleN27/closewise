@@ -1,5 +1,6 @@
 "use client";
 
+import { ImportButton, type ImportMode } from "@/components/crm/import-dialog";
 import { useCallback, useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Building2Icon, PlusIcon } from "lucide-react";
@@ -38,12 +39,13 @@ type Props = {
   members: MemberOption[];
   currentUserId: string;
   canDelete: boolean;
+  importMode: ImportMode;
 };
 
 const ALL = "__all__";
 
 export function CompaniesView(props: Props) {
-  const { slug, locale, rows, total, filters, filtered, hasAny, members, currentUserId, canDelete } = props;
+  const { slug, locale, rows, total, filters, filtered, hasAny, members, currentUserId, canDelete, importMode } = props;
   const t = useTranslations("app.companies");
   const tFields = useTranslations("app.companies.fields");
   const tSizes = useTranslations("app.companies.sizes");
@@ -114,10 +116,13 @@ export function CompaniesView(props: Props) {
           title={t("empty.title")}
           text={t("empty.text")}
           action={
-            <Button onClick={() => setCreating(true)}>
-              <PlusIcon aria-hidden />
-              {t("new")}
-            </Button>
+            <div className="flex flex-wrap justify-center gap-2">
+              <Button onClick={() => setCreating(true)}>
+                <PlusIcon aria-hidden />
+                {t("new")}
+              </Button>
+              <ImportButton slug={slug} entity="companies" mode={importMode} />
+            </div>
           }
         />
         <CompanySheet slug={slug} open={creating} onOpenChange={setCreating} members={members} currentUserId={currentUserId} />
@@ -143,6 +148,7 @@ export function CompaniesView(props: Props) {
               <div className="ml-auto flex gap-2">
                 <ColumnsMenu api={api} />
                 <ExportButton href={exportHref} />
+                <ImportButton slug={slug} entity="companies" mode={importMode} />
                 <Button onClick={() => setCreating(true)}>
                   <PlusIcon aria-hidden />
                   <span className="hidden sm:inline">{t("new")}</span>

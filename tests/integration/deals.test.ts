@@ -36,6 +36,7 @@ import {
   signInAs,
   taskRow,
   type TestUser,
+  setSubscription,
 } from "./helpers";
 
 type Workspace = Awaited<ReturnType<typeof createWorkspace>>;
@@ -68,6 +69,8 @@ describe("pipelines, deals and tasks", () => {
     admin = await createUser("DealAdmin");
     member = await createUser("DealMember");
     ws = await createWorkspace("Deals", owner);
+    // Pro: these tests cover CRM behaviour, not plan limits (see limits.test.ts).
+    await setSubscription(ws.id, { status: "active" });
     await addMember(ws.id, admin, "admin");
     await addMember(ws.id, member, "member");
     const pipelines = await listPipelines(await (signInAs(owner), requireWorkspace(ws.slug)));

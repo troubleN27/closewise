@@ -92,6 +92,9 @@ export async function getDashboard(ctx: WorkspaceContext, scope: DashboardScope)
   )}]::timestamptz[]`;
   const revenueStart = months.bounds[0];
   const revenueEnd = months.bounds[months.bounds.length - 1];
+  // Pro reports are computed only on Pro (SPEC §8): on Free the page shows a blurred sample instead.
+  const pro = ctx.limits.advancedReports;
+  const proOnly = <T,>(query: () => Promise<T[]>): Promise<T[]> => (pro ? query() : Promise.resolve([]));
 
   const [open, closed, taskCounts, byStage, revenueRows, revenueOther, lostRows, memberRows, forecastRow, cohort] =
     await Promise.all([
@@ -129,24 +132,24 @@ export async function getDashboard(ctx: WorkspaceContext, scope: DashboardScope)
         .from(deals)
         .where(and(...dealScope(scope.stagePipeline.id), isOpen))
         .groupBy(deals.stageId),
-      db
+      proOnly(() => db
         .select({
           bucket: sql`width_bucket(${deals.closedAt}, ${boundsArray})`.mapWith(Number),
           amount: sql`sum(${deals.amount})`.mapWith(Number),
         })
         .from(deals)
         .where(and(...dealScope(), isWon, inCurrency, gte(deals.closedAt, revenueStart), lt(deals.closedAt, revenueEnd)))
-        .groupBy(sql`1`),
-      db
+        .groupBy(sql`1`)),
+      proOnly(() => db
         .select({ count: count() })
         .from(deals)
-        .where(and(...dealScope(), isWon, otherCurrency, gte(deals.closedAt, revenueStart), lt(deals.closedAt, revenueEnd))),
-      db
+        .where(and(...dealScope(), isWon, otherCurrency, gte(deals.closedAt, revenueStart), lt(deals.closedAt, revenueEnd)))),
+      proOnly(() => db
         .select({ reason: deals.lostReason, count: count() })
         .from(deals)
         .where(and(...dealScope(), isLost, closedInPeriod))
-        .groupBy(deals.lostReason),
-      db
+        .groupBy(deals.lostReason)),
+      proOnly(() => db
         .select({
           ownerId: deals.ownerId,
           won: count(and(isWon, closedInPeriod)),
@@ -157,8 +160,8 @@ export async function getDashboard(ctx: WorkspaceContext, scope: DashboardScope)
         })
         .from(deals)
         .where(and(...dealScope()))
-        .groupBy(deals.ownerId),
-      db
+        .groupBy(deals.ownerId)),
+      proOnly(() => db
         .select({
           current: sql`coalesce(sum(${deals.amount} * ${stages.probability} / 100.0) filter (where ${inCurrency} and ${deals.expectedCloseDate} >= ${forecast[0].from} and ${deals.expectedCloseDate} < ${forecast[0].to}), 0)`.mapWith(Number),
           next: sql`coalesce(sum(${deals.amount} * ${stages.probability} / 100.0) filter (where ${inCurrency} and ${deals.expectedCloseDate} >= ${forecast[1].from} and ${deals.expectedCloseDate} < ${forecast[1].to}), 0)`.mapWith(Number),
@@ -166,8 +169,8 @@ export async function getDashboard(ctx: WorkspaceContext, scope: DashboardScope)
         })
         .from(deals)
         .innerJoin(stages, and(eq(stages.id, deals.stageId), eq(stages.organizationId, ctx.organizationId)))
-        .where(and(...dealScope(), isOpen)),
-      conversionCohort(ctx, scope, period.start, period.end),
+        .where(and(...dealScope(), isOpen))),
+      pro ? conversionCohort(ctx, scope, period.start, period.end) : Promise.resolve([]),
     ]);
 
   const stageTotals = new Map(byStage.map((row) => [row.stageId, row]));
@@ -175,6 +178,7 @@ export async function getDashboard(ctx: WorkspaceContext, scope: DashboardScope)
   const members = scope.ownerId ? scope.members.filter((member) => member.userId === scope.ownerId) : scope.members;
 
   return {
+    pro,
     currency: ctx.currency,
     open: { count: num(open[0]?.count), amount: num(open[0]?.amount), otherCurrency: num(open[0]?.other) },
     won: {

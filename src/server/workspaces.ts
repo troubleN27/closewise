@@ -1,5 +1,5 @@
 import "server-only";
-import { and, asc, eq, like, or } from "drizzle-orm";
+import { and, asc, count, eq, like, lt, ne, or } from "drizzle-orm";
 import { cache } from "react";
 import { db } from "@/db";
 import { member, organization, session as sessionTable, subscriptions } from "@/db/schema";
@@ -41,7 +41,10 @@ export const getUserWorkspace = cache(async (userId: string, slug: string) => {
       logo: organization.logo,
       currency: organization.currency,
       role: member.role,
-      plan: subscriptions.plan,
+      memberId: member.id,
+      memberCreatedAt: member.createdAt,
+      subscriptionStatus: subscriptions.status,
+      pastDueSince: subscriptions.pastDueSince,
     })
     .from(member)
     .innerJoin(organization, eq(member.organizationId, organization.id))
@@ -49,6 +52,24 @@ export const getUserWorkspace = cache(async (userId: string, slug: string) => {
     .where(and(eq(member.userId, userId), eq(organization.slug, slug)))
     .limit(1);
   return row ?? null;
+});
+
+/**
+ * 0-based place of a member among the workspace's non-owner members in join order
+ * (ties broken by id) — decides read-only seats after a downgrade (SPEC §7.3).
+ */
+export const getSeatIndex = cache(async (organizationId: string, memberId: string, joinedAt: Date) => {
+  const [row] = await db
+    .select({ value: count() })
+    .from(member)
+    .where(
+      and(
+        eq(member.organizationId, organizationId),
+        ne(member.role, "owner"),
+        or(lt(member.createdAt, joinedAt), and(eq(member.createdAt, joinedAt), lt(member.id, memberId))),
+      ),
+    );
+  return row?.value ?? 0;
 });
 
 /** Keeps Better Auth's active organization in sync with the workspace opened by URL. */

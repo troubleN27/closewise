@@ -69,7 +69,7 @@ export async function updateNote(slug: string, input: unknown) {
 }
 
 export async function deleteNote(slug: string, id: unknown) {
-  return workspaceAction(slug, { action: "record.view" }, async (ctx) => {
+  return workspaceAction(slug, { action: "record.edit" }, async (ctx) => {
     const noteId = parseInput(z.uuid(), id);
     await manageableNote(ctx, noteId);
     await db.delete(notes).where(and(eq(notes.organizationId, ctx.organizationId), eq(notes.id, noteId)));

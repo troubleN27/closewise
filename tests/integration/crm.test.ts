@@ -22,6 +22,7 @@ import {
   noteRow,
   signInAs,
   type TestUser,
+  setSubscription,
 } from "./helpers";
 
 function data<T>(result: { ok: true; data: T } | { ok: false; error: string }): T {
@@ -39,6 +40,8 @@ describe("contacts, companies, notes and activity", () => {
   beforeEach(async () => {
     [owner, admin, member] = await Promise.all([createUser("Owner"), createUser("Admin"), createUser("Member")]);
     ws = await createWorkspace("Delta", owner);
+    // Pro: these tests cover CRM behaviour, not plan limits (see limits.test.ts).
+    await setSubscription(ws.id, { status: "active" });
     await addMember(ws.id, admin, "admin");
     memberMemberId = (await addMember(ws.id, member, "member")).id;
   });

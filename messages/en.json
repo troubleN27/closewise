@@ -188,7 +188,14 @@
     "DEAL_CLOSED": "The deal is closed. Reopen it to change the stage.",
     "DEAL_OPEN": "The deal is already open",
     "DEFAULT_PIPELINE": "The main pipeline cannot be deleted",
-    "TOO_MANY_STAGES": "A pipeline can have up to 50 stages"
+    "TOO_MANY_STAGES": "A pipeline can have up to 50 stages",
+    "LIMIT_REACHED": "Free plan limit reached.",
+    "READ_ONLY": "You have read-only access in this workspace.",
+    "PIPELINE_LOCKED": "On the Free plan this pipeline is view-only.",
+    "PRO_REQUIRED": "Available on the Pro plan.",
+    "BILLING_UNAVAILABLE": "Billing is unavailable right now. Please try again later.",
+    "ALREADY_SUBSCRIBED": "This workspace already has a subscription — manage it in the Stripe customer portal.",
+    "NO_SUBSCRIPTION": "This workspace has no subscription yet."
   },
   "onboarding": {
     "title": "Let's set up your workspace",
@@ -297,7 +304,10 @@
       "pro": {
         "badge": "Pro",
         "title": "Advanced reports",
-        "description": "Revenue, conversion, forecast and team results."
+        "description": "Revenue, conversion, forecast and team results.",
+        "locked": "Available in Pro",
+        "lockedText": "Monthly revenue, conversion, forecast, loss reasons and team results come with Pro.",
+        "sample": "Sample report"
       },
       "revenue": {
         "title": "Revenue by month",
@@ -367,7 +377,8 @@
         "workspace": "Workspace",
         "members": "Members",
         "profile": "Profile",
-        "pipelines": "Pipelines"
+        "pipelines": "Pipelines",
+        "billing": "Plan & billing"
       },
       "image": {
         "upload": "Upload",
@@ -923,6 +934,132 @@
         "end": "Stage “{name}” moved to position {position}.",
         "cancel": "Moving the stage “{name}” cancelled."
       }
+    },
+    "billing": {
+      "title": "Plan & billing",
+      "description": "Your workspace plan, limit usage and subscription.",
+      "current": "Current plan",
+      "status": {
+        "free": "Free plan",
+        "trialing": "Trial",
+        "active": "Active",
+        "past_due": "Payment problem",
+        "unpaid": "Unpaid",
+        "canceled": "Canceled",
+        "incomplete": "Awaiting payment",
+        "incomplete_expired": "Payment not completed",
+        "paused": "Paused"
+      },
+      "trialEnds": "Trial until {date}. The first charge happens that day.",
+      "renews": "Next charge on {date}.",
+      "cancels": "The subscription is canceled and ends on {date}. The workspace then moves to Free.",
+      "pastDue": "The payment failed. Update your card by {date}, or the workspace moves to Free.",
+      "intervalLabel": "Billed: {interval}",
+      "usage": {
+        "title": "Usage",
+        "description": "Sample records are not counted; seats include pending invitations.",
+        "members": "Members",
+        "contacts": "Contacts",
+        "pipelines": "Pipelines",
+        "openDeals": "Open deals",
+        "of": "{used} of {limit}",
+        "unlimited": "{used} · unlimited"
+      },
+      "interval": {
+        "label": "Billing period",
+        "month": "Monthly",
+        "year": "Yearly",
+        "yearSave": "2 months free",
+        "perMonth": "${price} per month",
+        "perYear": "${price} per year"
+      },
+      "pro": {
+        "title": "Closewise Pro",
+        "members": "Up to 10 members",
+        "unlimited": "Unlimited contacts, pipelines and open deals",
+        "csv": "CSV import of contacts and companies",
+        "reports": "All dashboard reports and the forecast"
+      },
+      "upgradeButton": "Upgrade to Pro",
+      "trialNote": "14 days free, billed when the trial ends. Cancel any time.",
+      "noTrialNote": "The trial has already been used — you are billed right away.",
+      "manage": "Manage subscription",
+      "manageHint": "Change the billing period or card, cancel, and see invoices in the Stripe customer portal.",
+      "activating": "Activating your subscription…",
+      "activatingText": "Waiting for confirmation from Stripe — this page refreshes automatically.",
+      "activationSlow": "Confirmation is taking longer than usual. Refresh the page in a minute.",
+      "activated": "Pro is on. Limits are lifted.",
+      "checkoutCanceled": "Checkout canceled — your plan has not changed.",
+      "unavailable": "Billing is unavailable right now. Please try again later.",
+      "lockedPipeline": "On the Free plan this pipeline is view-only.",
+      "lockedBadge": "View only",
+      "upgrade": {
+        "limitTitle": "Free plan limit reached",
+        "featureTitle": "Available on Pro",
+        "limits": {
+          "members": "Free allows up to {count} members per workspace, including pending invitations.",
+          "contacts": "Free allows up to {count} contacts.",
+          "pipelines": "Free includes {count} pipeline.",
+          "openDeals": "Free allows up to {count} open deals at a time."
+        },
+        "features": {
+          "csvImport": "CSV import of contacts and companies is available on Pro.",
+          "advancedReports": "Advanced reports are available on Pro."
+        },
+        "ownerHint": "Upgrade to Pro on the Plan & billing page — limits are lifted as soon as you subscribe.",
+        "askOwner": "Ask the workspace owner to upgrade to Pro.",
+        "close": "Got it",
+        "upgrade": "Upgrade to Pro"
+      }
+    },
+    "banners": {
+      "trial": "Pro trial: {days, plural, one {# day} other {# days}} left.",
+      "trialAction": "Plan & billing",
+      "pastDue": "We couldn't charge your card for Pro. Update it to keep Pro features.",
+      "pastDueMember": "We couldn't charge the card for Pro. Let the workspace owner know.",
+      "updateCard": "Update card",
+      "readOnly": "Read-only mode: this workspace has more members than the Free plan allows. Ask the owner to upgrade to Pro or free up seats."
+    },
+    "import": {
+      "button": "Import",
+      "title": {
+        "contacts": "Import contacts from CSV",
+        "companies": "Import companies from CSV"
+      },
+      "description": "A CSV file up to 5 MB and {max} rows. The first row holds the column headers.",
+      "chooseFile": "Choose a CSV file",
+      "fileHint": "Columns are matched by their English or Russian headers — you can adjust them.",
+      "fileSummary": "{file}: {count, plural, one {# row} other {# rows}}",
+      "mapping": "Match columns",
+      "skipColumn": "Don't import",
+      "column": "Column {number}",
+      "preview": "Preview: first {count} rows",
+      "back": "Back",
+      "start": "Import {count, plural, one {# row} other {# rows}}",
+      "requiredMissing": "Choose a column for “{field}”.",
+      "progress": "Imported {done} of {total}…",
+      "invalidRow": "Invalid data",
+      "notImported": "Not imported: the import stopped",
+      "done": "Done",
+      "errors": {
+        "tooLarge": "The file is larger than 5 MB.",
+        "empty": "The file has no data rows.",
+        "tooManyRows": "The file has more than {max} rows. Split it into several files.",
+        "invalid": "The file could not be read as CSV."
+      },
+      "report": {
+        "created": "Created",
+        "duplicates": "Skipped as duplicates",
+        "failed": "With errors",
+        "companiesCreated": "New companies",
+        "errorsTitle": "Rows with errors",
+        "errorLine": "Row {line}: {reason}",
+        "download": "Download error file"
+      },
+      "errorFile": {
+        "line": "Row",
+        "reason": "Reason"
+      }
     }
   },
   "notFound": {
@@ -958,6 +1095,30 @@
       "body": "{inviter} invited you to work together in Closewise — with your team's shared clients, deals and tasks.",
       "expires": "The invitation is valid for 7 days.",
       "button": "Accept invitation"
+    },
+    "trialStarted": {
+      "subject": "Your Pro trial has started — {workspace}",
+      "preview": "14 days of Closewise Pro with no limits",
+      "heading": "{name}, Pro is on",
+      "body": "Your Closewise Pro trial has started in {workspace}: members, contacts, pipelines and deals beyond the Free limits, CSV import and all reports.",
+      "note": "The trial ends on {date}, when the first payment is charged. You can cancel any time on the Plan & billing page.",
+      "button": "Plan & billing"
+    },
+    "trialEnding": {
+      "subject": "Your Pro trial ends in 3 days — {workspace}",
+      "preview": "Check your payment method",
+      "heading": "{name}, your trial ends soon",
+      "body": "The Closewise Pro trial in {workspace} ends on {date}. After that, the selected billing period is charged.",
+      "note": "To cancel or change your card, open Plan & billing → Manage subscription.",
+      "button": "Manage subscription"
+    },
+    "paymentFailed": {
+      "subject": "Payment failed — {workspace}",
+      "preview": "Update your card to keep Pro",
+      "heading": "{name}, a payment failed",
+      "body": "We couldn't charge the Closewise Pro subscription of {workspace}. Stripe will retry automatically.",
+      "note": "Update your card within 7 days, or the workspace moves to Free. Your data is kept.",
+      "button": "Update card"
     }
   },
   "invitation": {

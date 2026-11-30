@@ -2,7 +2,10 @@ import { setRequestLocale } from "next-intl/server";
 import { toLocale } from "@/i18n/routing";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/app/app-sidebar";
-import { requireWorkspacePage } from "@/lib/access";
+import { BillingBanners } from "@/components/billing/billing-banners";
+import { UpgradeProvider } from "@/components/billing/upgrade-dialog";
+import { can, requireWorkspacePage } from "@/lib/access";
+import { getBillingState } from "@/server/billing";
 import { requireSession } from "@/server/session";
 import { listUserWorkspaces, syncActiveWorkspace } from "@/server/workspaces";
 
@@ -17,6 +20,7 @@ export default async function WorkspaceLayout({ children, params }: LayoutProps<
     requireWorkspacePage(locale, slug),
     listUserWorkspaces(session.user.id),
   ]);
+  const billing = await getBillingState(ctx.organizationId);
   const workspace = { id: ctx.organizationId, name: ctx.name, slug: ctx.slug, logo: ctx.logo, role: ctx.role, plan: ctx.plan };
 
   if (session.session.activeOrganizationId !== workspace.id) {
@@ -30,7 +34,12 @@ export default async function WorkspaceLayout({ children, params }: LayoutProps<
         workspaces={workspaces}
         user={{ name: session.user.name, email: session.user.email, image: session.user.image ?? null }}
       />
-      <SidebarInset>{children}</SidebarInset>
+      <SidebarInset>
+        <UpgradeProvider slug={ctx.slug} isOwner={can(ctx.role, "billing.manage")}>
+          <BillingBanners ctx={ctx} billing={billing} />
+          {children}
+        </UpgradeProvider>
+      </SidebarInset>
     </SidebarProvider>
   );
 }

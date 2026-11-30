@@ -16,6 +16,8 @@ import {
 import { CURRENCIES } from "@/lib/validations/workspace";
 import { imageSchema } from "@/lib/validations/settings";
 import { setupWorkspaceDefaults } from "@/server/workspace-setup";
+import { ActionError } from "@/lib/access";
+import { assertSeatForInvitation, assertSeatForMember, isMemberReadOnly } from "@/lib/limits";
 import { deleteSoloWorkspaces, listSharedOwnedWorkspaces } from "@/server/account-deletion";
 
 const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
@@ -28,6 +30,16 @@ function isProviderPhotoUrl(value: unknown) {
     return url.protocol === "https:" && url.hostname.endsWith(".googleusercontent.com");
   } catch {
     return false;
+  }
+}
+
+/** Re-throws an app ActionError (e.g. LIMIT_REACHED) as a Better Auth error with the same code. */
+async function asAuthError(fn: () => Promise<void>) {
+  try {
+    await fn();
+  } catch (error) {
+    if (error instanceof ActionError) throw new APIError("FORBIDDEN", { code: error.code, message: error.code });
+    throw error;
   }
 }
 
@@ -145,8 +157,16 @@ export const auth = betterAuth({
           throw new APIError("FORBIDDEN", { code: "FORBIDDEN" });
         },
         // A workspace has exactly one owner (PRD §2): the role is never granted later.
+        // Seats (SPEC §7.3) are checked here, so both the settings form and onboarding are covered.
         beforeCreateInvitation: async ({ invitation }) => {
           if (invitation.role === "owner") throw new APIError("FORBIDDEN", { code: "ROLE_NOT_ALLOWED" });
+          if (await isMemberReadOnly(invitation.organizationId, invitation.inviterId)) {
+            throw new APIError("FORBIDDEN", { code: "READ_ONLY" });
+          }
+          await asAuthError(() => assertSeatForInvitation(invitation.organizationId, invitation.email));
+        },
+        beforeAcceptInvitation: async ({ invitation }) => {
+          await asAuthError(() => assertSeatForMember(invitation.organizationId));
         },
         beforeUpdateMemberRole: async ({ newRole }) => {
           if (newRole.split(",").includes("owner")) throw new APIError("FORBIDDEN", { code: "ROLE_NOT_ALLOWED" });

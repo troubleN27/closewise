@@ -1,0 +1,153 @@
+import type { Metadata } from "next";
+import { cookies } from "next/headers";
+import { notFound } from "next/navigation";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { toLocale } from "@/i18n/routing";
+import { PortalButton, UpgradePanel } from "@/components/billing/billing-buttons";
+import { CheckoutStatus } from "@/components/billing/checkout-status";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { can, requireWorkspacePage } from "@/lib/access";
+import { getUsage } from "@/lib/limits";
+import { hasLiveSubscription, LIMIT_KINDS, PAST_DUE_GRACE_DAYS, PLANS } from "@/lib/plans";
+import { isStripeConfigured } from "@/lib/stripe";
+import { TIME_ZONE_COOKIE, toTimeZone } from "@/lib/timezone";
+import { cn } from "@/lib/utils";
+import { getBillingState } from "@/server/billing";
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/[locale]/app/[workspace]/settings/billing">): Promise<Metadata> {
+  const t = await getTranslations({ locale: toLocale((await params).locale), namespace: "app.settings.tabs" });
+  return { title: t("billing") };
+}
+
+/** "Plan & billing" (SPEC §7.6), owner only. */
+export default async function BillingPage({
+  params,
+  searchParams,
+}: PageProps<"/[locale]/app/[workspace]/settings/billing">) {
+  const { locale: rawLocale, workspace: slug } = await params;
+  const locale = toLocale(rawLocale);
+  setRequestLocale(locale);
+  const ctx = await requireWorkspacePage(locale, slug);
+  if (!can(ctx.role, "billing.manage")) notFound();
+
+  const t = await getTranslations("app.billing");
+  const [billing, usage, cookieStore, query] = await Promise.all([
+    getBillingState(ctx.organizationId),
+    getUsage(ctx.organizationId),
+    cookies(),
+    searchParams,
+  ]);
+  const timeZone = toTimeZone(cookieStore.get(TIME_ZONE_COOKIE)?.value);
+  const formatDate = (date: Date) => new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone }).format(date);
+
+  const checkout = query.checkout === "success" || query.checkout === "canceled" ? query.checkout : null;
+  const live = hasLiveSubscription(billing.status);
+  const isPro = ctx.plan === "pro";
+  const statusKey = (billing.status && live) || billing.status === "canceled" ? billing.status : "free";
+  const statusLabel = t.has(`status.${statusKey}` as "status.free") ? t(`status.${statusKey}` as "status.free") : statusKey;
+
+  let detail: string | null = null;
+  if (billing.status === "past_due" && billing.pastDueSince) {
+    detail = t("pastDue", { date: formatDate(new Date(billing.pastDueSince.getTime() + PAST_DUE_GRACE_DAYS * DAY_MS)) });
+  } else if (live && billing.cancelAtPeriodEnd && billing.currentPeriodEnd) {
+    detail = t("cancels", { date: formatDate(billing.currentPeriodEnd) });
+  } else if (billing.status === "trialing" && billing.trialEnd) {
+    detail = t("trialEnds", { date: formatDate(billing.trialEnd) });
+  } else if (billing.status === "active" && billing.currentPeriodEnd) {
+    detail = t("renews", { date: formatDate(billing.currentPeriodEnd) });
+  }
+
+  const limits = PLANS[ctx.plan];
+
+  return (
+    <>
+      {checkout ? <CheckoutStatus outcome={checkout} active={checkout === "success" ? live : false} /> : null}
+
+      <Card>
+        <CardHeader>
+          <CardTitle>{t("current")}</CardTitle>
+          <CardDescription>{t("description")}</CardDescription>
+        </CardHeader>
+        <CardContent className="grid gap-4">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-2xl font-semibold">{isPro ? "Pro" : "Free"}</span>
+            <Badge variant={billing.status === "past_due" ? "destructive" : "secondary"}>{statusLabel}</Badge>
+            {live && billing.interval ? (
+              <span className="text-sm text-muted-foreground">
+                {t("intervalLabel", { interval: t(`interval.${billing.interval}`) })}
+              </span>
+            ) : null}
+          </div>
+          {detail ? <p className="text-sm">{detail}</p> : null}
+          {billing.hasCustomer ? (
+            <div className="grid gap-2">
+              <PortalButton slug={ctx.slug} label={t("manage")} />
+              <p className="text-sm text-muted-foreground">{t("manageHint")}</p>
+            </div>
+          ) : null}
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>{t("usage.title")}</CardTitle>
+          <CardDescription>{t("usage.description")}</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <ul className="grid gap-4 sm:grid-cols-2">
+            {LIMIT_KINDS.map((kind) => {
+              const limit = limits[kind];
+              const used = usage[kind];
+              const finite = Number.isFinite(limit);
+              const ratio = finite ? Math.min(1, used / limit) : 0;
+              const over = finite && used >= limit;
+              return (
+                <li key={kind} className="grid gap-1.5">
+                  <div className="flex items-baseline justify-between gap-2 text-sm">
+                    <span className="font-medium">{t(`usage.${kind}`)}</span>
+                    <span className={cn("tabular-nums", over ? "text-warning" : "text-muted-foreground")}>
+                      {finite ? t("usage.of", { used, limit }) : t("usage.unlimited", { used })}
+                    </span>
+                  </div>
+                  <div
+                    role="progressbar"
+                    aria-label={t(`usage.${kind}`)}
+                    aria-valuemin={0}
+                    aria-valuemax={finite ? limit : undefined}
+                    aria-valuenow={used}
+                    className="h-2 overflow-hidden rounded-full bg-muted"
+                  >
+                    <div
+                      className={cn("h-full rounded-full", over ? "bg-warning" : "bg-primary")}
+                      style={{ width: `${finite ? Math.max(ratio * 100, used > 0 ? 4 : 0) : 100}%`, opacity: finite ? 1 : 0.25 }}
+                    />
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </CardContent>
+      </Card>
+
+      {!live ? (
+        <Card>
+          <CardHeader>
+            <CardTitle>{t("pro.title")}</CardTitle>
+          </CardHeader>
+          <CardContent>
+            {isStripeConfigured() ? (
+              <UpgradePanel slug={ctx.slug} trialAvailable={!billing.trialUsed} />
+            ) : (
+              <p className="text-sm text-muted-foreground">{t("unavailable")}</p>
+            )}
+          </CardContent>
+        </Card>
+      ) : null}
+    </>
+  );
+}

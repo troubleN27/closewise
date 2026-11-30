@@ -1,5 +1,6 @@
 "use client";
 
+import { ImportButton, type ImportMode } from "@/components/crm/import-dialog";
 import { useCallback, useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { PlusIcon, UsersIcon } from "lucide-react";
@@ -42,12 +43,13 @@ type Props = {
   companyFilter: CompanyOption | null;
   currentUserId: string;
   canDelete: boolean;
+  importMode: ImportMode;
 };
 
 const ALL = "__all__";
 
 export function ContactsView(props: Props) {
-  const { slug, locale, rows, total, filters, filtered, hasAny, members, tags, companyFilter, currentUserId, canDelete } = props;
+  const { slug, locale, rows, total, filters, filtered, hasAny, members, tags, companyFilter, currentUserId, canDelete, importMode } = props;
   const t = useTranslations("app.contacts");
   const tFields = useTranslations("app.contacts.fields");
   const tSources = useTranslations("app.contacts.sources");
@@ -136,10 +138,13 @@ export function ContactsView(props: Props) {
           title={t("empty.title")}
           text={t("empty.text")}
           action={
-            <Button onClick={() => setCreating(true)}>
-              <PlusIcon aria-hidden />
-              {t("new")}
-            </Button>
+            <div className="flex flex-wrap justify-center gap-2">
+              <Button onClick={() => setCreating(true)}>
+                <PlusIcon aria-hidden />
+                {t("new")}
+              </Button>
+              <ImportButton slug={slug} entity="contacts" mode={importMode} />
+            </div>
           }
         />
         <ContactSheet slug={slug} open={creating} onOpenChange={setCreating} members={members} currentUserId={currentUserId} />
@@ -165,6 +170,7 @@ export function ContactsView(props: Props) {
               <div className="ml-auto flex gap-2">
                 <ColumnsMenu api={api} />
                 <ExportButton href={exportHref} />
+                <ImportButton slug={slug} entity="contacts" mode={importMode} />
                 <Button onClick={() => setCreating(true)}>
                   <PlusIcon aria-hidden />
                   <span className="hidden sm:inline">{t("new")}</span>
