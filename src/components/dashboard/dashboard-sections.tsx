@@ -58,7 +58,7 @@ function Chip({ tone = "neutral", children }: { tone?: "neutral" | "success" | "
 
 const METRIC_CARD = "relative gap-3 overflow-hidden bg-card/85 [background-image:linear-gradient(160deg,rgb(255_255_255/4.5%),transparent_45%)]";
 
-const METRIC_VALUE = "truncate text-[1.75rem] leading-none font-bold tracking-[-0.03em] tabular-nums";
+const METRIC_VALUE = "text-[clamp(1.5rem,2.1vw,1.875rem)] leading-none font-bold tracking-[-0.03em] whitespace-nowrap tabular-nums";
 
 function MetricCard({
   title,
@@ -77,13 +77,15 @@ function MetricCard({
     <Card data-reveal="" className={METRIC_CARD}>
       <CardHeader>
         <CardDescription className="text-[0.8125rem] font-medium text-foreground/85">{title}</CardDescription>
+        {trend && trend.length > 1 ? (
+          <CardAction>
+            <Sparkline values={trend} className="-mt-1 h-10 w-24" />
+          </CardAction>
+        ) : null}
       </CardHeader>
-      <CardContent className="flex items-end justify-between gap-3">
-        <div className="grid min-w-0 gap-3">
-          <CountUp value={value} format={{ style: "currency", currency, maximumFractionDigits: 0 }} className={METRIC_VALUE} />
-          <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">{footer}</div>
-        </div>
-        {trend && trend.length > 1 ? <Sparkline values={trend} className="h-11 w-28 shrink-0" /> : null}
+      <CardContent className="grid gap-3">
+        <CountUp value={value} format={{ style: "currency", currency, maximumFractionDigits: 0 }} className={METRIC_VALUE} />
+        <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">{footer}</div>
       </CardContent>
     </Card>
   );

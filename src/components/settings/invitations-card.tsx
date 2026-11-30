@@ -55,7 +55,7 @@ export function InvitationsCard({ slug, invitations }: { slug: string; invitatio
       </CardHeader>
       <CardContent>
         {invitations.length === 0 ? (
-          <p className="rounded-lg border border-dashed p-4 text-center text-sm text-muted-foreground">{t("empty")}</p>
+          <p className="rounded-xl border border-dashed border-white/12 p-5 text-center text-sm text-muted-foreground">{t("empty")}</p>
         ) : (
           <ul className="divide-y">
             {invitations.map((item) => (
@@ -90,7 +90,7 @@ function InvitationRow({ slug, invitation }: { slug: string; invitation: Invitat
 
   return (
     <li className="flex flex-wrap items-center gap-3 py-3">
-      <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-muted" aria-hidden>
+      <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-white/[0.06] text-muted-foreground ring-1 ring-white/10" aria-hidden>
         <MailIcon className="size-4 text-muted-foreground" />
       </span>
       <div className="min-w-0 flex-1">

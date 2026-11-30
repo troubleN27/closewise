@@ -26,7 +26,8 @@ export function SettingsTabs({
   const base = `/app/${slug}/settings`;
 
   return (
-    <nav aria-label={t("label")} className="-mb-px flex gap-1 overflow-x-auto border-b px-4 sm:px-6">
+    <nav aria-label={t("label")} className="px-4 pt-5 sm:px-6 md:px-7">
+      <div className="flex w-fit max-w-full gap-0.5 overflow-x-auto rounded-full bg-surface-2 p-1 ring-1 ring-white/[0.07] [scrollbar-width:none]">
       {TABS.filter(
         (tab) => (tab.key !== "pipelines" || canManagePipelines) && (tab.key !== "billing" || canManageBilling),
       ).map((tab) => {
@@ -38,16 +39,15 @@ export function SettingsTabs({
             href={href}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "shrink-0 border-b-2 px-3 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-t-md",
-              active
-                ? "border-primary text-foreground"
-                : "border-transparent text-muted-foreground hover:text-foreground",
+              "shrink-0 rounded-full px-4 py-1.5 text-[0.8125rem] font-medium transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
+              active ? "bg-white/[0.1] text-foreground" : "text-muted-foreground hover:text-foreground",
             )}
           >
             {t(tab.key)}
           </Link>
         );
       })}
+      </div>
     </nav>
   );
 }

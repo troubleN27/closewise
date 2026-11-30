@@ -79,19 +79,21 @@ export function UpgradePanel({ slug, trialAvailable }: { slug: string; trialAvai
               aria-checked={active}
               onClick={() => setInterval(value)}
               className={cn(
-                "grid gap-0.5 rounded-lg border p-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                active ? "border-primary bg-primary/5" : "hover:bg-muted/60",
+                "grid gap-1 rounded-xl border p-3.5 text-left transition-[border-color,background-color,box-shadow] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                active
+                  ? "border-primary/60 bg-primary/[0.06] shadow-[0_12px_30px_-18px_rgb(0_201_255/70%)]"
+                  : "border-white/10 bg-surface-2 hover:border-white/20",
               )}
             >
               <span className="flex flex-wrap items-center justify-between gap-1 text-sm font-medium">
                 {t(`interval.${value}`)}
                 {value === "year" ? (
-                  <span className="rounded-full bg-success/15 px-2 py-0.5 text-xs font-medium text-success">
+                  <span className="rounded-full border border-success/25 bg-success/10 px-2 py-0.5 text-xs font-medium text-success">
                     {t("interval.yearSave")}
                   </span>
                 ) : null}
               </span>
-              <span className="text-lg font-semibold tabular-nums">
+              <span className="text-xl font-bold tracking-[-0.02em] tabular-nums">
                 {value === "month"
                   ? t("interval.perMonth", { price: PRO_PRICES.month })
                   : t("interval.perYear", { price: PRO_PRICES.year })}

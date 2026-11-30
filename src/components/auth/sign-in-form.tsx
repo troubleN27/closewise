@@ -64,7 +64,7 @@ export function SignInForm({ next }: { next: string | null }) {
     <form onSubmit={form.handleSubmit(onSubmit)} noValidate>
       <FieldGroup>
         {unverifiedEmail ? (
-          <div role="alert" className="rounded-lg border border-warning/40 bg-warning/10 p-3 text-sm">
+          <div role="alert" className="rounded-xl border border-warning/25 bg-warning/[0.07] p-3.5 text-sm">
             <p>{t("signIn.notVerified")}</p>
             <Button type="button" variant="link" className="h-auto px-0" onClick={resend} disabled={resending}>
               {resending ? <Spinner /> : null}
@@ -90,7 +90,7 @@ export function SignInForm({ next }: { next: string | null }) {
             error={errors.password}
             {...form.register("password")}
           />
-          <Link href="/forgot-password" className="justify-self-end text-sm text-primary hover:underline">
+          <Link href="/forgot-password" className="justify-self-end text-sm text-[#5fdcff] underline-offset-4 hover:underline">
             {t("signIn.forgot")}
           </Link>
         </div>

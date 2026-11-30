@@ -202,7 +202,7 @@ function PipelineCard({
           }}
         >
           <SortableContext items={stages.map((s) => s.id)} strategy={verticalListSortingStrategy}>
-            <ol className="divide-y rounded-lg border" aria-label={t("stagesOf", { name: pipeline.name })}>
+            <ol className="divide-y divide-white/[0.05] overflow-hidden rounded-xl bg-surface-2/60 ring-1 ring-white/[0.07]" aria-label={t("stagesOf", { name: pipeline.name })}>
               {stages.map((stage) => (
                 <StageRow key={stage.id} slug={slug} stage={stage} stages={stages} />
               ))}
@@ -259,7 +259,7 @@ function StageRow({ slug, stage, stages }: { slug: string; stage: Stage; stages:
         {...attributes}
         {...listeners}
         aria-label={t("dragStage", { name: stage.name })}
-        className="flex size-7 cursor-grab touch-none items-center justify-center rounded text-muted-foreground hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+        className="flex size-7 cursor-grab touch-none items-center justify-center rounded-md text-muted-foreground/70 hover:bg-white/[0.06] hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
       >
         <GripVerticalIcon className="size-4" aria-hidden />
       </button>

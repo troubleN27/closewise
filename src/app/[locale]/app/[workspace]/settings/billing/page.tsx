@@ -120,10 +120,10 @@ export default async function BillingPage({
                     aria-valuemin={0}
                     aria-valuemax={finite ? limit : undefined}
                     aria-valuenow={used}
-                    className="h-2 overflow-hidden rounded-full bg-muted"
+                    className="h-2 overflow-hidden rounded-full bg-white/[0.06]"
                   >
                     <div
-                      className={cn("h-full rounded-full", over ? "bg-warning" : "bg-primary")}
+                      className={cn("h-full origin-left animate-[cw-grow-x_0.9s_cubic-bezier(0.22,1,0.36,1)_both] rounded-full", over ? "bg-warning" : "brand-fill")}
                       style={{ width: `${finite ? Math.max(ratio * 100, used > 0 ? 4 : 0) : 100}%`, opacity: finite ? 1 : 0.25 }}
                     />
                   </div>

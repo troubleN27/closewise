@@ -47,7 +47,7 @@ export function ForgotPasswordForm() {
   if (sentTo) {
     return (
       <div className="grid gap-4 text-sm" role="status">
-        <MailCheckIcon className="size-8 text-primary" aria-hidden />
+        <MailCheckIcon className="size-8 text-[#7ff3c9] drop-shadow-[0_0_14px_rgb(0_201_255/60%)]" aria-hidden />
         <p className="font-medium">{t("forgot.sentTitle")}</p>
         <p className="text-muted-foreground">{t("forgot.sentText", { email: sentTo })}</p>
       </div>

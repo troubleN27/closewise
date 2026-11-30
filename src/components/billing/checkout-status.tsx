@@ -34,7 +34,7 @@ export function CheckoutStatus({ outcome, active }: { outcome: "success" | "canc
 
   if (outcome === "canceled") {
     return (
-      <p role="status" className="flex items-center gap-2 rounded-lg border bg-muted/40 p-3 text-sm">
+      <p role="status" className="flex items-center gap-2 rounded-xl bg-surface-2 p-3.5 text-sm ring-1 ring-white/[0.07]">
         <InfoIcon className="size-4 shrink-0 text-muted-foreground" aria-hidden />
         {t("checkoutCanceled")}
       </p>
@@ -42,14 +42,14 @@ export function CheckoutStatus({ outcome, active }: { outcome: "success" | "canc
   }
   if (active) {
     return (
-      <p role="status" className="flex items-center gap-2 rounded-lg border border-success/30 bg-success/10 p-3 text-sm">
+      <p role="status" className="flex items-center gap-2 rounded-xl border border-success/25 bg-success/[0.07] p-3.5 text-sm">
         <CircleCheckIcon className="size-4 shrink-0 text-success" aria-hidden />
         {t("activated")}
       </p>
     );
   }
   return (
-    <div role="status" aria-live="polite" className="flex items-start gap-3 rounded-lg border border-primary/30 bg-primary/5 p-3 text-sm">
+    <div role="status" aria-live="polite" className="flex items-start gap-3 rounded-xl border border-primary/25 bg-primary/[0.05] p-3.5 text-sm">
       {timedOut ? (
         <InfoIcon className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden />
       ) : (
