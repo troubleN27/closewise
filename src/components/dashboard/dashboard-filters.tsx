@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Segmented } from "@/components/ui/segmented";
 import { Spinner } from "@/components/ui/spinner";
 import { OwnerSelect, type MemberOption } from "@/components/crm/owner-select";
 import { useListQuery } from "@/components/crm/use-list-query";
@@ -25,21 +26,17 @@ export function DashboardFilters({ period, pipelineId, ownerId, pipelines, membe
 
   return (
     <div role="group" aria-label={t("label")} className="flex flex-wrap items-center gap-2">
-      <Select value={period} onValueChange={(value) => setQuery({ period: value === "this_month" ? null : value })}>
-        <SelectTrigger className="w-full sm:w-48" aria-label={t("period")}>
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent>
-          {DASHBOARD_PERIODS.map((value) => (
-            <SelectItem key={value} value={value}>
-              {t(`periods.${value}`)}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
+      <Segmented
+        aria-label={t("period")}
+        value={period}
+        options={DASHBOARD_PERIODS.map((value) => ({ value, label: t(`periods.${value}`) }))}
+        onChange={(value) => setQuery({ period: value === "this_month" ? null : value })}
+        className="w-full sm:w-auto"
+      />
+      <div className="flex w-full flex-wrap items-center gap-2 sm:ml-auto sm:w-auto">
       {pipelines.length > 1 ? (
         <Select value={pipelineId ?? ALL} onValueChange={(value) => setQuery({ pipeline: value === ALL ? null : value })}>
-          <SelectTrigger className="w-full sm:w-48" aria-label={t("pipeline")}>
+          <SelectTrigger className="w-full rounded-full sm:w-48" aria-label={t("pipeline")}>
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -58,10 +55,11 @@ export function DashboardFilters({ period, pipelineId, ownerId, pipelines, membe
         value={ownerId ?? null}
         onChange={(value) => setQuery({ owner: value })}
         emptyLabel={t("allOwners")}
-        className="w-full sm:w-52"
+        className="w-full rounded-full sm:w-52"
         aria-label={t("owner")}
       />
       {pending ? <Spinner className="text-muted-foreground" /> : null}
+      </div>
     </div>
   );
 }

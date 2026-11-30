@@ -1,6 +1,6 @@
 "use client";
 
-import { SparklesIcon } from "lucide-react";
+import { CrownIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { createContext, useCallback, useContext, useMemo, useState } from "react";
 import { toast } from "sonner";
@@ -48,7 +48,7 @@ export function UpgradeProvider({
         <DialogContent>
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              <SparklesIcon className="size-5 text-primary" aria-hidden />
+              <CrownIcon className="size-5 text-[#92fe9d]" aria-hidden />
               {isLimit ? t("limitTitle") : t("featureTitle")}
             </DialogTitle>
             <DialogDescription>
@@ -112,7 +112,7 @@ export function ProUpgradeButton({ label, reason = "advancedReports" }: { label:
   const openUpgrade = useUpgrade();
   return (
     <Button onClick={() => openUpgrade(reason)}>
-      <SparklesIcon aria-hidden />
+      <CrownIcon aria-hidden />
       {label}
     </Button>
   );

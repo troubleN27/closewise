@@ -6,6 +6,7 @@ import { PageHeader } from "@/components/app/page-header";
 import { DashboardFilters } from "@/components/dashboard/dashboard-filters";
 import { KeyMetrics, ProReports, StageTotals } from "@/components/dashboard/dashboard-sections";
 import { TimezoneSync } from "@/components/dashboard/timezone-sync";
+import { Reveal } from "@/components/motion/reveal";
 import { requireWorkspacePage } from "@/lib/access";
 import { parseDashboardFilters } from "@/lib/crm-filters";
 import { withSampleProReports } from "@/lib/dashboard-sample";
@@ -36,7 +37,7 @@ export default async function DashboardPage({ params, searchParams }: PageProps<
     <>
       <TimezoneSync serverTimeZone={timeZone} />
       <PageHeader title={t("title")} />
-      <div className="grid gap-6 p-4 sm:p-6">
+      <div className="grid gap-5 p-4 sm:p-6 md:gap-6 md:px-7">
         <DashboardFilters
           period={scope.period}
           pipelineId={scope.pipelineId}
@@ -46,8 +47,12 @@ export default async function DashboardPage({ params, searchParams }: PageProps<
           currentUserId={ctx.userId}
         />
         <KeyMetrics data={data} slug={ctx.slug} />
-        <StageTotals data={data} isDefault={!scope.pipelineId && pipelines.length > 1} />
-        {data.pro ? <ProReports data={data} /> : <ProReports data={withSampleProReports(data)} locked />}
+        <Reveal delay={0.15}>
+          <StageTotals data={data} isDefault={!scope.pipelineId && pipelines.length > 1} />
+        </Reveal>
+        <Reveal onScroll>
+          {data.pro ? <ProReports data={data} /> : <ProReports data={withSampleProReports(data)} locked />}
+        </Reveal>
       </div>
     </>
   );

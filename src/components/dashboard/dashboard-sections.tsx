@@ -1,12 +1,15 @@
 import type { ReactNode } from "react";
 import { getFormatter, getTranslations } from "next-intl/server";
-import { ArrowRightIcon, SparklesIcon } from "lucide-react";
+import { ArrowRightIcon, CrownIcon } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { ProUpgradeButton } from "@/components/billing/upgrade-dialog";
 import { RevenueChart } from "@/components/dashboard/revenue-chart";
+import { Sparkline } from "@/components/dashboard/sparkline";
+import { CountUp } from "@/components/motion/count-up";
+import { Reveal } from "@/components/motion/reveal";
 import type { DashboardData } from "@/server/dashboard";
 import { cn } from "@/lib/utils";
 
@@ -25,76 +28,144 @@ async function OtherCurrency({ count }: { count: number }) {
   return <p className="text-xs text-muted-foreground">{t("otherCurrency", { count })}</p>;
 }
 
-function Bar({ value, max, className }: { value: number; max: number; className?: string }) {
+function Bar({ value, max, className, index = 0 }: { value: number; max: number; className?: string; index?: number }) {
   const width = max > 0 ? Math.max((value / max) * 100, value > 0 ? 2 : 0) : 0;
   return (
-    <div className="h-2 w-full overflow-hidden rounded-full bg-muted" aria-hidden>
-      <div className={cn("h-full rounded-full bg-brand", className)} style={{ width: `${width}%` }} />
+    <div className="h-2 w-full overflow-hidden rounded-full bg-white/[0.06]" aria-hidden>
+      <div
+        className={cn("brand-fill h-full origin-left animate-[cw-grow-x_0.9s_cubic-bezier(0.22,1,0.36,1)_both] rounded-full", className)}
+        style={{ width: `${width}%`, animationDelay: `${index * 70}ms` }}
+      />
     </div>
   );
 }
 
-function Metric({ title, value, hint, children }: { title: string; value: string; hint?: string; children?: ReactNode }) {
+/** Small rounded counter next to a metric (reference: the "▲ 4.8%" chip). */
+function Chip({ tone = "neutral", children }: { tone?: "neutral" | "success" | "danger"; children: ReactNode }) {
   return (
-    <Card size="sm">
+    <span
+      className={cn(
+        "inline-flex h-6 items-center rounded-full border px-2.5 text-xs font-medium tabular-nums",
+        tone === "success" && "border-success/25 bg-success/10 text-success",
+        tone === "danger" && "border-destructive/25 bg-destructive/10 text-destructive",
+        tone === "neutral" && "border-white/[0.08] bg-white/[0.05] text-foreground/80",
+      )}
+    >
+      {children}
+    </span>
+  );
+}
+
+const METRIC_CARD = "relative gap-3 overflow-hidden bg-card/85 [background-image:linear-gradient(160deg,rgb(255_255_255/4.5%),transparent_45%)]";
+
+const METRIC_VALUE = "truncate text-[1.75rem] leading-none font-bold tracking-[-0.03em] tabular-nums";
+
+function MetricCard({
+  title,
+  value,
+  currency,
+  footer,
+  trend,
+}: {
+  title: string;
+  value: number;
+  currency: string;
+  footer: ReactNode;
+  trend?: number[];
+}) {
+  return (
+    <Card data-reveal="" className={METRIC_CARD}>
       <CardHeader>
-        <CardDescription>{title}</CardDescription>
-        <CardTitle className="text-2xl font-semibold tabular-nums">{value}</CardTitle>
+        <CardDescription className="text-[0.8125rem] font-medium text-foreground/85">{title}</CardDescription>
       </CardHeader>
-      <CardContent className="grid gap-1">
-        {hint ? <p className="text-sm text-muted-foreground">{hint}</p> : null}
-        {children}
+      <CardContent className="flex items-end justify-between gap-3">
+        <div className="grid min-w-0 gap-3">
+          <CountUp value={value} format={{ style: "currency", currency, maximumFractionDigits: 0 }} className={METRIC_VALUE} />
+          <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">{footer}</div>
+        </div>
+        {trend && trend.length > 1 ? <Sparkline values={trend} className="h-11 w-28 shrink-0" /> : null}
       </CardContent>
     </Card>
   );
 }
 
 export async function KeyMetrics({ data, slug }: Props) {
-  const [t, money] = await Promise.all([getTranslations("app.dashboard"), moneyFormatter(data.currency)]);
+  const t = await getTranslations("app.dashboard");
+  const stageTrend = data.stages.rows.map((row) => row.amount);
+  const revenueTrend =
+    data.pro && data.revenue.months.some((month) => month.amount > 0) ? data.revenue.months.map((month) => month.amount) : undefined;
   return (
-    <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-      <Metric title={t("open.title")} value={money(data.open.amount)} hint={t("open.count", { count: data.open.count })}>
-        <OtherCurrency count={data.open.otherCurrency} />
-      </Metric>
-      <Metric title={t("won.title")} value={money(data.won.amount)} hint={t("won.count", { count: data.won.count })}>
-        <OtherCurrency count={data.won.otherCurrency} />
-      </Metric>
-      <Card size="sm" className="sm:col-span-2 xl:col-span-1">
+    <Reveal stagger={0.08} className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      <MetricCard
+        title={t("open.title")}
+        value={data.open.amount}
+        currency={data.currency}
+        trend={stageTrend.some((value) => value > 0) ? stageTrend : undefined}
+        footer={
+          <>
+            <Chip>{t("open.count", { count: data.open.count })}</Chip>
+            <OtherCurrency count={data.open.otherCurrency} />
+          </>
+        }
+      />
+      <MetricCard
+        title={t("won.title")}
+        value={data.won.amount}
+        currency={data.currency}
+        trend={revenueTrend}
+        footer={
+          <>
+            <Chip tone={data.won.count > 0 ? "success" : "neutral"}>{t("won.count", { count: data.won.count })}</Chip>
+            <OtherCurrency count={data.won.otherCurrency} />
+          </>
+        }
+      />
+      <Card data-reveal="" className={cn(METRIC_CARD, "sm:col-span-2 xl:col-span-1")}>
         <CardHeader>
-          <CardDescription>{t("tasks.title")}</CardDescription>
+          <CardDescription className="text-[0.8125rem] font-medium text-foreground/85">{t("tasks.title")}</CardDescription>
           <CardAction>
             <Link
               href={`/app/${slug}/tasks`}
-              className="inline-flex items-center gap-1 rounded-sm text-sm text-muted-foreground hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+              className="group/link inline-flex items-center gap-1 rounded-full text-xs text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
             >
               {t("tasks.link")}
-              <ArrowRightIcon className="size-3.5" aria-hidden />
+              <ArrowRightIcon className="size-3.5 transition-transform duration-200 group-hover/link:translate-x-0.5" aria-hidden />
             </Link>
           </CardAction>
         </CardHeader>
         <CardContent className="grid grid-cols-2 gap-4">
-          <div>
-            <p className="text-2xl font-semibold tabular-nums">{data.tasks.today}</p>
-            <p className="text-sm text-muted-foreground">{t("tasks.today")}</p>
+          <div className="grid gap-3">
+            <CountUp value={data.tasks.today} className={METRIC_VALUE} />
+            <span>
+              <Chip>{t("tasks.today")}</Chip>
+            </span>
           </div>
-          <div>
-            <p className={cn("text-2xl font-semibold tabular-nums", data.tasks.overdue > 0 && "text-destructive")}>
-              {data.tasks.overdue}
-            </p>
-            <p className="text-sm text-muted-foreground">{t("tasks.overdue")}</p>
+          <div className="grid gap-3">
+            <CountUp value={data.tasks.overdue} className={cn(METRIC_VALUE, data.tasks.overdue > 0 && "text-destructive")} />
+            <span>
+              <Chip tone={data.tasks.overdue > 0 ? "danger" : "neutral"}>{t("tasks.overdue")}</Chip>
+            </span>
           </div>
         </CardContent>
       </Card>
-    </div>
+    </Reveal>
   );
 }
 
+/**
+ * Money on each stage of the pipeline as columns (reference: "Returns"): the largest stage is lit
+ * with the brand gradient and labelled; the others stay muted teal. Screen readers get a list.
+ */
 export async function StageTotals({ data, isDefault }: { data: DashboardData; isDefault: boolean }) {
-  const [t, money] = await Promise.all([getTranslations("app.dashboard.stages"), moneyFormatter(data.currency)]);
+  const [t, format] = await Promise.all([getTranslations("app.dashboard.stages"), getFormatter()]);
+  const money = (value: number) => format.number(value, { style: "currency", currency: data.currency, maximumFractionDigits: 0 });
+  const compact = (value: number) =>
+    format.number(value, { style: "currency", currency: data.currency, notation: "compact", maximumFractionDigits: 1 });
   const rows = data.stages.rows;
   const max = Math.max(0, ...rows.map((row) => row.amount));
   const otherCurrency = rows.reduce((sum, row) => sum + row.otherCurrency, 0);
   const empty = rows.every((row) => row.count === 0);
+  const peak = max > 0 ? rows.findIndex((row) => row.amount === max) : -1;
   return (
     <Card>
       <CardHeader>
@@ -104,23 +175,51 @@ export async function StageTotals({ data, isDefault }: { data: DashboardData; is
           {isDefault ? ` ${t("defaultHint")}` : null}
         </CardDescription>
       </CardHeader>
-      <CardContent className="grid gap-3">
+      <CardContent className="grid gap-4">
         {empty ? <p className="text-sm text-muted-foreground">{t("empty")}</p> : null}
-        <ul className="grid gap-3">
+        <ul className="sr-only">
           {rows.map((row) => (
-            <li key={row.stageId} className="grid gap-1.5">
-              <div className="flex items-baseline justify-between gap-3 text-sm">
-                <span className="min-w-0 truncate font-medium">
-                  {row.name} <span className="font-normal text-muted-foreground">· {row.probability}%</span>
-                </span>
-                <span className="shrink-0 tabular-nums">
-                  {money(row.amount)} <span className="text-muted-foreground">· {t("count", { count: row.count })}</span>
-                </span>
-              </div>
-              <Bar value={row.amount} max={max} />
+            <li key={row.stageId}>
+              {row.name}, {row.probability}%: {money(row.amount)}, {t("count", { count: row.count })}
             </li>
           ))}
         </ul>
+        <div aria-hidden className="-mx-1 overflow-x-auto px-1 pt-10">
+          <div
+            className="grid min-w-[28rem] items-end gap-3 sm:gap-6"
+            style={{ gridTemplateColumns: `repeat(${Math.max(rows.length, 1)}, minmax(0, 1fr))` }}
+          >
+            {rows.map((row, index) => {
+              const height = max > 0 ? Math.max((row.amount / max) * 100, row.amount > 0 ? 4 : 1.5) : 1.5;
+              const lit = index === peak;
+              return (
+                <div key={row.stageId} className="grid gap-3">
+                  <div className="relative flex h-48 items-end justify-center">
+                    <div
+                      className={cn(
+                        "relative w-full max-w-14 origin-bottom animate-[cw-grow-y_0.9s_cubic-bezier(0.22,1,0.36,1)_both] rounded-t-[10px] rounded-b-[4px]",
+                        lit ? "brand-fill shadow-[0_0_32px_-6px_rgb(0_201_255/65%)]" : "bg-[linear-gradient(180deg,#1e8a80_0%,#12403f_100%)]",
+                      )}
+                      style={{ height: `${height}%`, animationDelay: `${index * 80}ms` }}
+                    >
+                      {lit ? (
+                        <span className="absolute -top-9 left-1/2 -translate-x-1/2 rounded-full bg-surface-3 px-2.5 py-1 text-xs font-semibold whitespace-nowrap text-foreground tabular-nums ring-1 ring-white/10">
+                          {compact(row.amount)}
+                        </span>
+                      ) : null}
+                    </div>
+                  </div>
+                  <div className="grid min-w-0 justify-items-center gap-0.5 text-center">
+                    <span className="max-w-full truncate text-xs font-medium text-foreground/90">{row.name}</span>
+                    <span className="text-[0.6875rem] text-muted-foreground tabular-nums">
+                      {compact(row.amount)} · {row.probability}%
+                    </span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
         <OtherCurrency count={otherCurrency} />
       </CardContent>
     </Card>
@@ -162,20 +261,21 @@ export async function ProReports({ data, locked = false }: { data: DashboardData
   return (
     <section aria-labelledby="pro-reports" className="grid gap-4">
       <div className="flex flex-wrap items-center gap-2">
-        <SparklesIcon className="size-4 text-brand" aria-hidden />
-        <h2 id="pro-reports" className="text-base font-semibold">
+        <CrownIcon className="size-4 text-[#92fe9d]" aria-hidden />
+        <h2 id="pro-reports" className="text-lg font-bold tracking-[-0.02em]">
           {t("pro.title")}
         </h2>
-        <Badge variant="secondary">{t("pro.badge")}</Badge>
+        <Badge>{t("pro.badge")}</Badge>
         <p className="w-full text-sm text-muted-foreground sm:w-auto">{t("pro.description")}</p>
       </div>
       {locked ? (
-        <div className="relative overflow-hidden rounded-xl">
-          <div aria-hidden inert className="pointer-events-none select-none blur-[6px] saturate-50">
+        <div className="relative overflow-hidden rounded-2xl">
+          <div aria-hidden inert className="pointer-events-none select-none opacity-60 blur-[5px] saturate-50">
             {reports}
           </div>
-          <div className="absolute inset-0 flex items-start justify-center bg-background/40 p-4 pt-16 sm:items-center sm:pt-4">
-            <div className="grid max-w-sm justify-items-center gap-3 rounded-xl border bg-card p-6 text-center shadow-lg">
+          <div className="absolute inset-0 flex items-start justify-center bg-[radial-gradient(60%_60%_at_50%_45%,rgb(0_0_0/55%),rgb(0_0_0/25%))] p-4 pt-16 sm:items-center sm:pt-4">
+            <div className="relative isolate grid max-w-sm justify-items-center gap-3 overflow-hidden rounded-2xl bg-surface p-7 text-center shadow-[0_40px_80px_-30px_rgb(0_0_0/90%)] ring-1 ring-white/10">
+              <div aria-hidden className="glow-top pointer-events-none absolute inset-0 -z-10 opacity-80" />
               <Badge variant="outline">{t("pro.sample")}</Badge>
               <p className="text-base font-semibold">{t("pro.locked")}</p>
               <p className="text-sm text-muted-foreground">{t("pro.lockedText")}</p>
@@ -202,11 +302,11 @@ async function Forecast({ data }: { data: DashboardData }) {
       <CardContent className="grid gap-3">
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <p className="text-xl font-semibold tabular-nums">{money(current.amount)}</p>
+            <p className="text-2xl font-bold tracking-[-0.02em] tabular-nums">{money(current.amount)}</p>
             <p className="text-sm text-muted-foreground">{t("current")}</p>
           </div>
           <div>
-            <p className="text-xl font-semibold tabular-nums">{money(next.amount)}</p>
+            <p className="text-2xl font-bold tracking-[-0.02em] tabular-nums">{money(next.amount)}</p>
             <p className="text-sm text-muted-foreground">{t("next")}</p>
           </div>
         </div>
@@ -225,7 +325,7 @@ async function Cycle({ data }: { data: DashboardData }) {
         <CardDescription>{t("description")}</CardDescription>
       </CardHeader>
       <CardContent className="grid gap-1">
-        <p className="text-xl font-semibold tabular-nums">
+        <p className="text-2xl font-bold tracking-[-0.02em] tabular-nums">
           {data.cycleDays === null ? t("empty") : t("value", { days: Math.round(data.cycleDays) })}
         </p>
         <p className="text-sm text-muted-foreground">
@@ -260,7 +360,7 @@ async function Conversion({ data }: { data: DashboardData }) {
                   <span className={cn("min-w-0 truncate font-medium", step.won && "text-success")}>{step.name}</span>
                   <span className="shrink-0 tabular-nums">{t("reached", { count: step.count })}</span>
                 </div>
-                <Bar value={step.count} max={conversion.total} className={step.won ? "bg-success" : undefined} />
+                <Bar value={step.count} max={conversion.total} index={index} className={step.won ? "bg-success [background-image:none]" : undefined} />
                 {index > 0 && step.rate !== null ? (
                   <p className="text-xs text-muted-foreground">{t("ofPrevious", { value: step.rate })}</p>
                 ) : null}
@@ -287,13 +387,13 @@ async function LostReasons({ data }: { data: DashboardData }) {
           <p className="text-sm text-muted-foreground">{t("empty")}</p>
         ) : (
           <ul className="grid gap-3">
-            {data.lostReasons.map((row) => (
+            {data.lostReasons.map((row, index) => (
               <li key={row.reason} className="grid gap-1.5">
                 <div className="flex items-baseline justify-between gap-3 text-sm">
                   <span className="min-w-0 truncate font-medium">{tReasons(row.reason)}</span>
                   <span className="shrink-0 tabular-nums">{row.count}</span>
                 </div>
-                <Bar value={row.count} max={max} className="bg-destructive" />
+                <Bar value={row.count} max={max} index={index} className="bg-destructive [background-image:none]" />
               </li>
             ))}
           </ul>

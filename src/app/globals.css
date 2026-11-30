@@ -169,6 +169,18 @@
   color: var(--muted-foreground);
 }
 
+@keyframes cw-grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes cw-grow-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+
 @keyframes cw-shimmer {
   from {
     background-position: 150% 0;
