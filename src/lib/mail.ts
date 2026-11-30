@@ -1,4 +1,6 @@
 import "server-only";
+import { mkdir, writeFile } from "node:fs/promises";
+import path from "node:path";
 import nodemailer, { type Transporter } from "nodemailer";
 import { render } from "@react-email/components";
 import type { ReactElement } from "react";
@@ -30,7 +32,23 @@ function getTransporter(): Transporter {
   return transporter;
 }
 
+/**
+ * End-to-end tests run the app with `MAIL_CAPTURE_DIR`: messages are written there as JSON
+ * files instead of being sent, so a test can open the link from the email.
+ */
+async function captureMail(dir: string, { to, subject, actionUrl }: Omit<MailInput, "template">) {
+  await mkdir(dir, { recursive: true });
+  const name = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.json`;
+  await writeFile(path.join(dir, name), JSON.stringify({ to, subject, actionUrl: actionUrl ?? null }), "utf8");
+}
+
 export async function sendMail({ to, subject, template, actionUrl }: MailInput) {
+  const captureDir = process.env.MAIL_CAPTURE_DIR;
+  if (captureDir && process.env.NODE_ENV !== "production") {
+    await captureMail(captureDir, { to, subject, actionUrl });
+    return;
+  }
+
   if (!isSmtpConfigured()) {
     if (process.env.NODE_ENV === "production") {
       throw new Error("SMTP is not configured");

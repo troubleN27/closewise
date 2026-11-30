@@ -4,6 +4,18 @@ Closewise — простая CRM для небольших команд (2–10 
 
 Продукт доступен на русском и английском языках.
 
+## Возможности
+
+- **Клиенты и компании** — карточки с вкладками, фильтры, теги, массовые действия, проверка дублей, экспорт в CSV, импорт из CSV (Pro).
+- **Воронки и сделки** — канбан с перетаскиванием (мышь, касание, клавиатура), список с фильтрами, выигрыш и проигрыш с причиной.
+- **Задачи** — «Мои задачи» по срокам в часовом поясе пользователя, задачи в карточках.
+- **Заметки, лента активности, глобальный поиск** (Ctrl/⌘+K).
+- **Команда** — рабочие пространства, роли (владелец, администратор, участник), приглашения по email и ссылке.
+- **Дашборд** — основные показатели на Free; выручка, конверсия, причины проигрыша, прогноз и результаты участников на Pro.
+- **Тарифы** — Free и Pro (Stripe Checkout, личный кабинет Stripe, вебхуки, 14 дней пробного периода).
+- **Онбординг** — пространство с примерами (компании, клиенты, сделки, задачи, заметки) или пустое; примеры удаляются одной кнопкой в настройках.
+- **Публичный сайт** — главная, цены, условия использования и политика конфиденциальности; sitemap, robots, Open Graph.
+
 ## Стек
 
 - **Next.js 16** (App Router, TypeScript) — сайт, приложение и API
@@ -13,7 +25,7 @@ Closewise — простая CRM для небольших команд (2–10 
 - **Better Auth** — email и пароль, подтверждение email, сброс пароля, рабочие пространства и роли (плагин `organization`), вход через Google
 - **Stripe** — подписка Pro: Checkout, личный кабинет (Customer Portal), вебхуки; тестовый режим
 - **nodemailer** (SMTP) + **React Email** — письма
-- **Vitest** — тесты
+- **Vitest** — юнит- и интеграционные тесты, **Playwright** — e2e-тесты и скриншоты для сайта
 
 ## Быстрый старт
 
@@ -76,7 +88,7 @@ npm run dev
    stripe login
    ```
    ```powershell
-   stripe listen --forward-to localhost:3000/api/stripe/webhook
+   stripe listen --events checkout.session.completed,customer.subscription.created,customer.subscription.updated,customer.subscription.deleted,invoice.paid,invoice.payment_failed,customer.subscription.trial_will_end --forward-to localhost:3000/api/stripe/webhook
    ```
    Команда выводит `whsec_…` — это `STRIPE_WEBHOOK_SECRET` для локальной разработки. Перезапустите `npm run dev`.
 4. Проверка: **Настройки → Тариф и оплата → Перейти на Pro**, карта `4242 4242 4242 4242`, любая будущая дата и любой CVC. После оплаты страница показывает «Подписка активируется…», пока не придёт вебхук.
@@ -98,6 +110,8 @@ npm run dev
 | `npm run lint` | ESLint |
 | `npm run typecheck` | Проверка типов TypeScript |
 | `npm test` | Юнит- и интеграционные тесты (Vitest; интеграционным нужен `TEST_DATABASE_URL`) |
+| `npm run test:e2e` | E2E-тесты Playwright (см. «Тесты») |
+| `npm run screenshots` | Снять скриншоты приложения для сайта в `public/screenshots/` |
 | `npm run db:generate` | Создать миграцию из `src/db/schema.ts` |
 | `npm run db:migrate` | Применить миграции к `DATABASE_URL` |
 | `npm run db:migrate:test` | Применить миграции к `TEST_DATABASE_URL` |
@@ -105,32 +119,87 @@ npm run dev
 | `npm run stripe:setup` | Продукт и цены Pro в Stripe, настройки Customer Portal (`-- --write` — записать ID цен в `.env.local`) |
 | `npm run auth:generate` | Перегенерировать таблицы Better Auth в `src/db/auth-schema.ts` |
 
+## Тесты
+
+- **Юнит-тесты** (`tests/unit`) — права, лимиты, расчёты дашборда, CSV, примеры данных, переводы (ключи RU и EN совпадают).
+- **Интеграционные** (`tests/integration`) — изоляция пространств, роли, лимиты, вебхуки Stripe, импорт, примеры данных. Работают с веткой Neon `test` (`TEST_DATABASE_URL`) и удаляют за собой созданные записи.
+- **E2E** (`tests/e2e`) — регистрация с подтверждением email → онбординг с примерами → создание сделки и перенос на другой этап → приглашение участника → лимит Free → переход на Pro тестовой картой в Stripe Checkout → снятие лимита; страницы сайта на RU и EN.
+
+Тесты запускаются в установленном Google Chrome (`channel: "chrome"`). Перед первым запуском e2e войдите в Stripe CLI:
+
+```powershell
+stripe login
+```
+
+`npm run test:e2e` сам запускает:
+
+- отдельный сервер разработки на порту 3100 (папка сборки `.next-e2e`, база — ветка `test`); письма не отправляются, а сохраняются в `.e2e/mail` — тест берёт из них ссылки;
+- `stripe listen` с пересылкой вебхуков на порт 3100 (нужен Stripe CLI с выполненным `stripe login` и тестовые ключи Stripe в `.env.local`).
+
+`npm run dev` на порту 3000 можно не останавливать. Созданные тестом пользователь, пространство и подписка Stripe удаляются после прогона. Отчёт о неудачном прогоне — `npx playwright show-report`.
+
+`npm run screenshots` запускает тот же сервер, создаёт пространства с примерами на RU и EN и сохраняет снимки (светлая и тёмная тема) в `public/screenshots/` — их показывает главная страница.
+
 ## Структура
 
 ```
 docs/               PRD и техническая спецификация
 messages/           Переводы RU/EN (сайт, приложение, письма)
 db/migrations/      SQL-миграции drizzle-kit
-scripts/            Служебные скрипты (генерация схемы Better Auth, миграции тестовой БД)
+public/screenshots/ Скриншоты приложения для сайта (npm run screenshots)
+scripts/            Служебные скрипты (Stripe, схема Better Auth, миграции тестовой БД)
 src/app/[locale]/   Сайт, вход и регистрация, онбординг, приложение /app/{workspace}
 src/app/api/auth/   Обработчик Better Auth
 src/app/api/stripe/ Вебхук Stripe
-src/components/     UI-компоненты (ui — shadcn/ui)
+src/components/     UI-компоненты (ui — shadcn/ui, marketing — сайт)
 src/db/             Схема Drizzle и подключение
 src/emails/         Шаблоны писем
 src/i18n/           Настройки next-intl
-src/lib/            Авторизация, почта, валидация, утилиты
+src/lib/            Авторизация, права, тарифы, почта, валидация, примеры данных
 src/server/         Серверные запросы и Server Actions
 src/proxy.ts        Локали и защита /app
-tests/              Тесты
+tests/              Юнит-, интеграционные и e2e-тесты
 ```
 
 ## Деплой
 
-### Stripe на сервере
+Деплой — на Vercel, база — Neon. Перед деплоем проверьте, что проект собирается: `npm run build`.
 
-1. Выполните шаги из раздела «Stripe (тестовый режим)» (ключ и `npm run stripe:setup`) и перенесите переменные `STRIPE_*` в настройки хостинга.
+### 1. Neon
+
+1. Проект в Neon (регион ближе к пользователям), compute 0.25 CU.
+2. Pooled-строку подключения основной ветки сохраните — это `DATABASE_URL` для production.
+3. Примените миграции к production-базе: временно укажите эту строку в `DATABASE_URL` в `.env.local`, выполните `npm run db:migrate` и верните строку ветки `dev`.
+
+### 2. Stripe (тестовый режим)
+
+1. В sandbox Stripe: ключ `sk_test_…` и `npm run stripe:setup` (см. «Stripe (тестовый режим)» выше) — продукт, цены $29 в месяц и $290 в год, настройки Customer Portal (смена периода, отмена в конце периода, обновление карты, счета).
 2. **Developers → Webhooks → Add endpoint**: адрес `https://{ваш-домен}/api/stripe/webhook`, события `checkout.session.completed`, `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted`, `invoice.paid`, `invoice.payment_failed`, `customer.subscription.trial_will_end`.
-3. Секрет подписи этого вебхука (`whsec_…`) укажите в `STRIPE_WEBHOOK_SECRET` на хостинге — он отличается от секрета `stripe listen`.
+3. Секрет подписи этого вебхука (`whsec_…`) — `STRIPE_WEBHOOK_SECRET` на хостинге; он отличается от секрета `stripe listen`.
 
-Инструкция по Vercel будет дополнена на следующем этапе.
+### 3. Почта (Gmail)
+
+Аккаунт Gmail с двухэтапной аутентификацией и паролем приложения — см. «Почта (Gmail)» выше. Переменные `SMTP_*` и `MAIL_FROM`. В production без SMTP письма не отправляются, и пользователи не смогут подтвердить email.
+
+### 4. Вход через Google (необязательно)
+
+1. Google Cloud Console → **APIs & Services → Credentials → Create credentials → OAuth client ID**, тип «Web application».
+2. Authorized redirect URI: `https://{ваш-домен}/api/auth/callback/google` (для локальной разработки — `http://localhost:3000/api/auth/callback/google`).
+3. Client ID и Client secret — в `GOOGLE_CLIENT_ID` и `GOOGLE_CLIENT_SECRET`. Без них кнопка Google скрыта.
+
+### 5. Vercel
+
+1. **Add New → Project**, импортируйте репозиторий (Framework Preset — Next.js, настройки сборки по умолчанию).
+2. **Settings → Environment Variables** — все переменные из `.env.example`, кроме `TEST_DATABASE_URL`:
+   - `DATABASE_URL` — production-строка Neon;
+   - `BETTER_AUTH_SECRET` — новый случайный секрет (не тот, что локально);
+   - `BETTER_AUTH_URL` и `NEXT_PUBLIC_APP_URL` — `https://{ваш-домен}` без `/` в конце;
+   - `STRIPE_*`, `SMTP_*`, `MAIL_FROM`, при необходимости `GOOGLE_*`.
+3. **Deploy**. После смены `NEXT_PUBLIC_APP_URL` сделайте повторный деплой — переменная встраивается при сборке.
+4. Если подключаете свой домен (**Settings → Domains**), обновите `BETTER_AUTH_URL`, `NEXT_PUBLIC_APP_URL`, адрес вебхука Stripe и redirect URI Google.
+
+### 6. Проверка после деплоя
+
+1. Регистрация → письмо подтверждения приходит → онбординг «с примерами».
+2. **Настройки → Тариф и оплата → Перейти на Pro**: тестовая карта `4242 4242 4242 4242`, любая будущая дата, любой CVC → статус «Пробный период».
+3. В Stripe Dashboard у вебхука все события доставлены с ответом 200.

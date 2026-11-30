@@ -214,7 +214,7 @@ export function KanbanBoard({ slug, currency, stages, deals }: Props) {
       onDragCancel={onDragCancel}
       accessibility={{ announcements, screenReaderInstructions: { draggable: t("announce.instructions") } }}
     >
-      <div className="flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-4 sm:snap-none sm:px-6" role="list" aria-label={t("label")}>
+      <div className="relative flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-4 sm:snap-none sm:px-6" role="list" aria-label={t("label")}>
         {stages.map((stage) => (
           <KanbanColumn
             key={stage.id}

@@ -12,6 +12,11 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Build folder of the end-to-end dev server and Playwright output.
+    ".next-e2e/**",
+    ".e2e/**",
+    "test-results/**",
+    "playwright-report/**",
   ]),
 ]);
 

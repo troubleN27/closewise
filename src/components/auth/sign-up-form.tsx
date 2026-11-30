@@ -5,6 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
+import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { FieldGroup, FieldSeparator } from "@/components/ui/field";
 import { Spinner } from "@/components/ui/spinner";
@@ -87,7 +88,20 @@ export function SignUpForm({ googleEnabled, next = null, defaultEmail = "" }: Si
           {isSubmitting ? <Spinner /> : null}
           {t("signUp.submit")}
         </Button>
-        <p className="text-center text-xs text-muted-foreground">{t("signUp.terms")}</p>
+        <p className="text-center text-xs text-muted-foreground">
+          {t.rich("signUp.terms", {
+            terms: (chunks) => (
+              <Link href="/terms" target="_blank" className="underline underline-offset-2 hover:text-foreground">
+                {chunks}
+              </Link>
+            ),
+            privacy: (chunks) => (
+              <Link href="/privacy" target="_blank" className="underline underline-offset-2 hover:text-foreground">
+                {chunks}
+              </Link>
+            ),
+          })}
+        </p>
       </FieldGroup>
     </form>
   );

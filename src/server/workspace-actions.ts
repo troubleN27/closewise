@@ -4,10 +4,12 @@ import { headers } from "next/headers";
 import { APIError } from "better-auth/api";
 import { auth } from "@/lib/auth";
 import { createWorkspaceSchema, type CreateWorkspaceInput } from "@/lib/validations/workspace";
+import { toLocale } from "@/i18n/routing";
+import { seedSampleData } from "@/server/sample-data";
 import { generateUniqueSlug } from "@/server/workspaces";
 
 type CreateWorkspaceResult =
-  | { ok: true; id: string; slug: string; name: string }
+  | { ok: true; id: string; slug: string; name: string; samplesFailed?: boolean }
   | { ok: false; error: string };
 
 export async function createWorkspace(input: CreateWorkspaceInput): Promise<CreateWorkspaceResult> {
@@ -25,7 +27,22 @@ export async function createWorkspace(input: CreateWorkspaceInput): Promise<Crea
       body: { name: parsed.data.name, slug, currency: parsed.data.currency },
     });
     if (!created) return { ok: false, error: "generic" };
-    return { ok: true, id: created.id, slug: created.slug, name: created.name };
+
+    // The workspace is usable without samples, so a failure here does not undo its creation.
+    let samplesFailed = false;
+    if (parsed.data.withSamples) {
+      try {
+        await seedSampleData({
+          organizationId: created.id,
+          userId: session.user.id,
+          locale: toLocale((session.user as { locale?: string }).locale),
+        });
+      } catch (error) {
+        console.error("seedSampleData failed", error);
+        samplesFailed = true;
+      }
+    }
+    return { ok: true, id: created.id, slug: created.slug, name: created.name, samplesFailed };
   } catch (error) {
     if (error instanceof APIError) {
       return { ok: false, error: String(error.body?.code ?? "generic") };

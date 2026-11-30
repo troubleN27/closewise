@@ -9,8 +9,19 @@ import { PlusIcon, XIcon } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
+import {
+  Field,
+  FieldContent,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+  FieldLegend,
+  FieldSet,
+  FieldTitle,
+} from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Spinner } from "@/components/ui/spinner";
 import { FormField } from "@/components/auth/form-field";
@@ -57,7 +68,7 @@ function WorkspaceStep({ appUrl, onCreated }: { appUrl: string; onCreated: (w: C
 
   const form = useForm<CreateWorkspaceInput>({
     resolver: zodResolver(createWorkspaceSchema),
-    defaultValues: { name: "", currency: locale === "ru" ? "RUB" : "USD" },
+    defaultValues: { name: "", currency: locale === "ru" ? "RUB" : "USD", withSamples: true },
   });
   const { errors, isSubmitting } = form.formState;
   const name = useWatch({ control: form.control, name: "name" });
@@ -72,6 +83,7 @@ function WorkspaceStep({ appUrl, onCreated }: { appUrl: string; onCreated: (w: C
       return;
     }
     toast.success(t("created", { name: result.name }));
+    if (result.samplesFailed) toast.warning(t("start.failed"));
     onCreated(result);
   }
 
@@ -112,6 +124,39 @@ function WorkspaceStep({ appUrl, onCreated }: { appUrl: string; onCreated: (w: C
               <FieldDescription>{t("workspace.currencyHint")}</FieldDescription>
               {errors.currency ? <FieldError>{tValidation("currencyRequired")}</FieldError> : null}
             </Field>
+            <Controller
+              control={form.control}
+              name="withSamples"
+              render={({ field }) => (
+                <FieldSet>
+                  <FieldLegend variant="label">{t("start.legend")}</FieldLegend>
+                  <RadioGroup
+                    value={field.value ? "samples" : "empty"}
+                    onValueChange={(value) => field.onChange(value === "samples")}
+                    className="sm:grid-cols-2"
+                  >
+                    {(["samples", "empty"] as const).map((option) => (
+                      <FieldLabel key={option} htmlFor={`workspace-start-${option}`}>
+                        <Field orientation="horizontal">
+                          <FieldContent>
+                            <FieldTitle id={`workspace-start-${option}-title`}>{t(`start.${option}.title`)}</FieldTitle>
+                            <FieldDescription id={`workspace-start-${option}-text`}>
+                              {t(`start.${option}.text`)}
+                            </FieldDescription>
+                          </FieldContent>
+                          <RadioGroupItem
+                            value={option}
+                            id={`workspace-start-${option}`}
+                            aria-labelledby={`workspace-start-${option}-title`}
+                            aria-describedby={`workspace-start-${option}-text`}
+                          />
+                        </Field>
+                      </FieldLabel>
+                    ))}
+                  </RadioGroup>
+                </FieldSet>
+              )}
+            />
             <Button type="submit" disabled={isSubmitting}>
               {isSubmitting ? <Spinner /> : null}
               {t("workspace.submit")}

@@ -138,3 +138,43 @@
     @apply font-sans;
   }
 }
+/* Public site: the hero deal moving from "Negotiation" to "Won" (played once, see PipelineStrip). */
+@keyframes cw-deal-leave {
+  0%,
+  30% {
+    opacity: 1;
+    transform: none;
+  }
+  60% {
+    opacity: 0;
+    transform: translateX(1.75rem);
+    height: 4.25rem;
+    padding-block: 0.5rem;
+    border-width: 1px;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(1.75rem);
+    height: 0;
+    padding-block: 0;
+    border-width: 0;
+    margin-top: -0.5rem;
+  }
+}
+
+@keyframes cw-deal-arrive {
+  0%,
+  45% {
+    opacity: 0;
+    transform: translateX(-1.75rem);
+  }
+  80% {
+    opacity: 1;
+    transform: none;
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--success) 35%, transparent);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}

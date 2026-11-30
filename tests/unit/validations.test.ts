@@ -35,12 +35,12 @@ describe("resetPasswordSchema", () => {
 
 describe("createWorkspaceSchema", () => {
   it("accepts supported currencies only", () => {
-    expect(createWorkspaceSchema.safeParse({ name: "Acme", currency: "RUB" }).success).toBe(true);
-    expect(createWorkspaceSchema.safeParse({ name: "Acme", currency: "JPY" }).success).toBe(false);
+    expect(createWorkspaceSchema.safeParse({ name: "Acme", currency: "RUB", withSamples: true }).success).toBe(true);
+    expect(createWorkspaceSchema.safeParse({ name: "Acme", currency: "JPY", withSamples: true }).success).toBe(false);
   });
 
   it("requires a name of at least 2 characters", () => {
-    expect(createWorkspaceSchema.safeParse({ name: " A ", currency: "USD" }).success).toBe(false);
+    expect(createWorkspaceSchema.safeParse({ name: " A ", currency: "USD", withSamples: false }).success).toBe(false);
   });
 });
 
@@ -109,7 +109,7 @@ describe("settings schemas", () => {
 
   it("validates workspace settings", () => {
     expect(workspaceSettingsSchema.safeParse({ name: "A", currency: "USD" }).error?.issues[0].message).toBe("nameMin");
-    expect(workspaceSettingsSchema.safeParse({ name: "Acme", currency: "JPY" }).success).toBe(false);
+    expect(workspaceSettingsSchema.safeParse({ name: "Acme", currency: "JPY", withSamples: true }).success).toBe(false);
   });
 
   it("requires matching new passwords", () => {

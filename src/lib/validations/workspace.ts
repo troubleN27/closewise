@@ -9,6 +9,8 @@ export const INVITE_ROLES = ["member", "admin"] as const;
 export const createWorkspaceSchema = z.object({
   name: z.string().trim().min(2, "nameMin").max(60, "nameMax"),
   currency: z.enum(CURRENCIES, "currencyRequired"),
+  /** "Start with sample data" (true) or "Empty workspace" (false), SPEC §5. */
+  withSamples: z.boolean(),
 });
 export type CreateWorkspaceInput = z.infer<typeof createWorkspaceSchema>;
 

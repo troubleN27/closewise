@@ -31,29 +31,148 @@
   },
   "marketing": {
     "nav": {
-      "pricing": "Pricing"
+      "pricing": "Pricing",
+      "features": "Features",
+      "menu": "Menu",
+      "home": "Home"
     },
     "hero": {
-      "eyebrow": "CRM for teams of 2 to 10",
       "title": "Sales without spreadsheets or lost leads",
       "subtitle": "Closewise keeps your team's clients, deals and tasks in one place. See how much money is in play at every stage and who needs a call next.",
-      "note": "Free for teams of up to 2. No card required."
+      "secondary": "See pricing",
+      "note": "Free for teams of up to 2. No card required.",
+      "screenshotAlt": "Closewise deal kanban board",
+      "board": {
+        "label": "Sales pipeline: a deal moves from Negotiation to Won",
+        "stages": [
+          "New lead",
+          "Qualification",
+          "Meeting",
+          "Proposal",
+          "Negotiation"
+        ],
+        "won": "Won",
+        "deal": "Annual logistics contract",
+        "dealAmount": "$32,000",
+        "sums": [
+          "$19,000",
+          "$29,500",
+          "$33,500",
+          "$29,000",
+          "$7,000"
+        ],
+        "wonSum": "$32,000",
+        "counts": [
+          "3 deals",
+          "3 deals",
+          "2 deals",
+          "2 deals",
+          "1 deal"
+        ],
+        "wonCount": "1 deal"
+      }
     },
     "features": {
+      "title": "Everything a small sales team needs",
+      "subtitle": "No week-long setup: sign up, invite your colleagues and get to work.",
       "pipeline": {
-        "title": "Sales pipeline",
-        "text": "Deals by stage, with the amount in play at each one."
+        "title": "Pipeline and deals",
+        "text": "Drag deals between stages with a mouse, on a phone or from the keyboard. Every stage header shows the deal count and the amount in play.",
+        "points": [
+          "Multiple pipelines with their own stages",
+          "Loss reasons and the full history of every deal",
+          "Filtered list view and CSV export"
+        ],
+        "alt": "Deal page with stages, tasks and activity feed"
+      },
+      "contacts": {
+        "title": "Contacts and companies",
+        "text": "The whole relationship lives on the contact page: deals, tasks, notes and a feed of changes. Closewise warns you when a contact already exists.",
+        "points": [
+          "Filters, tags and bulk actions",
+          "CSV import on Pro",
+          "Duplicate check by email and phone"
+        ],
+        "alt": "Contacts table with filters"
       },
       "tasks": {
         "title": "Tasks and reminders",
-        "text": "Calls and meetings never slip — everything is sorted by due date."
+        "text": "Calls, meetings and emails are grouped by due date: overdue, today, this week. Marking one done takes a single click.",
+        "points": [
+          "Tasks linked to deals and contacts",
+          "Due dates in your time zone",
+          "Filter by assignee for managers"
+        ],
+        "alt": "My tasks page grouped by due date"
       },
       "team": {
         "title": "Built for teams",
-        "text": "Everyone owns their deals, managers see the whole picture."
+        "text": "Everyone owns their deals and tasks, managers see the whole picture. Roles decide who manages pipelines, the team and billing.",
+        "points": [
+          "Owner, admin and member roles",
+          "Invitations by email or link",
+          "Several workspaces in one account"
+        ],
+        "alt": "Contact page with notes and activity feed"
+      },
+      "reports": {
+        "title": "Reports and forecast",
+        "text": "The dashboard shows open deals, wins for the period and totals by stage. Pro adds monthly revenue, conversion, loss reasons and a forecast.",
+        "points": [
+          "Filter by period, pipeline and owner",
+          "Forecast: amount × stage probability",
+          "Results for every team member"
+        ],
+        "alt": "Dashboard with revenue, conversion and forecast"
       }
     },
-    "footer": "© {year} Closewise"
+    "steps": {
+      "title": "How to get started",
+      "items": [
+        {
+          "title": "Sign up",
+          "text": "Email and password or your Google account. A workspace on the Free plan is ready right away."
+        },
+        {
+          "title": "Start with sample data",
+          "text": "See how everything works on ready-made deals and tasks — then delete them with one click."
+        },
+        {
+          "title": "Invite your team",
+          "text": "Send invitations to colleagues, add your contacts or import them from CSV."
+        }
+      ]
+    },
+    "testimonials": {
+      "title": "What teams say",
+      "items": [
+        {
+          "quote": "Our deals used to live in a spreadsheet and in every rep's head. Now I open the board in the morning and see right away where money is stuck.",
+          "name": "Rachel Moore",
+          "role": "Head of a web design studio"
+        },
+        {
+          "quote": "We moved over in one evening: imported contacts from CSV, set up the stages, and the next day the team was already working in Closewise.",
+          "name": "Owen Clarke",
+          "role": "Founder of an IT services company"
+        },
+        {
+          "quote": "Call reminders fixed our biggest problem — we stopped losing repeat sales.",
+          "name": "Priya Nair",
+          "role": "Co-owner of a coffee equipment store"
+        }
+      ]
+    },
+    "cta": {
+      "title": "Start running your sales in Closewise today",
+      "text": "Free for teams of up to 2. Pro is free for 14 days."
+    },
+    "footer": {
+      "rights": "© {year} Closewise",
+      "product": "Product",
+      "legal": "Legal",
+      "tagline": "CRM for small teams."
+    }
   },
   "auth": {
     "signIn": {
@@ -74,7 +193,7 @@
       "hasAccount": "Already have an account?",
       "signInLink": "Sign in",
       "google": "Continue with Google",
-      "terms": "By signing up, you agree to the Terms of Service and Privacy Policy."
+      "terms": "By signing up, you accept the <terms>terms of service</terms> and <privacy>privacy policy</privacy>."
     },
     "fields": {
       "name": "Name",
@@ -232,7 +351,19 @@
       "failed": "Couldn't invite {email}: {reason}"
     },
     "created": "Workspace “{name}” created",
-    "toApp": "Go to the app"
+    "toApp": "Go to the app",
+    "start": {
+      "legend": "How to start",
+      "samples": {
+        "title": "Start with sample data",
+        "text": "Companies, contacts, deals and tasks so you can see how everything works. Removed with one click in settings."
+      },
+      "empty": {
+        "title": "Empty workspace",
+        "text": "A clean slate — add your own contacts or import them from CSV."
+      },
+      "failed": "The workspace was created, but sample data could not be added."
+    }
   },
   "app": {
     "nav": {
@@ -482,6 +613,14 @@
           "password": "Password to confirm",
           "confirm": "Delete forever"
         }
+      },
+      "samples": {
+        "title": "Sample data",
+        "text": "This workspace has sample companies, contacts, deals, tasks and notes. Delete them once you start working with your own data — your records stay.",
+        "button": "Delete sample data",
+        "confirmTitle": "Delete all sample data?",
+        "confirmText": "All sample records and their history will be deleted, including notes you added to them. This cannot be undone.",
+        "deleted": "Sample data deleted"
       }
     },
     "notFound": {
@@ -1153,5 +1292,196 @@
       "title": "This invitation has already been used",
       "text": "If you accepted it, the workspace is available in the app."
     }
+  },
+  "pricing": {
+    "metaTitle": "Pricing",
+    "metaDescription": "Free to start and Pro for growing teams: $29 a month or $290 a year per workspace, free for 14 days.",
+    "title": "Simple pricing per workspace, not per person",
+    "subtitle": "Start for free. Move to Pro when your team grows.",
+    "interval": {
+      "label": "Billing period",
+      "month": "Monthly",
+      "year": "Yearly",
+      "save": "2 months free"
+    },
+    "free": {
+      "name": "Free",
+      "text": "For freelancers and teams of two.",
+      "price": "$0",
+      "per": "forever",
+      "cta": "Start for free"
+    },
+    "pro": {
+      "name": "Pro",
+      "text": "For growing teams of up to 10.",
+      "perMonth": "per month",
+      "perYear": "per year",
+      "yearHint": "${monthly} per month billed yearly",
+      "cta": "Try free for 14 days",
+      "trial": "{days} days free, then billed for the chosen period"
+    },
+    "limits": {
+      "unlimitedContacts": "Unlimited contacts",
+      "unlimitedPipelines": "Unlimited pipelines",
+      "unlimitedOpenDeals": "Unlimited open deals",
+      "upToMembers": "Up to {count} members",
+      "upToContacts": "Up to {count} contacts",
+      "onePipeline": "One pipeline",
+      "upToOpenDeals": "Up to {count} open deals",
+      "export": "CSV export",
+      "basicDashboard": "Key dashboard metrics",
+      "fullDashboard": "All reports and forecast",
+      "exportImport": "CSV export and import"
+    },
+    "compare": {
+      "title": "Compare plans",
+      "feature": "Feature",
+      "rows": {
+        "members": "Members",
+        "contacts": "Contacts",
+        "pipelines": "Pipelines",
+        "openDeals": "Open deals",
+        "records": "Tasks, notes, history",
+        "dashboard": "Dashboard",
+        "export": "CSV export",
+        "import": "CSV import",
+        "trial": "Free trial"
+      },
+      "unlimited": "Unlimited",
+      "basicDashboard": "Key metrics",
+      "fullDashboard": "All reports and forecast",
+      "included": "Included",
+      "notIncluded": "Not included",
+      "trialDays": "{days} days"
+    },
+    "faq": {
+      "title": "Billing questions",
+      "items": [
+        {
+          "q": "How does the free trial work?",
+          "a": "Pro starts as soon as you enter a card on the Stripe checkout page. The first 14 days are free and you are charged when they end. Each workspace gets the trial once."
+        },
+        {
+          "q": "Do I pay per user or per workspace?",
+          "a": "Per workspace: up to 10 members on Pro for one price."
+        },
+        {
+          "q": "How do I cancel or change my card?",
+          "a": "The workspace owner opens Settings → Plan and billing → Manage subscription. In the Stripe customer portal you can change the card and billing period, download invoices or cancel — the subscription stays active until the end of the paid period."
+        },
+        {
+          "q": "What happens to my data after moving back to Free?",
+          "a": "Nothing is deleted. If you have more than Free allows, you can't create new items over the limit, extra pipelines become view-only and members over the limit get read-only access until the owner frees up seats."
+        },
+        {
+          "q": "What if a payment fails?",
+          "a": "The owner gets an email and a warning in the app. Pro keeps working for 7 days so you can update the card."
+        },
+        {
+          "q": "Which currency am I charged in?",
+          "a": "Prices are in US dollars. You pay by card through Stripe; the checkout page may show the amount in your local currency."
+        }
+      ]
+    }
+  },
+  "legal": {
+    "updated": "Updated {date}",
+    "terms": {
+      "metaTitle": "Terms of service",
+      "title": "Terms of service",
+      "intro": "These terms govern your use of Closewise, a CRM for small teams. By signing up, you agree to them.",
+      "sections": [
+        {
+          "title": "Your account",
+          "body": "You need an account with a verified email to use Closewise. You are responsible for keeping your password safe and for everything done under your account. Let us know if you suspect unauthorized access."
+        },
+        {
+          "title": "Workspaces and roles",
+          "body": "Data is stored in workspaces. The owner manages billing and can delete the workspace; admins manage members, pipelines and settings; members work with contacts, deals and tasks. The owner is responsible for who they invite."
+        },
+        {
+          "title": "Your data",
+          "body": "Everything you put into Closewise belongs to you. We only use it to run the service. You can export contacts, companies and deals to CSV and delete a workspace at any time."
+        },
+        {
+          "title": "Acceptable use",
+          "body": "You may not use the service to send spam, store unlawful content, try to access other people's data, disrupt the service or work around plan limits."
+        },
+        {
+          "title": "Plans and payment",
+          "body": "The Free plan costs nothing and has the limits shown on the pricing page. Pro is billed per workspace monthly or yearly through Stripe; the first move to Pro includes a 14-day free trial. You can cancel in the Stripe customer portal — the subscription stays active until the end of the paid period. Partial periods are not refunded."
+        },
+        {
+          "title": "Plan changes and limits",
+          "body": "After moving to Free your data is kept, but Free limits apply: you can't create new items over the limit, extra pipelines become view-only and members over the limit get read-only access. If a payment fails, Pro is kept for 7 days."
+        },
+        {
+          "title": "Availability",
+          "body": "We work to keep Closewise running without interruption but cannot guarantee it. Maintenance and infrastructure provider outages may happen. The service is provided as is."
+        },
+        {
+          "title": "Liability",
+          "body": "To the extent permitted by law, we are not liable for indirect damages or lost profits. Our total liability is limited to the amount you paid for the service in the last 12 months."
+        },
+        {
+          "title": "Termination",
+          "body": "You can delete your account and workspaces in settings. We may suspend access for breaking these terms, notifying you in advance where possible."
+        },
+        {
+          "title": "Changes to these terms",
+          "body": "We may update these terms. We will email you about significant changes in advance. By using the service after they take effect, you accept them."
+        }
+      ]
+    },
+    "privacy": {
+      "metaTitle": "Privacy policy",
+      "title": "Privacy policy",
+      "intro": "This policy explains what data Closewise collects, why, and how we protect it.",
+      "sections": [
+        {
+          "title": "What we collect",
+          "body": "Account data: name, email, a hash of your password, photo and interface language. Data you put into the CRM: contacts, companies, deals, tasks and notes. Technical data: IP address and browser to protect against password guessing, and sign-in session details."
+        },
+        {
+          "title": "Why we need it",
+          "body": "To provide the service, send service emails (email verification, password reset, invitations, billing emails), protect accounts and process payments. We do not sell data or use it for advertising."
+        },
+        {
+          "title": "Payments",
+          "body": "Payments are processed by Stripe. Card details are entered on Stripe's page and never reach our servers — we only store the customer and subscription IDs, status and dates."
+        },
+        {
+          "title": "Where data is stored",
+          "body": "Data is stored in a PostgreSQL database hosted by Neon in the European Union. The service runs on Vercel. Emails are sent through Google's mail servers."
+        },
+        {
+          "title": "Cookies",
+          "body": "We only use necessary cookies: your sign-in session and your time zone for showing dates correctly. Your theme choice is stored in the browser. There are no advertising or analytics cookies."
+        },
+        {
+          "title": "Who can see your data",
+          "body": "Workspace data is visible only to its members. Every data request is limited to the user's workspace, and role permissions are checked on the server."
+        },
+        {
+          "title": "Retention and deletion",
+          "body": "Data is kept while your account or workspace exists. Deleting a workspace removes its data permanently; deleting an account removes the profile and the workspaces where it was the only member."
+        },
+        {
+          "title": "Your rights",
+          "body": "You can edit your profile, export CRM data to CSV, and delete a workspace or your account in settings. For any other personal data question, reply to any email from Closewise."
+        },
+        {
+          "title": "Changes to this policy",
+          "body": "We will email you about significant changes to this policy in advance."
+        }
+      ]
+    }
+  },
+  "errorPage": {
+    "title": "Something went wrong",
+    "text": "The page didn't load because of a server error. Try again — it usually helps.",
+    "retry": "Try again",
+    "home": "Go home",
+    "code": "Error code: {code}"
   }
 }
