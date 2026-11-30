@@ -19,7 +19,7 @@ export default async function SettingsLayout({ children, params }: LayoutProps<"
         canManagePipelines={can(ctx.role, "pipelines.manage")}
         canManageBilling={can(ctx.role, "billing.manage")}
       />
-      <div className="grid max-w-3xl gap-6 p-4 sm:p-6">{children}</div>
+      <div className="grid max-w-3xl gap-6 p-4 sm:p-6 md:px-7">{children}</div>
     </>
   );
 }

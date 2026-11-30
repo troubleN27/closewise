@@ -132,7 +132,7 @@ export function DataTable<T extends { id: string }>({
   return (
     <>
       {renderToolbar?.(columnsApi)}
-      <div className={cn("overflow-x-auto rounded-lg border transition-opacity", busy && "opacity-60")} aria-busy={busy}>
+      <div className={cn("overflow-x-auto rounded-2xl bg-card px-1.5 ring-1 ring-white/[0.07] transition-opacity", busy && "opacity-60")} aria-busy={busy}>
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
@@ -182,7 +182,7 @@ function SortHeader<T>({
   return (
     <button
       type="button"
-      className="-mx-1 inline-flex items-center gap-1 rounded px-1 font-medium hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+      className="-mx-1 inline-flex items-center gap-1 rounded px-1 tracking-[inherit] uppercase hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
       onClick={() => onSort({ sort: column.sortKey!, dir: nextDir })}
       aria-label={t("sortBy", { column: column.header })}
       aria-pressed={active}

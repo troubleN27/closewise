@@ -75,7 +75,7 @@ export async function ActivityFeed({ items, ownType }: { items: ActivityRow[]; o
   };
 
   return (
-    <ol className="relative grid gap-4 border-l pl-5">
+    <ol className="relative grid gap-5 border-l border-white/[0.08] pl-5">
       {items.map((item) => {
         const meta = (item.meta ?? {}) as Meta;
         const changes = Array.isArray(meta.changes) ? meta.changes : [];
@@ -83,7 +83,7 @@ export async function ActivityFeed({ items, ownType }: { items: ActivityRow[]; o
         const relatedName = item.contactName ?? meta.title;
         return (
           <li key={item.id} className="relative text-sm">
-            <span className="absolute top-1.5 -left-[1.6rem] size-2.5 rounded-full border-2 border-background bg-primary" aria-hidden />
+            <span className="brand-fill absolute top-1.5 -left-[1.6rem] size-2.5 rounded-full shadow-[0_0_0_3px_var(--background),0_0_12px_rgb(0_201_255/55%)]" aria-hidden />
             <p>
               {related ? (
                 <span className="mr-1 text-muted-foreground">

@@ -48,7 +48,7 @@ export function MyTasksView({ context, filters, open, completed, focusTask }: Pr
   const assigneeValue = filters.assignee === "me" ? "me" : filters.assignee === "all" ? ALL : filters.assignee;
 
   return (
-    <div className="grid gap-4 p-4 sm:p-6">
+    <div className="grid gap-5 p-4 sm:p-6 md:px-7">
       <div className="flex flex-wrap items-center gap-2" role="group" aria-label={t("filters")}>
         <Select value={assigneeValue} onValueChange={(value) => setQuery({ assignee: value === "me" ? null : value === ALL ? "all" : value })}>
           <SelectTrigger className="w-full sm:w-52" aria-label={t("fields.assignee")}>
@@ -109,7 +109,7 @@ export function MyTasksView({ context, filters, open, completed, focusTask }: Pr
               <h2 id={`group-${group}`} className={group === "overdue" ? "text-sm font-semibold text-destructive" : "text-sm font-semibold"}>
                 {t(`groups.${group}`)} <span className="font-normal text-muted-foreground tabular-nums">{groups[group].length}</span>
               </h2>
-              <ul className="divide-y rounded-lg border">
+              <ul className="divide-y divide-white/[0.05] overflow-hidden rounded-2xl bg-card ring-1 ring-white/[0.07]">
                 {groups[group].map((task) => (
                   <TaskRowItem key={task.id} task={task} done={isDone(task)} onToggle={(done) => void toggle(task, done)} context={context} />
                 ))}
@@ -127,7 +127,7 @@ export function MyTasksView({ context, filters, open, completed, focusTask }: Pr
             {completed.rows.length === 0 ? (
               <p className="text-sm text-muted-foreground">{t("noDone")}</p>
             ) : (
-              <ul className="divide-y rounded-lg border">
+              <ul className="divide-y divide-white/[0.05] overflow-hidden rounded-2xl bg-card ring-1 ring-white/[0.07]">
                 {completed.rows.map((task) => (
                   <TaskRowItem key={task.id} task={task} done={isDone(task)} onToggle={(done) => void toggle(task, done)} context={context} />
                 ))}

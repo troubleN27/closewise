@@ -145,7 +145,7 @@ function NoteItem({ slug, note, canManage }: { slug: string; note: NoteView; can
   const author = note.authorName ?? t("unknownAuthor");
 
   return (
-    <li className="rounded-lg border p-3">
+    <li className="rounded-xl bg-surface-2 p-4 ring-1 ring-white/[0.06]">
       <div className="flex items-start gap-2">
         <Avatar className="size-7">
           {note.authorImage ? <AvatarImage src={note.authorImage} alt="" /> : null}

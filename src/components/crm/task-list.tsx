@@ -119,7 +119,7 @@ export function TaskRowItem({
   }
 
   return (
-    <li className="flex items-start gap-3 p-3 text-sm">
+    <li className="flex items-start gap-3 px-4 py-3.5 text-sm transition-colors hover:bg-white/[0.02]">
       <Checkbox
         checked={done}
         onCheckedChange={(value) => onToggle(Boolean(value))}

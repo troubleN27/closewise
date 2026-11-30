@@ -13,7 +13,7 @@ export async function LinkedDeals({ slug, deals, action }: { slug: string; deals
       {deals.length === 0 ? (
         <p className="py-6 text-sm text-muted-foreground">{t("noDeals")}</p>
       ) : (
-        <ul className="divide-y rounded-lg border">
+        <ul className="divide-y divide-white/[0.05] overflow-hidden rounded-2xl bg-card ring-1 ring-white/[0.07]">
           {deals.map((deal) => (
             <li key={deal.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 p-3 text-sm">
               <Link href={`/app/${slug}/deals/${deal.id}`} className="min-w-0 flex-1 truncate font-medium hover:underline">

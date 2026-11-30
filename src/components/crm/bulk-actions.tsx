@@ -66,7 +66,7 @@ export function BulkActions({
   if (selectedIds.length === 0) return null;
 
   return (
-    <div className="flex flex-wrap items-center gap-2 rounded-lg border bg-accent/50 px-3 py-2 text-sm" role="region" aria-label={t("actions")}>
+    <div className="flex flex-wrap items-center gap-2 rounded-2xl bg-surface-2 px-3.5 py-2.5 text-sm shadow-[0_0_0_1px_rgb(0_201_255/30%),0_14px_34px_-18px_rgb(0_201_255/60%)]" role="region" aria-label={t("actions")}>
       <span className="font-medium">{t("selected", { count: selectedIds.length })}</span>
       <div className="flex flex-wrap gap-1.5 sm:ml-2">
         <Button size="sm" variant="outline" onClick={() => setDialog("assign")}>

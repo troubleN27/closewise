@@ -168,7 +168,7 @@ function ImportDialog({
           <div className="grid gap-3">
             <label
               htmlFor={inputId}
-              className="grid cursor-pointer justify-items-center gap-2 rounded-lg border border-dashed p-8 text-center transition-colors hover:bg-muted/50 focus-within:ring-2 focus-within:ring-ring"
+              className="grid cursor-pointer justify-items-center gap-2 rounded-2xl border border-dashed border-white/15 bg-surface-2/60 p-8 text-center transition-colors hover:border-primary/40 hover:bg-primary/[0.03] focus-within:ring-2 focus-within:ring-ring"
             >
               <FileUpIcon className="size-8 text-muted-foreground" aria-hidden />
               <span className="font-medium">{t("chooseFile")}</span>
@@ -233,7 +233,7 @@ function ImportDialog({
 
             <div className="grid gap-2">
               <h3 className="text-sm font-medium">{t("preview", { count: Math.min(PREVIEW_ROWS, step.csv.rows.length) })}</h3>
-              <div className="overflow-x-auto rounded-lg border">
+              <div className="overflow-x-auto rounded-xl ring-1 ring-white/[0.08]">
                 <Table>
                   <TableHeader>
                     <TableRow>
@@ -287,7 +287,7 @@ function ImportDialog({
               <Spinner />
               {t("progress", { done: step.done, total: step.total })}
             </div>
-            <div className="h-2 overflow-hidden rounded-full bg-muted">
+            <div className="h-2 overflow-hidden rounded-full bg-white/[0.06]">
               <div
                 className="h-full rounded-full bg-primary transition-[width]"
                 style={{ width: `${step.total ? (step.done / step.total) * 100 : 0}%` }}
@@ -307,7 +307,7 @@ function ImportDialog({
                   ...(entity === "contacts" ? ([["companiesCreated", step.report.companiesCreated]] as const) : []),
                 ] as const
               ).map(([key, value]) => (
-                <div key={key} className="rounded-lg border p-3">
+                <div key={key} className="rounded-xl bg-surface-2 p-3 ring-1 ring-white/[0.06]">
                   <dt className="text-xs text-muted-foreground">{t(`report.${key}`)}</dt>
                   <dd className="text-xl font-semibold tabular-nums">{value}</dd>
                 </div>
@@ -316,7 +316,7 @@ function ImportDialog({
             {step.report.errors.length > 0 ? (
               <div className="grid gap-2">
                 <h3 className="text-sm font-medium">{t("report.errorsTitle")}</h3>
-                <ul className="grid max-h-48 gap-1 overflow-y-auto rounded-lg border p-3 text-sm">
+                <ul className="grid max-h-48 gap-1 overflow-y-auto rounded-xl bg-surface-2 p-3 text-sm ring-1 ring-white/[0.06]">
                   {step.report.errors.slice(0, 50).map((error) => (
                     <li key={error.line}>
                       {t("report.errorLine", {

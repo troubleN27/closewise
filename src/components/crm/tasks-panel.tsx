@@ -33,7 +33,7 @@ export function TasksPanel({
       {tasks.length === 0 ? (
         <p className="py-6 text-sm text-muted-foreground">{tCard("noTasks")}</p>
       ) : (
-        <ul className="divide-y rounded-lg border">
+        <ul className="divide-y divide-white/[0.05] overflow-hidden rounded-2xl bg-card ring-1 ring-white/[0.07]">
           {tasks.map((task) => (
             <TaskRowItem
               key={task.id}

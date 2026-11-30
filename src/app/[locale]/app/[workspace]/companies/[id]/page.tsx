@@ -77,7 +77,7 @@ export default async function CompanyPage({ params }: Props) {
           />
         }
       />
-      <div className="grid gap-4 p-4 sm:p-6">
+      <div className="grid gap-5 p-4 sm:p-6 md:px-7">
         <Link href={`/app/${ctx.slug}/companies`} className="inline-flex w-fit items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
           <ArrowLeftIcon className="size-4" aria-hidden />
           {t("back")}

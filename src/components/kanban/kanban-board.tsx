@@ -214,7 +214,7 @@ export function KanbanBoard({ slug, currency, stages, deals }: Props) {
       onDragCancel={onDragCancel}
       accessibility={{ announcements, screenReaderInstructions: { draggable: t("announce.instructions") } }}
     >
-      <div className="relative flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-4 sm:snap-none sm:px-6" role="list" aria-label={t("label")}>
+      <div className="relative flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 sm:snap-none sm:px-6 md:px-7" role="list" aria-label={t("label")}>
         {stages.map((stage) => (
           <KanbanColumn
             key={stage.id}
@@ -227,7 +227,7 @@ export function KanbanBoard({ slug, currency, stages, deals }: Props) {
           />
         ))}
       </div>
-      <DragOverlay>{activeDeal ? <DealCardBody deal={activeDeal} slug={slug} overlay /> : null}</DragOverlay>
+      <DragOverlay dropAnimation={{ duration: 280, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }}>{activeDeal ? <DealCardBody deal={activeDeal} slug={slug} overlay /> : null}</DragOverlay>
     </DndContext>
   );
 }
@@ -260,21 +260,25 @@ function KanbanColumn({
       role="listitem"
       aria-labelledby={`stage-${stage.id}`}
       className={cn(
-        "flex w-[85vw] max-w-80 shrink-0 snap-start flex-col rounded-xl bg-muted/50 sm:w-72",
-        isOver && "ring-2 ring-primary/30",
+        "relative flex w-[85vw] max-w-80 shrink-0 snap-start flex-col overflow-hidden rounded-2xl bg-surface/80 ring-1 ring-white/[0.06] transition-[box-shadow,background-color] duration-200 sm:w-72",
+        isOver && "bg-primary/[0.04] ring-primary/40",
       )}
     >
-      <header className="grid gap-0.5 px-3 pt-3 pb-2">
+      {/* Stage progress: how far along the pipeline this stage is (its win probability). */}
+      <div aria-hidden className="h-0.5 bg-white/[0.05]">
+        <div className="brand-fill h-full" style={{ width: `${Math.min(Math.max(stage.probability, 0), 100)}%` }} />
+      </div>
+      <header className="grid gap-1 px-3.5 pt-3.5 pb-3">
         <div className="flex items-center justify-between gap-2">
-          <h2 id={`stage-${stage.id}`} className="truncate text-sm font-semibold">
+          <h2 id={`stage-${stage.id}`} className="truncate text-sm font-bold tracking-[-0.01em]">
             {stage.name}
           </h2>
-          <span className="rounded-full bg-background px-2 text-xs text-muted-foreground tabular-nums" aria-label={t("count", { count: deals.length })}>
+          <span className="flex h-5 min-w-6 items-center justify-center rounded-full bg-white/[0.07] px-1.5 text-[0.6875rem] font-medium text-foreground/80 tabular-nums" aria-label={t("count", { count: deals.length })}>
             {deals.length}
           </span>
         </div>
         <p className="text-xs text-muted-foreground tabular-nums">
-          <span className="font-medium text-foreground">{money(totals.get(currency) ?? 0, currency)}</span>
+          <span className="font-semibold text-foreground">{money(totals.get(currency) ?? 0, currency)}</span>
           {" · "}
           {t("probability", { value: stage.probability })}
         </p>
@@ -285,7 +289,7 @@ function KanbanColumn({
         ) : null}
       </header>
       <SortableContext id={stage.id} items={deals.map((deal) => deal.id)} strategy={verticalListSortingStrategy}>
-        <ol ref={setNodeRef} className="grid min-h-24 flex-1 content-start gap-2 px-2 pb-2">
+        <ol ref={setNodeRef} className="grid min-h-24 flex-1 content-start gap-2 px-2 pb-2.5">
           {deals.map((deal) => (
             <SortableDealCard
               key={deal.id}
@@ -296,7 +300,7 @@ function KanbanColumn({
             />
           ))}
           {deals.length === 0 ? (
-            <li className="rounded-lg border border-dashed px-3 py-6 text-center text-xs text-muted-foreground">{t("emptyColumn")}</li>
+            <li className="rounded-xl border border-dashed border-white/10 px-3 py-7 text-center text-xs text-muted-foreground">{t("emptyColumn")}</li>
           ) : null}
         </ol>
       </SortableContext>

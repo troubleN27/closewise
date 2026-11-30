@@ -6,12 +6,12 @@ type Variant = "table" | "board" | "record" | "tasks";
 export function PageSkeleton({ variant }: { variant: Variant }) {
   return (
     <div aria-busy className="flex min-h-0 flex-1 flex-col">
-      <div className="flex h-14 shrink-0 items-center gap-3 border-b px-4">
-        <Skeleton className="size-6" />
-        <Skeleton className="h-5 w-32" />
-        <Skeleton className="ml-auto h-8 w-28" />
+      <div className="relative flex h-16 shrink-0 items-center gap-3 border-b border-white/[0.06] px-4 md:h-[4.5rem] md:px-7">
+        <div aria-hidden className="glow-top pointer-events-none absolute inset-0" />
+        <Skeleton className="relative h-7 w-40" />
+        <Skeleton className="relative ml-auto h-9 w-60 rounded-full" />
       </div>
-      <div className="grid content-start gap-4 p-4 sm:p-6">{CONTENT[variant]}</div>
+      <div className="grid content-start gap-4 p-4 sm:p-6 md:px-7">{CONTENT[variant]}</div>
     </div>
   );
 }

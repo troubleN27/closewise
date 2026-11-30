@@ -72,7 +72,7 @@ export function SortableDealCard({ deal, slug, stages, onMoveTo }: CardProps) {
             {...attributes}
             onKeyDown={listeners?.onKeyDown as React.KeyboardEventHandler | undefined}
             aria-label={t("dragHandle", { title: deal.title })}
-            className="-ml-1 flex size-6 shrink-0 cursor-grab items-center justify-center rounded text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+            className="-ml-1 flex size-6 shrink-0 cursor-grab items-center justify-center rounded-md text-muted-foreground/60 transition-colors hover:bg-white/[0.06] hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
           >
             <GripVerticalIcon className="size-4" aria-hidden />
           </button>
@@ -133,15 +133,16 @@ export function DealCardBody({
   return (
     <article
       className={cn(
-        "grid gap-1.5 rounded-lg border bg-card p-2.5 text-sm shadow-xs",
-        overlay && "cursor-grabbing shadow-lg ring-2 ring-primary/40",
+        "grid gap-2 rounded-xl bg-surface-2 p-3 text-sm ring-1 ring-white/[0.06] transition-[box-shadow,transform,background-color] duration-200 hover:bg-surface-3 hover:ring-white/[0.12]",
+        overlay &&
+          "-rotate-[1.5deg] cursor-grabbing bg-surface-3 shadow-[0_24px_50px_-18px_rgb(0_0_0/90%),0_0_0_1px_rgb(0_201_255/45%),0_0_30px_-8px_rgb(0_201_255/45%)]",
       )}
     >
       <div className="flex items-start gap-1">
         {handle ?? <GripVerticalIcon className="-ml-1 size-6 shrink-0 p-1 text-muted-foreground" aria-hidden />}
         <Link
           href={`/app/${slug}/deals/${deal.id}`}
-          className="min-w-0 flex-1 font-medium leading-6 break-words hover:underline"
+          className="min-w-0 flex-1 leading-6 font-medium break-words decoration-white/30 underline-offset-4 hover:underline"
           draggable={false}
         >
           {deal.title}
@@ -149,16 +150,16 @@ export function DealCardBody({
         {menu}
       </div>
       <div className="flex items-center justify-between gap-2 pl-5">
-        <span className="font-semibold tabular-nums">{money(deal.amount, deal.currency)}</span>
+        <span className="text-[0.9375rem] font-bold tracking-[-0.01em] tabular-nums">{money(deal.amount, deal.currency)}</span>
         {deal.overdue ? (
-          <span className="inline-flex items-center gap-1 text-xs font-medium text-destructive">
-            <AlertCircleIcon className="size-3.5" aria-hidden />
+          <span className="inline-flex h-5 items-center gap-1 rounded-full border border-destructive/25 bg-destructive/10 px-2 text-[0.6875rem] font-medium text-destructive">
+            <AlertCircleIcon className="size-3" aria-hidden />
             {t("overdueTask")}
           </span>
         ) : null}
       </div>
       {client || deal.expectedCloseDate || deal.ownerName ? (
-        <div className="flex items-center gap-2 pl-5 text-xs text-muted-foreground">
+        <div className="flex items-center gap-2 border-t border-white/[0.05] pt-2 pl-5 text-xs text-muted-foreground">
           <span className="min-w-0 flex-1 truncate">{client}</span>
           {deal.expectedCloseDate ? (
             <span className="inline-flex shrink-0 items-center gap-1">

@@ -176,7 +176,7 @@ export function DealStatusBar({
           <>
             <Button
               size="sm"
-              className="bg-success text-white hover:bg-success/90"
+              className="bg-success font-semibold text-black [background-image:none] hover:bg-success/90"
               disabled={busy}
               onClick={() => act(() => markDealWon(slug, dealId), t("status.wonToast"))}
             >

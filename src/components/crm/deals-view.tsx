@@ -56,7 +56,7 @@ export function DealsView(props: Props) {
 
   return (
     <div className="grid min-w-0 gap-3 py-4 sm:py-6">
-      <div className="flex flex-wrap items-center gap-2 px-4 sm:px-6">
+      <div className="flex flex-wrap items-center gap-2 px-4 sm:px-6 md:px-7">
         <Select
           value={pipeline.id}
           onValueChange={(value) => setQuery({ pipeline: value, stage: null })}
@@ -72,7 +72,7 @@ export function DealsView(props: Props) {
             ))}
           </SelectContent>
         </Select>
-        <div className="inline-flex rounded-lg border p-0.5" role="group" aria-label={t("viewLabel")}>
+        <div className="inline-flex rounded-full bg-surface-2 p-1 ring-1 ring-white/[0.07]" role="group" aria-label={t("viewLabel")}>
           {(["board", "list"] as const).map((view) => {
             const Icon = view === "board" ? KanbanSquareIcon : ListIcon;
             const active = filters.view === view;
@@ -81,6 +81,7 @@ export function DealsView(props: Props) {
                 key={view}
                 variant={active ? "secondary" : "ghost"}
                 size="sm"
+                className="h-7 rounded-full"
                 aria-pressed={active}
                 onClick={() => setQuery({ view: view === "list" ? "list" : null, page: null })}
               >
@@ -102,7 +103,7 @@ export function DealsView(props: Props) {
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center gap-2 px-4 sm:px-6" role="group" aria-label={tTable("filters")}>
+      <div className="flex flex-wrap items-center gap-2 px-4 sm:px-6 md:px-7" role="group" aria-label={tTable("filters")}>
         <SearchInput value={filters.q ?? ""} onChange={(q) => setQuery({ q })} placeholder={t("searchPlaceholder")} />
         <OwnerSelect
           members={members}
@@ -240,8 +241,7 @@ export function DealStatusBadge({ status }: { status: string }) {
   const t = useTranslations("app.card.dealStatus");
   return (
     <Badge
-      variant={status === "lost" ? "destructive" : "secondary"}
-      className={status === "won" ? "bg-success/15 text-success" : undefined}
+      variant={status === "lost" ? "destructive" : status === "won" ? "success" : "default"}
     >
       {t(status as "open" | "won" | "lost")}
     </Badge>
@@ -349,7 +349,7 @@ function DealsTable({
   );
 
   return (
-    <div className="grid gap-3 px-4 sm:px-6">
+    <div className="grid gap-3 px-4 sm:px-6 md:px-7">
       <DataTable
         rows={rows}
         columns={columns}

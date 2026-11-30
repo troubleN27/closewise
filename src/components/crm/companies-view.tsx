@@ -131,7 +131,7 @@ export function CompaniesView(props: Props) {
   }
 
   return (
-    <div className="grid gap-3 p-4 sm:p-6">
+    <div className="grid gap-4 p-4 sm:p-6 md:px-7">
       <DataTable
         rows={rows}
         columns={columns}
