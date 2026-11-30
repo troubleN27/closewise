@@ -199,50 +199,35 @@
     transition-duration: 0.01ms !important;
   }
 }
-/* Public site: the hero deal moving from "Negotiation" to "Won" (played once, see PipelineStrip). */
-@keyframes cw-deal-leave {
-  0%,
-  30% {
-    opacity: 1;
-    transform: none;
-  }
-  60% {
-    opacity: 0;
-    transform: translateX(1.75rem);
-    height: 4.25rem;
-    padding-block: 0.5rem;
-    border-width: 1px;
-  }
-  100% {
-    opacity: 0;
-    transform: translateX(1.75rem);
-    height: 0;
-    padding-block: 0;
-    border-width: 0;
-    margin-top: -0.5rem;
+
+/*
+ * Entrance targets stay hidden until GSAP reveals them (see components/motion/reveal.tsx).
+ * Safety net: if scripts are slow or fail, they show anyway after 2.5 s
+ * (GSAP keeps control of opacity, so an unfinished entrance still plays).
+ */
+@keyframes cw-reveal-fallback {
+  to {
+    visibility: visible;
   }
 }
 
-@keyframes cw-deal-arrive {
-  0%,
-  45% {
-    opacity: 0;
-    transform: translateX(-1.75rem);
-  }
-  80% {
-    opacity: 1;
-    transform: none;
-    box-shadow: 0 0 0 4px color-mix(in oklab, var(--success) 35%, transparent);
-  }
-  100% {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-/* Entrance targets stay hidden until GSAP reveals them (see components/motion/reveal.tsx). */
 @media (prefers-reduced-motion: no-preference) {
   [data-reveal] {
     visibility: hidden;
+    animation: cw-reveal-fallback 0s linear 2.5s forwards;
+  }
+}
+
+/* Public site: the hero deal hand-off (components/marketing/deal-handoff.tsx). */
+@media (prefers-reduced-motion: no-preference) {
+  [data-arrive] {
+    visibility: hidden;
+    animation: cw-reveal-fallback 0s linear 2.5s forwards;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-leave] {
+    display: none;
   }
 }

@@ -19,19 +19,19 @@ export async function SiteHeader() {
   ];
 
   return (
-    <header className="sticky top-0 z-40 border-b border-transparent bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70">
-      <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-2 px-4 sm:px-6">
-        <Link href="/" aria-label={tCommon("brand")} className="mr-4 rounded-md">
+    <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-black/85">
+      <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-2 px-4 sm:px-6 md:h-[4.5rem]">
+        <Link href="/" aria-label={tCommon("brand")} className="mr-6 rounded-md">
           <Logo />
         </Link>
-        <nav aria-label={t("menu")} className="hidden items-center gap-1 md:flex">
+        <nav aria-label={t("menu")} className="hidden items-center gap-0.5 rounded-full bg-surface-2/80 p-1 ring-1 ring-white/[0.07] md:flex">
           {links.map((link) => (
-            <Button key={link.href} asChild variant="ghost" size="sm">
+            <Button key={link.href} asChild variant="ghost" size="sm" className="h-7 rounded-full px-3.5">
               <Link href={link.href}>{link.label}</Link>
             </Button>
           ))}
         </nav>
-        <div className="ml-auto flex items-center gap-1">
+        <div className="ml-auto flex items-center gap-2">
           <LocaleSwitcher />
           {signedIn ? (
             <Button asChild size="sm" className="hidden sm:inline-flex">

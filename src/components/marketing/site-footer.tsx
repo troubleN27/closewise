@@ -29,8 +29,9 @@ export async function SiteFooter() {
   ];
 
   return (
-    <footer className="border-t">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:grid-cols-[1fr_auto_auto] sm:gap-16 sm:px-6">
+    <footer className="relative isolate overflow-hidden border-t border-white/[0.06]">
+      <div aria-hidden className="brand-fill absolute inset-x-0 top-0 h-px opacity-40" />
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:grid-cols-[1fr_auto_auto] sm:gap-20 sm:px-6">
         <div>
           <Logo />
           <p className="mt-3 text-sm text-muted-foreground">{t("tagline")}</p>
@@ -38,11 +39,11 @@ export async function SiteFooter() {
         </div>
         {groups.map((group) => (
           <nav key={group.title} aria-label={group.title}>
-            <h2 className="text-sm font-semibold">{group.title}</h2>
-            <ul className="mt-3 grid gap-2 text-sm text-muted-foreground">
+            <h2 className="text-[0.6875rem] font-medium tracking-[0.12em] text-muted-foreground uppercase">{group.title}</h2>
+            <ul className="mt-4 grid gap-2.5 text-sm text-foreground/80">
               {group.links.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="rounded-sm hover:text-foreground">
+                  <Link href={link.href} className="rounded-sm transition-colors hover:text-[#7ff3c9]">
                     {link.label}
                   </Link>
                 </li>

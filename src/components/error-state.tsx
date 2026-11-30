@@ -29,12 +29,15 @@ export function ErrorState({
       role="alert"
       className={
         fullScreen
-          ? "flex min-h-svh flex-col items-center justify-center gap-4 px-4 text-center"
-          : "flex flex-1 flex-col items-center justify-center gap-4 px-4 py-24 text-center"
+          ? "relative isolate flex min-h-svh flex-col items-center justify-center gap-4 px-4 text-center"
+          : "relative isolate flex flex-1 flex-col items-center justify-center gap-4 px-4 py-24 text-center"
       }
     >
-      <TriangleAlertIcon className="size-10 text-warning" aria-hidden />
-      <h1 className="text-xl font-semibold">{t("title")}</h1>
+      <div aria-hidden className="glow-top pointer-events-none absolute inset-x-0 top-0 -z-10 h-[26rem]" />
+      <span className="flex size-16 items-center justify-center rounded-2xl bg-surface-2 shadow-[0_0_48px_-12px_rgb(245_181_74/55%)] ring-1 ring-white/10">
+        <TriangleAlertIcon className="size-7 text-warning" aria-hidden />
+      </span>
+      <h1 className="mt-2 text-2xl font-bold tracking-[-0.02em]">{t("title")}</h1>
       <p className="max-w-sm text-sm text-muted-foreground">{t("text")}</p>
       <div className="flex flex-wrap justify-center gap-2">
         <Button onClick={() => retry()}>{t("retry")}</Button>

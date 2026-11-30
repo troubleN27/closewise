@@ -34,7 +34,7 @@ export function PricingPlans({ ctaHref }: { ctaHref: string }) {
 
   return (
     <div>
-      <div role="radiogroup" aria-label={t("interval.label")} className="inline-flex rounded-lg bg-muted p-1">
+      <div role="radiogroup" aria-label={t("interval.label")} className="inline-flex rounded-full bg-surface-2 p-1 ring-1 ring-white/[0.07]">
         {(["month", "year"] as const).map((value) => (
           <button
             key={value}
@@ -43,17 +43,17 @@ export function PricingPlans({ ctaHref }: { ctaHref: string }) {
             aria-checked={interval === value}
             onClick={() => setInterval(value)}
             className={cn(
-              "rounded-md px-4 py-1.5 text-sm font-medium text-muted-foreground transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
-              interval === value && "bg-background text-foreground shadow-sm",
+              "rounded-full px-4 py-1.5 text-sm font-medium text-muted-foreground transition-colors duration-200 outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+              interval === value && "bg-white/[0.1] text-foreground",
             )}
           >
             {t(`interval.${value}`)}
-            {value === "year" ? <span className="ml-2 text-xs text-success">{t("interval.save")}</span> : null}
+            {value === "year" ? <span className="ml-2 text-xs font-semibold text-success">{t("interval.save")}</span> : null}
           </button>
         ))}
       </div>
 
-      <div className="mt-8 grid gap-6 md:grid-cols-2">
+      <div className="mt-10 grid gap-5 md:grid-cols-2">
         <PlanCard
           name={t("free.name")}
           text={t("free.text")}
@@ -106,21 +106,22 @@ function PlanCard({
   return (
     <section
       className={cn(
-        "flex flex-col rounded-2xl border bg-card p-6 sm:p-8",
-        highlighted && "border-primary ring-1 ring-primary",
+        "relative isolate flex flex-col overflow-hidden rounded-3xl bg-surface p-7 ring-1 ring-white/[0.08] sm:p-9",
+        highlighted && "shadow-[0_40px_90px_-40px_rgb(0_201_255/55%)] ring-primary/45",
       )}
     >
-      <h2 className="text-xl font-semibold">{name}</h2>
+      {highlighted ? <div aria-hidden className="glow-top pointer-events-none absolute inset-0 -z-10 opacity-90" /> : null}
+      <h2 className="text-xl font-bold tracking-[-0.02em]">{name}</h2>
       <p className="mt-1 text-sm text-muted-foreground">{text}</p>
       <p className="mt-6 flex items-baseline gap-2">
-        <span className="text-5xl font-semibold tracking-tight tabular-nums">{price}</span>
+        <span key={price} className="animate-in text-6xl font-bold tracking-[-0.05em] tabular-nums duration-500 fade-in-0 slide-in-from-bottom-2">{price}</span>
         <span className="text-muted-foreground">{per}</span>
       </p>
       <p className="mt-1 h-5 text-sm text-muted-foreground">{hint}</p>
       <ul className="mt-6 grid flex-1 content-start gap-3">
         {items.map((item) => (
           <li key={item} className="flex gap-3 text-sm">
-            <CheckIcon aria-hidden className="mt-0.5 size-4 shrink-0 text-primary" />
+            <CheckIcon aria-hidden className="mt-0.5 size-4 shrink-0 text-[#7ff3c9]" />
             {item}
           </li>
         ))}

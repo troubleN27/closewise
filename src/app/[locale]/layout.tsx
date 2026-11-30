@@ -38,7 +38,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
     <html lang={locale} className={`${onest.variable} dark h-full antialiased`}>
       <body className="min-h-full bg-background text-foreground">
         <noscript>
-          <style>{"[data-reveal]{visibility:visible!important}"}</style>
+          <style>{"[data-reveal],[data-arrive]{visibility:visible!important}[data-leave]{display:none}"}</style>
         </noscript>
         <NextIntlClientProvider>
           <Providers>{children}</Providers>

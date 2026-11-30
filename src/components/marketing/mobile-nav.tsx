@@ -29,7 +29,7 @@ export function MobileNav({ title, links, actions }: { title: string; links: Nav
               key={link.href}
               href={link.href}
               onClick={() => setOpen(false)}
-              className="rounded-md px-2 py-2.5 text-base font-medium hover:bg-muted"
+              className="rounded-xl px-3 py-3 text-lg font-semibold tracking-[-0.01em] transition-colors hover:bg-white/[0.05]"
             >
               {link.label}
             </Link>
@@ -37,7 +37,7 @@ export function MobileNav({ title, links, actions }: { title: string; links: Nav
         </nav>
         <div className="mt-4 grid gap-2 px-4">
           {actions.map((action) => (
-            <Button key={action.href} asChild variant={action.primary ? "default" : "outline"} className="h-10">
+            <Button key={action.href} asChild variant={action.primary ? "default" : "outline"} size="lg">
               <Link href={action.href} onClick={() => setOpen(false)}>
                 {action.label}
               </Link>
