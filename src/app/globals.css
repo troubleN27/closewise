@@ -7,6 +7,11 @@
 @theme inline {
   --color-background: var(--background);
   --color-brand: var(--brand);
+  --color-brand-from: var(--brand-from);
+  --color-brand-to: var(--brand-to);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-foreground: var(--foreground);
@@ -51,77 +56,53 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/*
+ * Closewise palette — a single dark theme (SPEC §10).
+ * Black canvas, near-black surfaces, one brand gradient #92FE9D → #00C9FF.
+ */
 :root {
-  /* Brand palette (SPEC §10) */
-  --brand: #7c3aed;
-  --success: #10b981;
-  --warning: #f59e0b;
-  --background: #ffffff;
-  --foreground: #0f172a;
-  --card: #ffffff;
-  --card-foreground: #0f172a;
-  --popover: #ffffff;
-  --popover-foreground: #0f172a;
-  --primary: #7c3aed;
-  --primary-foreground: #ffffff;
-  --secondary: #f1f5f9;
-  --secondary-foreground: #0f172a;
-  --muted: #f1f5f9;
-  --muted-foreground: #64748b;
-  --accent: #f3efff;
-  --accent-foreground: #4c1d95;
-  --destructive: #ef4444;
-  --border: #e2e8f0;
-  --input: #e2e8f0;
-  --ring: #7c3aed;
-  --chart-1: #7c3aed;
-  --chart-2: #10b981;
-  --chart-3: #f59e0b;
-  --chart-4: #0ea5e9;
-  --chart-5: #64748b;
-  --radius: 0.625rem;
-  --sidebar: #f8fafc;
-  --sidebar-foreground: #0f172a;
-  --sidebar-primary: #7c3aed;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #eef2f7;
-  --sidebar-accent-foreground: #0f172a;
-  --sidebar-border: #e2e8f0;
-  --sidebar-ring: #7c3aed;
-}
-
-.dark {
-  --background: #0b1020;
-  --foreground: #e2e8f0;
-  --card: #111729;
-  --card-foreground: #e2e8f0;
-  --popover: #111729;
-  --popover-foreground: #e2e8f0;
-  --primary: #8b5cf6;
-  --primary-foreground: #ffffff;
-  --secondary: #1b2236;
-  --secondary-foreground: #e2e8f0;
-  --muted: #1b2236;
-  --muted-foreground: #94a3b8;
-  --accent: #231a3d;
-  --accent-foreground: #ddd6fe;
-  --destructive: #ef4444;
-  --border: rgb(255 255 255 / 9%);
-  --input: rgb(255 255 255 / 14%);
-  --ring: #8b5cf6;
-  --chart-1: #8b5cf6;
-  --chart-2: #10b981;
-  --chart-3: #f59e0b;
-  --chart-4: #38bdf8;
-  --chart-5: #94a3b8;
-  --sidebar: #0e1424;
-  --sidebar-foreground: #e2e8f0;
-  --sidebar-primary: #8b5cf6;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #1b2236;
-  --sidebar-accent-foreground: #e2e8f0;
-  --sidebar-border: rgb(255 255 255 / 8%);
-  --sidebar-ring: #8b5cf6;
+  color-scheme: dark;
+  --brand-from: #92fe9d;
+  --brand-to: #00c9ff;
+  --gradient-brand: linear-gradient(100deg, var(--brand-from) 0%, var(--brand-to) 100%);
+  --brand: #00c9ff;
+  --success: #6ff0a0;
+  --warning: #f5b54a;
+  --background: #000000;
+  --foreground: #ffffff;
+  --surface: #0b0c0d;
+  --surface-2: #121415;
+  --surface-3: #191c1d;
+  --card: #0b0c0d;
+  --card-foreground: #ffffff;
+  --popover: #121415;
+  --popover-foreground: #ffffff;
+  --primary: #00c9ff;
+  --primary-foreground: #000000;
+  --secondary: #16191a;
+  --secondary-foreground: #ffffff;
+  --muted: #141617;
+  --muted-foreground: #898989;
+  --accent: #15201f;
+  --accent-foreground: #c9fff0;
+  --destructive: #ff5a5f;
+  --border: rgb(255 255 255 / 8%);
+  --input: rgb(255 255 255 / 11%);
+  --ring: #00c9ff;
+  --chart-1: #2ee6c8;
+  --chart-2: #92fe9d;
+  --chart-3: #00c9ff;
+  --chart-4: #1f8f86;
+  --chart-5: #4d5759;
+  --radius: 0.75rem;
+  --sidebar: #08090a;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #00c9ff;
+  --sidebar-primary-foreground: #000000;
+  --sidebar-accent: #131617;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgb(255 255 255 / 6%);
+  --sidebar-ring: #00c9ff;
 }
 
 @layer base {
@@ -136,6 +117,67 @@
   }
   html {
     @apply font-sans;
+    background: var(--background);
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--brand-to) 35%, transparent);
+    color: #fff;
+  }
+  /* Quiet, thin scrollbars that sit on the dark canvas. */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(255 255 255 / 14%) transparent;
+  }
+  :focus-visible {
+    outline-color: var(--ring);
+  }
+}
+
+/* Brand gradient fill — primary actions, the active nav item, the language thumb. */
+@utility brand-fill {
+  background-image: var(--gradient-brand);
+}
+
+/* Gradient that drifts on hover (used by the primary button). */
+@utility brand-fill-shift {
+  background-image: linear-gradient(100deg, var(--brand-from) 0%, var(--brand-to) 50%, var(--brand-from) 100%);
+  background-size: 200% 100%;
+  background-position: 0% 50%;
+}
+
+/* The teal haze behind page headers, as on the reference dashboard. */
+@utility glow-top {
+  background-image:
+    radial-gradient(60% 120% at 78% -30%, rgb(0 201 255 / 30%) 0%, transparent 60%),
+    radial-gradient(50% 120% at 30% -40%, rgb(146 254 157 / 20%) 0%, transparent 62%);
+}
+
+/* Small caps label: table heads, sidebar group titles. */
+@utility caps-label {
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+@keyframes cw-shimmer {
+  from {
+    background-position: 150% 0;
+  }
+  to {
+    background-position: -50% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 /* Public site: the hero deal moving from "Negotiation" to "Won" (played once, see PipelineStrip). */
@@ -176,5 +218,12 @@
   100% {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* Entrance targets stay hidden until GSAP reveals them (see components/motion/reveal.tsx). */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    visibility: hidden;
   }
 }

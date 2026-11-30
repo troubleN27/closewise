@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Onest } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -7,9 +7,10 @@ import { Providers } from "@/components/providers";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
 
-const inter = Inter({
+const onest = Onest({
   variable: "--font-sans",
   subsets: ["latin", "cyrillic"],
+  weight: ["400", "500", "700"],
   display: "swap",
 });
 
@@ -34,8 +35,11 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   setRequestLocale(locale);
 
   return (
-    <html lang={locale} className={`${inter.variable} h-full antialiased`} suppressHydrationWarning>
+    <html lang={locale} className={`${onest.variable} dark h-full antialiased`}>
       <body className="min-h-full bg-background text-foreground">
+        <noscript>
+          <style>{"[data-reveal]{visibility:visible!important}"}</style>
+        </noscript>
         <NextIntlClientProvider>
           <Providers>{children}</Providers>
         </NextIntlClientProvider>

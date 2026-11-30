@@ -2,25 +2,18 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
-import { useTheme } from "next-themes";
-import { ChevronsUpDownIcon, CircleUserIcon, LanguagesIcon, LogOutIcon, MonitorIcon, MoonIcon, SunIcon } from "lucide-react";
+import { ChevronsUpDownIcon, CircleUserIcon, LogOutIcon } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuLabel,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
   DropdownMenuSeparator,
-  DropdownMenuSub,
-  DropdownMenuSubContent,
-  DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { SidebarMenu, SidebarMenuButton, SidebarMenuItem, useSidebar } from "@/components/ui/sidebar";
-import { useChangeLocale } from "@/components/locale-switcher";
-import { routing, type Locale } from "@/i18n/routing";
+import { LocaleSwitcher } from "@/components/locale-switcher";
 import { Link } from "@/i18n/navigation";
 import { authClient } from "@/lib/auth-client";
 import { initials } from "@/lib/initials";
@@ -36,9 +29,7 @@ export function UserMenu({
   const tApp = useTranslations("app");
   const locale = useLocale();
   const router = useRouter();
-  const { theme, setTheme } = useTheme();
   const { isMobile, setOpenMobile } = useSidebar();
-  const { changeLocale } = useChangeLocale(true);
 
   async function signOut() {
     await authClient.signOut();
@@ -75,34 +66,10 @@ export function UserMenu({
                 {tApp("userMenu.profile")}
               </Link>
             </DropdownMenuItem>
-            <DropdownMenuSub>
-              <DropdownMenuSubTrigger>
-                <LanguagesIcon />
-                {t("language")}
-              </DropdownMenuSubTrigger>
-              <DropdownMenuSubContent>
-                <DropdownMenuRadioGroup value={locale} onValueChange={(value) => changeLocale(value as Locale)}>
-                  {routing.locales.map((item) => (
-                    <DropdownMenuRadioItem key={item} value={item}>
-                      {t(`languages.${item}`)}
-                    </DropdownMenuRadioItem>
-                  ))}
-                </DropdownMenuRadioGroup>
-              </DropdownMenuSubContent>
-            </DropdownMenuSub>
-            <DropdownMenuSub>
-              <DropdownMenuSubTrigger>
-                {theme === "dark" ? <MoonIcon /> : theme === "light" ? <SunIcon /> : <MonitorIcon />}
-                {t("theme")}
-              </DropdownMenuSubTrigger>
-              <DropdownMenuSubContent>
-                <DropdownMenuRadioGroup value={theme ?? "system"} onValueChange={setTheme}>
-                  <DropdownMenuRadioItem value="light">{t("themes.light")}</DropdownMenuRadioItem>
-                  <DropdownMenuRadioItem value="dark">{t("themes.dark")}</DropdownMenuRadioItem>
-                  <DropdownMenuRadioItem value="system">{t("themes.system")}</DropdownMenuRadioItem>
-                </DropdownMenuRadioGroup>
-              </DropdownMenuSubContent>
-            </DropdownMenuSub>
+            <div className="flex items-center justify-between gap-3 px-2 py-1.5 text-sm">
+              <span className="text-muted-foreground">{t("language")}</span>
+              <LocaleSwitcher persist />
+            </div>
             <DropdownMenuSeparator />
             <DropdownMenuItem onSelect={signOut}>
               <LogOutIcon />

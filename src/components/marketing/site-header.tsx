@@ -4,7 +4,6 @@ import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/brand/logo";
 import { LocaleSwitcher } from "@/components/locale-switcher";
 import { MobileNav } from "@/components/marketing/mobile-nav";
-import { ThemeToggle } from "@/components/marketing/theme-toggle";
 import { getSession } from "@/server/session";
 
 export async function SiteHeader() {
@@ -33,7 +32,6 @@ export async function SiteHeader() {
           ))}
         </nav>
         <div className="ml-auto flex items-center gap-1">
-          <ThemeToggle />
           <LocaleSwitcher />
           {signedIn ? (
             <Button asChild size="sm" className="hidden sm:inline-flex">

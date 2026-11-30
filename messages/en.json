@@ -17,12 +17,6 @@
       "ru": "Русский",
       "en": "English"
     },
-    "theme": "Theme",
-    "themes": {
-      "light": "Light",
-      "dark": "Dark",
-      "system": "System"
-    },
     "signIn": "Sign in",
     "signOut": "Sign out",
     "startFree": "Start for free",
@@ -1452,7 +1446,7 @@
         },
         {
           "title": "Cookies",
-          "body": "We only use necessary cookies: your sign-in session and your time zone for showing dates correctly. Your theme choice is stored in the browser. There are no advertising or analytics cookies."
+          "body": "We only use necessary cookies: your sign-in session and your time zone for showing dates correctly. There are no advertising or analytics cookies."
         },
         {
           "title": "Who can see your data",

@@ -20,12 +20,12 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Spinner } from "@/components/ui/spinner";
 import { FormField } from "@/components/auth/form-field";
 import { ImageUpload } from "@/components/settings/image-upload";
 import { usePathname, useRouter as useLocaleRouter } from "@/i18n/navigation";
-import { routing, type Locale } from "@/i18n/routing";
+import { type Locale } from "@/i18n/routing";
+import { LocaleSlider } from "@/components/locale-switcher";
 import { authClient } from "@/lib/auth-client";
 import { useAuthErrorMessage } from "@/lib/auth-errors";
 import { initials } from "@/lib/initials";
@@ -41,7 +41,6 @@ type ProfileUser = { name: string; email: string; image: string | null };
 
 export function ProfileForm({ user }: { user: ProfileUser }) {
   const t = useTranslations("app.settings.profile");
-  const tCommon = useTranslations("common");
   const locale = useLocale() as Locale;
   const router = useRouter();
   const localeRouter = useLocaleRouter();
@@ -109,23 +108,19 @@ export function ProfileForm({ user }: { user: ProfileUser }) {
               <Input id="profile-email" value={user.email} readOnly disabled />
             </Field>
             <Field>
-              <FieldLabel htmlFor="profile-locale">{t("language")}</FieldLabel>
+              <FieldLabel id="profile-locale-label">{t("language")}</FieldLabel>
               <Controller
                 control={form.control}
                 name="locale"
                 render={({ field }) => (
-                  <Select value={field.value} onValueChange={field.onChange}>
-                    <SelectTrigger id="profile-locale" className="w-full">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {routing.locales.map((item) => (
-                        <SelectItem key={item} value={item}>
-                          {tCommon(`languages.${item}`)}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
+                  <LocaleSlider
+                    size="md"
+                    className="w-fit"
+                    aria-labelledby="profile-locale-label"
+                    value={field.value}
+                    onChange={field.onChange}
+                    disabled={isSubmitting}
+                  />
                 )}
               />
             </Field>
