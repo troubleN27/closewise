@@ -19,7 +19,8 @@ Closewise — простая CRM для небольших команд (2–10 
 ## Стек
 
 - **Next.js 16** (App Router, TypeScript) — сайт, приложение и API
-- **Tailwind CSS 4 + shadcn/ui**, иконки lucide-react, уведомления Sonner
+- **Tailwind CSS 4 + shadcn/ui**, иконки lucide-react, уведомления Sonner; одна тёмная тема, шрифт Onest
+- **GSAP** (`gsap`, `@gsap/react`) — анимации интерфейса и сайта (с учётом `prefers-reduced-motion`)
 - **next-intl** — RU/EN
 - **Neon (PostgreSQL)** + **Drizzle ORM** / drizzle-kit
 - **Better Auth** — email и пароль, подтверждение email, сброс пароля, рабочие пространства и роли (плагин `organization`)
@@ -137,7 +138,7 @@ stripe login
 
 `npm run dev` на порту 3000 можно не останавливать. Созданные тестом пользователь, пространство и подписка Stripe удаляются после прогона. Отчёт о неудачном прогоне — `npx playwright show-report`.
 
-`npm run screenshots` запускает тот же сервер, создаёт пространства с примерами на RU и EN и сохраняет снимки (светлая и тёмная тема) в `public/screenshots/` — их показывает главная страница.
+`npm run screenshots` запускает тот же сервер, создаёт пространства с примерами на RU и EN и сохраняет снимки (`{locale}-{name}.png`) в `public/screenshots/` — их показывает главная страница.
 
 ## Структура
 

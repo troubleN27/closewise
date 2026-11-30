@@ -4,7 +4,7 @@ import { cleanupAccount, markWorkspacePro, newAccount, signUp } from "./helpers"
 
 /**
  * `npm run screenshots`: real screenshots of the app with sample data for the public site
- * (SPEC §9) — every page in RU and EN, light and dark theme, saved to `public/screenshots/`.
+ * (SPEC §9) — every page in RU and EN (the app has one dark theme), saved to `public/screenshots/`.
  */
 const OUT_DIR = path.resolve("public/screenshots");
 
@@ -35,8 +35,6 @@ const LOCALES = {
 } as const;
 
 type Locale = keyof typeof LOCALES;
-const THEMES = ["light", "dark"] as const;
-
 test.use({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
 
 for (const locale of Object.keys(LOCALES) as Locale[]) {
@@ -86,19 +84,17 @@ for (const locale of Object.keys(LOCALES) as Locale[]) {
         { name: "dashboard", url: `${base}/dashboard?period=last_12_months` },
       ];
 
-      for (const theme of THEMES) {
-        await page.emulateMedia({ colorScheme: theme, reducedMotion: "reduce" });
-        await page.evaluate((value) => localStorage.setItem("theme", value), theme);
-        for (const shot of shots) {
-          await page.goto(shot.url);
-          await page.waitForLoadState("networkidle");
-          await shot.prepare?.(page);
-          // Hide the Next.js dev indicator and the text caret.
-          await page.addStyleTag({ content: "nextjs-portal{display:none!important} *{caret-color:transparent!important}" });
-          await page.mouse.move(0, 899);
-          await page.waitForTimeout(800);
-          await page.screenshot({ path: path.join(OUT_DIR, `${locale}-${shot.name}-${theme}.png`) });
-        }
+      // Reduced motion: entrances, counters and charts are captured in their final state.
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      for (const shot of shots) {
+        await page.goto(shot.url);
+        await page.waitForLoadState("networkidle");
+        await shot.prepare?.(page);
+        // Hide the Next.js dev indicator and the text caret.
+        await page.addStyleTag({ content: "nextjs-portal{display:none!important} *{caret-color:transparent!important}" });
+        await page.mouse.move(0, 899);
+        await page.waitForTimeout(800);
+        await page.screenshot({ path: path.join(OUT_DIR, `${locale}-${shot.name}.png`) });
       }
     });
   });

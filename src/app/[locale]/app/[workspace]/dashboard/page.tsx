@@ -37,7 +37,7 @@ export default async function DashboardPage({ params, searchParams }: PageProps<
     <>
       <TimezoneSync serverTimeZone={timeZone} />
       <PageHeader title={t("title")} />
-      <div className="grid gap-5 p-4 sm:p-6 md:gap-6 md:px-7">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-5 p-4 sm:p-6 md:gap-6 md:px-7">
         <DashboardFilters
           period={scope.period}
           pipelineId={scope.pipelineId}

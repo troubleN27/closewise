@@ -34,7 +34,7 @@ export function Screenshot({
     <figure className={cn("relative isolate", className)}>
       <div
         aria-hidden
-        className="absolute -inset-x-6 -bottom-8 top-1/3 -z-10 rounded-[40px] [background-image:radial-gradient(60%_60%_at_50%_60%,rgb(0_201_255/22%),transparent_70%)] blur-2xl"
+        className="absolute inset-x-2 -bottom-8 top-1/3 -z-10 rounded-[40px] [background-image:radial-gradient(60%_60%_at_50%_60%,rgb(0_201_255/22%),transparent_70%)] blur-2xl"
       />
       <div className="overflow-hidden rounded-2xl bg-surface p-1.5 shadow-[0_40px_90px_-40px_rgb(0_0_0/95%)] ring-1 ring-white/10">
         <div aria-hidden className="flex items-center gap-1.5 px-2.5 pt-1 pb-2">
