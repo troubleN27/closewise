@@ -1,77 +1,52 @@
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { toLocale } from "@/i18n/routing";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { PageHeader } from "@/components/app/page-header";
-import { getDefaultPipeline } from "@/server/pipelines";
+import { DashboardFilters } from "@/components/dashboard/dashboard-filters";
+import { KeyMetrics, ProReports, StageTotals } from "@/components/dashboard/dashboard-sections";
+import { TimezoneSync } from "@/components/dashboard/timezone-sync";
 import { requireWorkspacePage } from "@/lib/access";
-import { requireSession } from "@/server/session";
+import { parseDashboardFilters } from "@/lib/crm-filters";
+import { TIME_ZONE_COOKIE, toTimeZone } from "@/lib/timezone";
+import { getDashboard, resolveDashboardScope } from "@/server/dashboard";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/app/[workspace]/dashboard">): Promise<Metadata> {
   const t = await getTranslations({ locale: toLocale((await params).locale), namespace: "app.nav" });
   return { title: t("dashboard") };
 }
 
-export default async function DashboardPage({ params }: PageProps<"/[locale]/app/[workspace]/dashboard">) {
+export default async function DashboardPage({ params, searchParams }: PageProps<"/[locale]/app/[workspace]/dashboard">) {
   const { locale: rawLocale, workspace: slug } = await params;
   const locale = toLocale(rawLocale);
   setRequestLocale(locale);
 
-  const session = await requireSession(locale);
-  const workspace = await requireWorkspacePage(locale, slug);
+  const ctx = await requireWorkspacePage(locale, slug);
+  const filters = parseDashboardFilters(await searchParams);
+  const timeZone = toTimeZone((await cookies()).get(TIME_ZONE_COOKIE)?.value);
 
-  const [t, tApp, pipeline] = await Promise.all([
+  const [t, { scope, pipelines, members }] = await Promise.all([
     getTranslations("app.dashboard"),
-    getTranslations("app"),
-    getDefaultPipeline(workspace.organizationId),
+    resolveDashboardScope(ctx, filters, { timeZone, now: new Date() }),
   ]);
-  const plan = workspace.plan;
+  const data = await getDashboard(ctx, scope);
 
   return (
     <>
+      <TimezoneSync serverTimeZone={timeZone} />
       <PageHeader title={t("title")} />
-      <div className="grid gap-4 p-4 sm:p-6">
-        <section>
-          <h2 className="text-xl font-semibold tracking-tight">{t("welcome", { name: session.user.name })}</h2>
-          <p className="mt-1 max-w-2xl text-sm text-muted-foreground">{t("intro")}</p>
-        </section>
-
-        <div className="grid gap-4 lg:grid-cols-3">
-          {pipeline ? (
-            <Card className="lg:col-span-2">
-              <CardHeader>
-                <CardTitle>{t("pipelineTitle", { name: pipeline.name })}</CardTitle>
-                <CardDescription>{t("pipelineHint")}</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <ol className="grid grid-cols-[repeat(auto-fill,minmax(9rem,1fr))] gap-2">
-                  {pipeline.stages.map((stage, index) => (
-                    <li key={stage.id} className="rounded-lg border bg-muted/40 p-3">
-                      <span className="text-xs text-muted-foreground">{index + 1}</span>
-                      <p className="truncate text-sm font-medium">{stage.name}</p>
-                      <p className="mt-1 text-xs text-muted-foreground">
-                        {t("probability", { value: stage.probability })}
-                      </p>
-                    </li>
-                  ))}
-                </ol>
-              </CardContent>
-            </Card>
-          ) : null}
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                {t("planTitle")}
-                <Badge variant={plan === "pro" ? "default" : "secondary"}>{tApp(`plan.${plan}`)}</Badge>
-              </CardTitle>
-              <CardDescription>{t("planText", { plan: tApp(`plan.${plan}`) })}</CardDescription>
-            </CardHeader>
-            <CardContent className="text-sm text-muted-foreground">
-              {t("currency", { currency: workspace.currency })}
-            </CardContent>
-          </Card>
-        </div>
+      <div className="grid gap-6 p-4 sm:p-6">
+        <DashboardFilters
+          period={scope.period}
+          pipelineId={scope.pipelineId}
+          ownerId={scope.ownerId}
+          pipelines={pipelines.map((pipeline) => ({ id: pipeline.id, name: pipeline.name }))}
+          members={members}
+          currentUserId={ctx.userId}
+        />
+        <KeyMetrics data={data} slug={ctx.slug} />
+        <StageTotals data={data} isDefault={!scope.pipelineId && pipelines.length > 1} />
+        <ProReports data={data} />
       </div>
     </>
   );

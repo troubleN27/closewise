@@ -257,14 +257,91 @@
     },
     "dashboard": {
       "title": "Dashboard",
-      "welcome": "Welcome, {name}!",
-      "intro": "Your key numbers will show up here: open deals, deals won this month and today's tasks.",
-      "pipelineTitle": "“{name}” pipeline",
-      "pipelineHint": "Stages and the probability of closing a deal at each one.",
-      "probability": "{value}%",
-      "planTitle": "Plan",
-      "planText": "This workspace is on the {plan} plan.",
-      "currency": "Currency: {currency}"
+      "filters": {
+        "label": "Dashboard filters",
+        "period": "Period",
+        "pipeline": "Pipeline",
+        "owner": "Owner",
+        "allPipelines": "All pipelines",
+        "allOwners": "All owners",
+        "periods": {
+          "this_month": "This month",
+          "last_month": "Last month",
+          "this_quarter": "This quarter",
+          "this_year": "This year",
+          "last_12_months": "Last 12 months"
+        }
+      },
+      "open": {
+        "title": "Open deals",
+        "count": "{count, plural, one {# deal} other {# deals}}"
+      },
+      "won": {
+        "title": "Won in period",
+        "count": "{count, plural, one {# deal} other {# deals}}"
+      },
+      "tasks": {
+        "title": "Tasks",
+        "today": "Due today",
+        "overdue": "Overdue",
+        "link": "Open tasks"
+      },
+      "otherCurrency": "{count, plural, one {# deal in another currency is} other {# deals in other currencies are}} not included in the total",
+      "stages": {
+        "title": "Value by stage",
+        "description": "Open deals in the “{name}” pipeline",
+        "defaultHint": "Pick a pipeline in the filter to see another one.",
+        "count": "{count, plural, one {# deal} other {# deals}}",
+        "empty": "There are no open deals in this pipeline."
+      },
+      "pro": {
+        "badge": "Pro",
+        "title": "Advanced reports",
+        "description": "Revenue, conversion, forecast and team results."
+      },
+      "revenue": {
+        "title": "Revenue by month",
+        "description": "Won deals over the last 12 months",
+        "amount": "Revenue",
+        "empty": "No deals were won in the last 12 months."
+      },
+      "conversion": {
+        "title": "Stage conversion",
+        "description": "Deals in the “{name}” pipeline created in the period",
+        "reached": "{count, plural, one {# deal} other {# deals}}",
+        "won": "Won",
+        "ofPrevious": "{value}% of the previous step",
+        "empty": "No deals were created in this pipeline in the period."
+      },
+      "lostReasons": {
+        "title": "Loss reasons",
+        "description": "Deals lost in the period",
+        "empty": "No deals were lost in the period."
+      },
+      "forecast": {
+        "title": "Forecast",
+        "description": "Amount × stage probability by expected close date",
+        "current": "This month",
+        "next": "Next month"
+      },
+      "cycle": {
+        "title": "Average sales cycle",
+        "description": "From creation to win, for deals won in the period",
+        "value": "{days, plural, one {# day} other {# days}}",
+        "empty": "No won deals",
+        "winRate": "Win rate: {value}%",
+        "noWinRate": "No deals closed in the period"
+      },
+      "members": {
+        "title": "Results by member",
+        "description": "Won and lost — in the period, open — right now",
+        "member": "Member",
+        "won": "Won",
+        "lost": "Lost",
+        "open": "Open",
+        "winRate": "Win rate",
+        "none": "—"
+      }
     },
     "empty": {
       "deals": {

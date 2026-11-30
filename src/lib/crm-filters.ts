@@ -192,3 +192,22 @@ export function updateQuery(current: URLSearchParams, changes: Record<string, st
   if (!("page" in changes)) next.delete("page");
   return next;
 }
+
+/** Dashboard periods (SPEC §8); boundaries are computed in the viewer's time zone. */
+export const DASHBOARD_PERIODS = ["this_month", "last_month", "this_quarter", "this_year", "last_12_months"] as const;
+export type DashboardPeriod = (typeof DASHBOARD_PERIODS)[number];
+
+export type DashboardFilters = {
+  period: DashboardPeriod;
+  /** A pipeline id; undefined means all pipelines. */
+  pipeline?: string;
+  owner?: string;
+};
+
+export function parseDashboardFilters(params: RawParams): DashboardFilters {
+  return {
+    period: readEnum(params, "period", DASHBOARD_PERIODS) ?? "this_month",
+    pipeline: readUuid(params, "pipeline"),
+    owner: readUuid(params, "owner"),
+  };
+}
