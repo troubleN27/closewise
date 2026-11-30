@@ -9,7 +9,9 @@ import { PageHeader } from "@/components/app/page-header";
 import { ActivityFeed } from "@/components/crm/activity-feed";
 import { DetailList } from "@/components/crm/detail-list";
 import { LocalDate } from "@/components/crm/local-date";
-import { LinkedDeals, LinkedTasks } from "@/components/crm/linked-lists";
+import { AddDealButton } from "@/components/crm/deal-actions";
+import { LinkedDeals } from "@/components/crm/linked-lists";
+import { TasksPanel } from "@/components/crm/tasks-panel";
 import { NotesPanel } from "@/components/crm/notes-panel";
 import { AddCompanyContactButton, CompanyCardActions } from "@/components/crm/record-actions";
 import { RecordTabs } from "@/components/crm/record-tabs";
@@ -20,7 +22,9 @@ import { getCompany } from "@/server/companies";
 import { listCompanyContacts } from "@/server/contacts";
 import { listMemberOptions } from "@/server/members";
 import { listNotes } from "@/server/notes";
-import { listLinkedDeals, listLinkedTasks } from "@/server/related";
+import { listPipelines } from "@/server/pipelines";
+import { listLinkedDeals } from "@/server/related";
+import { listRecordTasks } from "@/server/tasks";
 
 type Props = PageProps<"/[locale]/app/[workspace]/companies/[id]">;
 
@@ -45,17 +49,18 @@ export default async function CompanyPage({ params }: Props) {
   const company = await getCompany(ctx, id);
   if (!company) notFound();
 
-  const [t, tFields, tSizes, tTable, people, deals, tasks, notes, activity, members] = await Promise.all([
+  const [t, tFields, tSizes, tTable, people, deals, tasks, notes, activity, members, pipelines] = await Promise.all([
     getTranslations("app.companies"),
     getTranslations("app.companies.fields"),
     getTranslations("app.companies.sizes"),
     getTranslations("app.table"),
     listCompanyContacts(ctx, id),
     listLinkedDeals(ctx, { companyId: id }),
-    listLinkedTasks(ctx, { companyId: id }),
+    listRecordTasks(ctx, { companyId: id }),
     listNotes(ctx, "company", id),
     listActivityFeed(ctx, "company", id),
     listMemberOptions(ctx),
+    listPipelines(ctx),
   ]);
 
   return (
@@ -146,8 +151,37 @@ export default async function CompanyPage({ params }: Props) {
                 </div>
               ),
             },
-            { id: "deals", count: deals.length, content: <LinkedDeals deals={deals} /> },
-            { id: "tasks", count: tasks.filter((task) => !task.completedAt).length, content: <LinkedTasks tasks={tasks} /> },
+            {
+              id: "deals",
+              count: deals.length,
+              content: (
+                <LinkedDeals
+                  slug={ctx.slug}
+                  deals={deals}
+                  action={
+                    <AddDealButton
+                      slug={ctx.slug}
+                      pipelines={pipelines}
+                      members={members}
+                      currentUserId={ctx.userId}
+                      currency={ctx.currency}
+                      defaults={{ company: { id: company.id, name: company.name } }}
+                    />
+                  }
+                />
+              ),
+            },
+            {
+              id: "tasks",
+              count: tasks.filter((task) => !task.completedAt).length,
+              content: (
+                <TasksPanel
+                  tasks={tasks}
+                  context={{ slug: ctx.slug, members, currentUserId: ctx.userId, role: ctx.role }}
+                  defaults={{ company: { id: company.id, name: company.name } }}
+                />
+              ),
+            },
             {
               id: "notes",
               count: notes.length,

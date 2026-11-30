@@ -5,24 +5,31 @@ import { activities, contacts, deals, tasks, user } from "@/db/schema";
 import type { WorkspaceContext } from "@/lib/access";
 
 /**
- * Activity feed of a contact or company card (PRD §8.1–8.2): the record's own entries plus
- * those of related deals and tasks (stage changes, completed tasks); a company also shows its contacts.
+ * Activity feed of a card (PRD §8.1–8.3): the record's own entries plus those of related deals and
+ * tasks (stage changes, completed tasks); a company also shows its contacts, a deal its tasks.
  */
-export async function listActivityFeed(ctx: WorkspaceContext, entityType: "contact" | "company", entityId: string, limit = 100) {
+export async function listActivityFeed(
+  ctx: WorkspaceContext,
+  entityType: "contact" | "company" | "deal",
+  entityId: string,
+  limit = 100,
+) {
   const org = ctx.organizationId;
+  const linkColumn = (table: typeof deals | typeof tasks) => {
+    if (entityType === "contact") return table.contactId;
+    if (entityType === "company") return table.companyId;
+    return tasks.dealId;
+  };
   const related = (table: typeof deals | typeof tasks, type: "deal" | "task") =>
     and(
       eq(activities.entityType, type),
       sql`${activities.entityId} in (select ${table.id} from ${table}
         where ${table.organizationId} = ${org}
-        and ${entityType === "contact" ? table.contactId : table.companyId} = ${entityId})`,
+        and ${linkColumn(table)} = ${entityId})`,
     )!;
 
-  const scopes: SQL[] = [
-    and(eq(activities.entityType, entityType), eq(activities.entityId, entityId))!,
-    related(deals, "deal"),
-    related(tasks, "task"),
-  ];
+  const scopes: SQL[] = [and(eq(activities.entityType, entityType), eq(activities.entityId, entityId))!, related(tasks, "task")];
+  if (entityType !== "deal") scopes.push(related(deals, "deal"));
   if (entityType === "company") {
     scopes.push(
       and(

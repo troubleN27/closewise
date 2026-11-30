@@ -26,6 +26,7 @@ import {
 } from "@/components/ui/sidebar";
 import { WorkspaceSwitcher, type SwitcherWorkspace } from "@/components/app/workspace-switcher";
 import { UserMenu } from "@/components/app/user-menu";
+import { GlobalSearch } from "@/components/app/global-search";
 
 type NavKey = "dashboard" | "deals" | "contacts" | "companies" | "tasks" | "settings";
 
@@ -69,6 +70,11 @@ export function AppSidebar({ workspace, workspaces, user }: AppSidebarProps) {
     <Sidebar collapsible="icon" mobileTitle={workspace.name}>
       <SidebarHeader>
         <WorkspaceSwitcher current={workspace} workspaces={workspaces} />
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <GlobalSearch slug={workspace.slug} />
+          </SidebarMenuItem>
+        </SidebarMenu>
       </SidebarHeader>
       <SidebarContent>
         <SidebarGroup>

@@ -6,6 +6,7 @@ import {
   activities,
   companies,
   contacts,
+  deals,
   invitation,
   member,
   notes,
@@ -13,6 +14,7 @@ import {
   pipelines,
   stages,
   subscriptions,
+  tasks,
   user,
 } from "@/db/schema";
 import { getSession } from "@/server/session";
@@ -187,4 +189,60 @@ export async function activityActions(entityId: string) {
     .where(eq(activities.entityId, entityId))
     .orderBy(activities.createdAt);
   return rows;
+}
+
+export async function insertStage(organizationId: string, pipelineId: string, name: string, position: number, probability = 50) {
+  const [row] = await db
+    .insert(stages)
+    .values({ organizationId, pipelineId, name, position, probability })
+    .returning({ id: stages.id });
+  return row.id;
+}
+
+export async function insertPipeline(organizationId: string, name = "Partners") {
+  const [row] = await db
+    .insert(pipelines)
+    .values({ organizationId, name, position: 1 })
+    .returning({ id: pipelines.id });
+  return row.id;
+}
+
+export async function insertDeal(
+  organizationId: string,
+  owner: TestUser,
+  values: Pick<typeof deals.$inferInsert, "pipelineId" | "stageId"> & Partial<typeof deals.$inferInsert>,
+) {
+  const [row] = await db
+    .insert(deals)
+    .values({ organizationId, title: "Deal", currency: "USD", ownerId: owner.id, createdBy: owner.id, ...values })
+    .returning({ id: deals.id });
+  return row.id;
+}
+
+export async function insertTask(organizationId: string, creator: TestUser, values: Partial<typeof tasks.$inferInsert> = {}) {
+  const [row] = await db
+    .insert(tasks)
+    .values({ organizationId, title: "Task", type: "call", assigneeId: creator.id, createdBy: creator.id, ...values })
+    .returning({ id: tasks.id });
+  return row.id;
+}
+
+export async function dealRow(id: string) {
+  const [row] = await db.select().from(deals).where(eq(deals.id, id));
+  return row ?? null;
+}
+
+export async function taskRow(id: string) {
+  const [row] = await db.select().from(tasks).where(eq(tasks.id, id));
+  return row ?? null;
+}
+
+/** Open deal ids of a column in board order. */
+export async function columnOrder(stageId: string) {
+  const rows = await db
+    .select({ id: deals.id })
+    .from(deals)
+    .where(and(eq(deals.stageId, stageId), eq(deals.status, "open")))
+    .orderBy(deals.position, deals.createdAt, deals.id);
+  return rows.map((row) => row.id);
 }

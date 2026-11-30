@@ -18,6 +18,8 @@ export type Action =
   | "record.delete"
   /** Edit or delete notes written by someone else. */
   | "note.manageOthers"
+  /** Delete tasks someone else created and that are assigned to someone else. */
+  | "task.deleteOthers"
   | "csv.export"
   | "csv.import"
   | "pipelines.manage"
@@ -33,6 +35,7 @@ const MIN_ROLE: Record<Action, Role> = {
   "record.edit": "member",
   "record.delete": "admin",
   "note.manageOthers": "admin",
+  "task.deleteOthers": "admin",
   "csv.export": "member",
   "csv.import": "admin",
   "pipelines.manage": "admin",
@@ -68,4 +71,13 @@ export function canManageMember(actor: Role, target: Role): boolean {
   if (!can(actor, "members.manage")) return false;
   // Nobody manages the owner; an admin manages admins and members.
   return target !== "owner";
+}
+
+/** Members delete tasks they created or are assigned; admins and the owner delete any task. */
+export function canDeleteTask(
+  role: Role,
+  userId: string,
+  task: { createdBy: string | null; assigneeId: string | null },
+): boolean {
+  return can(role, "task.deleteOthers") || task.createdBy === userId || task.assigneeId === userId;
 }

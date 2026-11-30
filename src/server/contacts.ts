@@ -174,3 +174,40 @@ export async function findDuplicateContact(
   const byEmail = Boolean(data.email && row.email?.toLowerCase() === data.email.toLowerCase());
   return { id: row.id, name: row.name, matchedBy: byEmail ? "email" : "phone" };
 }
+
+export type ContactOption = { id: string; name: string; companyId: string | null; companyName: string | null };
+
+/** Contacts for pickers (deal and task forms), with their company to prefill it. */
+export async function searchContactOptions(ctx: WorkspaceContext, query: string, limit = 20): Promise<ContactOption[]> {
+  const q = query.trim().slice(0, 100);
+  return db
+    .select({ id: contacts.id, name: fullName, companyId: contacts.companyId, companyName: companies.name })
+    .from(contacts)
+    .leftJoin(companies, and(eq(companies.id, contacts.companyId), eq(companies.organizationId, ctx.organizationId)))
+    .where(
+      and(
+        eq(contacts.organizationId, ctx.organizationId),
+        q ? or(ilike(fullName, likePattern(q)), ilike(contacts.email, likePattern(q))) : undefined,
+      ),
+    )
+    .orderBy(
+      q ? sql`case when ${fullName} ilike ${likePattern(q, "prefix")} then 0 else 1 end` : sql`1`,
+      asc(sql`lower(${fullName})`),
+    )
+    .limit(limit);
+}
+
+export async function getContactOption(ctx: WorkspaceContext, id: string | undefined): Promise<ContactOption | null> {
+  if (!id) return null;
+  const [row] = await searchContactOptionsById(ctx, id);
+  return row ?? null;
+}
+
+function searchContactOptionsById(ctx: WorkspaceContext, id: string) {
+  return db
+    .select({ id: contacts.id, name: fullName, companyId: contacts.companyId, companyName: companies.name })
+    .from(contacts)
+    .leftJoin(companies, and(eq(companies.id, contacts.companyId), eq(companies.organizationId, ctx.organizationId)))
+    .where(and(eq(contacts.organizationId, ctx.organizationId), eq(contacts.id, id)))
+    .limit(1);
+}

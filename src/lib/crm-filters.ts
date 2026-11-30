@@ -1,4 +1,11 @@
-import { COMPANY_SIZES, CONTACT_SOURCES, type CompanySize, type ContactSource } from "@/lib/crm-constants";
+import {
+  COMPANY_SIZES,
+  CONTACT_SOURCES,
+  TASK_TYPES,
+  type CompanySize,
+  type ContactSource,
+  type TaskType,
+} from "@/lib/crm-constants";
 
 /**
  * List filters live in URL query parameters (SPEC §6.1) so a filtered list can be shared.
@@ -69,6 +76,46 @@ export type CompanyFilters = {
   page: number;
 };
 
+export const DEAL_SORTS = ["title", "amount", "stage", "closeDate", "owner", "createdAt"] as const;
+export type DealSort = (typeof DEAL_SORTS)[number];
+
+/** Deal list status filter: open deals unless asked otherwise ("show closed", SPEC §6.3). */
+export const DEAL_STATUS_FILTERS = ["open", "won", "lost", "closed", "all"] as const;
+export type DealStatusFilter = (typeof DEAL_STATUS_FILTERS)[number];
+
+export type DealFilters = {
+  /** Board or list view of the deals page. */
+  view: "board" | "list";
+  pipeline?: string;
+  q?: string;
+  owner?: string;
+  stage?: string;
+  status?: DealStatusFilter;
+  amountMin?: number;
+  amountMax?: number;
+  /** Expected close date range. */
+  closeFrom?: string;
+  closeTo?: string;
+  sort: DealSort;
+  dir: SortDirection;
+  page: number;
+};
+
+/** Task list filters (PRD §8.4): "me" is the default assignee. */
+export type TaskFilters = {
+  assignee: "me" | "all" | string;
+  type?: TaskType;
+  /** Show completed tasks. */
+  done: boolean;
+  page: number;
+};
+
+function readAmount(params: RawParams, key: string) {
+  const value = read(params, key)?.replace(",", ".");
+  if (!value || !/^\d{1,12}(\.\d{1,2})?$/.test(value)) return undefined;
+  return Number(value);
+}
+
 function common(params: RawParams) {
   return {
     q: read(params, "q")?.slice(0, 100),
@@ -99,10 +146,39 @@ export function parseCompanyFilters(params: RawParams): CompanyFilters {
   };
 }
 
+export function parseDealFilters(params: RawParams): DealFilters {
+  const { q, owner, dir, page } = common(params);
+  return {
+    q,
+    owner,
+    dir,
+    page,
+    view: read(params, "view") === "list" ? "list" : "board",
+    pipeline: readUuid(params, "pipeline"),
+    stage: readUuid(params, "stage"),
+    status: readEnum(params, "status", DEAL_STATUS_FILTERS),
+    amountMin: readAmount(params, "amountMin"),
+    amountMax: readAmount(params, "amountMax"),
+    closeFrom: readDate(params, "closeFrom"),
+    closeTo: readDate(params, "closeTo"),
+    sort: readEnum(params, "sort", DEAL_SORTS) ?? "createdAt",
+  };
+}
+
+export function parseTaskFilters(params: RawParams): TaskFilters {
+  const assignee = read(params, "assignee");
+  return {
+    assignee: assignee === "all" ? "all" : (readUuid(params, "assignee") ?? "me"),
+    type: readEnum(params, "type", TASK_TYPES),
+    done: read(params, "done") === "1",
+    page: readPage(params),
+  };
+}
+
 /** Whether anything narrows the list (used to tell "no data yet" from "nothing found"). */
-export function hasActiveFilters(filters: ContactFilters | CompanyFilters) {
+export function hasActiveFilters(filters: ContactFilters | CompanyFilters | DealFilters) {
   return Object.entries(filters).some(
-    ([key, value]) => !["sort", "dir", "page"].includes(key) && value !== undefined,
+    ([key, value]) => !["sort", "dir", "page", "view", "pipeline"].includes(key) && value !== undefined,
   );
 }
 

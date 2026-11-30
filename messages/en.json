@@ -137,7 +137,16 @@
     "tagRequired": "Enter a tag",
     "companyNameRequired": "Enter a name",
     "websiteInvalid": "Enter a valid website address",
-    "noteRequired": "Write the note text"
+    "noteRequired": "Write the note text",
+    "dateInvalid": "Enter a valid date",
+    "pipelineNameRequired": "Enter a pipeline name",
+    "stageNameRequired": "Enter a stage name",
+    "probabilityInvalid": "Probability is a whole number from 0 to 100",
+    "dealTitleRequired": "Enter a deal name",
+    "amountInvalid": "Enter an amount of 0 or more",
+    "stageRequired": "Choose a stage",
+    "lostReasonRequired": "Choose a reason",
+    "taskTitleRequired": "Describe what needs to be done"
   },
   "errors": {
     "generic": "Something went wrong. Please try again.",
@@ -172,7 +181,14 @@
     "YOU_ARE_NOT_ALLOWED_TO_INVITE_USER_WITH_THIS_ROLE": "This role can’t be assigned",
     "INVITER_IS_NO_LONGER_A_MEMBER_OF_THE_ORGANIZATION": "The inviter is no longer a member of the workspace",
     "INVALID_OWNER": "The owner must be a member of this workspace",
-    "INVALID_COMPANY": "Company not found"
+    "INVALID_COMPANY": "Company not found",
+    "INVALID_CONTACT": "Contact not found",
+    "INVALID_DEAL": "Deal not found",
+    "INVALID_STAGE": "This stage is not in the pipeline",
+    "DEAL_CLOSED": "The deal is closed. Reopen it to change the stage.",
+    "DEAL_OPEN": "The deal is already open",
+    "DEFAULT_PIPELINE": "The main pipeline cannot be deleted",
+    "TOO_MANY_STAGES": "A pipeline can have up to 50 stages"
   },
   "onboarding": {
     "title": "Let's set up your workspace",
@@ -273,7 +289,8 @@
         "label": "Settings sections",
         "workspace": "Workspace",
         "members": "Members",
-        "profile": "Profile"
+        "profile": "Profile",
+        "pipelines": "Pipelines"
       },
       "image": {
         "upload": "Upload",
@@ -529,7 +546,13 @@
       "ownerPlaceholder": "Select an owner",
       "noOwner": "Unassigned",
       "me": "{name} (you)",
-      "notSet": "Not set"
+      "notSet": "Not set",
+      "contactSearch": "Find a contact…",
+      "noContact": "No contact",
+      "noContacts": "No contacts found",
+      "dealSearch": "Find a deal…",
+      "noDeal": "No deal",
+      "noDeals": "No deals found"
     },
     "card": {
       "tabs": {
@@ -599,7 +622,229 @@
         "website": "website",
         "industry": "industry",
         "size": "size",
-        "address": "address"
+        "address": "address",
+        "title": "name",
+        "amount": "amount",
+        "currency": "currency",
+        "contact": "contact",
+        "deal": "deal",
+        "assignee": "assignee",
+        "expectedCloseDate": "close date",
+        "type": "type",
+        "dueAt": "due"
+      },
+      "task_reopened": "moved the task back to open",
+      "lostReason": "Reason"
+    },
+    "deals": {
+      "new": "New deal",
+      "createTitle": "New deal",
+      "editTitle": "Edit deal",
+      "sheetDescription": "Amount, stage, contact and owner. Only the name is required.",
+      "created": "Deal created",
+      "saved": "Changes saved",
+      "deletedOne": "Deal deleted",
+      "back": "All deals",
+      "searchPlaceholder": "Name, contact or company",
+      "stagePlaceholder": "Choose a stage",
+      "viewLabel": "View",
+      "views": {
+        "board": "Board",
+        "list": "List"
+      },
+      "anyStage": "All stages",
+      "statusFilter": {
+        "open": "Open",
+        "won": "Won",
+        "lost": "Lost",
+        "closed": "Closed",
+        "all": "All statuses"
+      },
+      "amountFrom": "Amount from",
+      "amountTo": "to",
+      "closeFrom": "Close date from",
+      "closeTo": "Close date to",
+      "fields": {
+        "title": "Name",
+        "amount": "Amount",
+        "currency": "Currency",
+        "pipeline": "Pipeline",
+        "stage": "Stage",
+        "status": "Status",
+        "contact": "Contact",
+        "company": "Company",
+        "owner": "Owner",
+        "expectedCloseDate": "Expected close date",
+        "source": "Source",
+        "notes": "Note",
+        "lostReason": "Lost reason",
+        "lostComment": "Comment",
+        "closedAt": "Closed",
+        "createdAt": "Created"
+      },
+      "lostReasons": {
+        "price": "Price",
+        "competitor": "Chose a competitor",
+        "no_budget": "No budget",
+        "no_response": "No response",
+        "timing": "Bad timing",
+        "other": "Other"
+      },
+      "deleteOne": {
+        "title": "Delete the deal “{title}”?",
+        "text": "Its notes will be deleted. Tasks stay but lose the link to the deal."
+      },
+      "deleteMany": {
+        "title": "Delete the selected deals?",
+        "text": "{count, plural, one {# deal} other {# deals}} will be deleted with their notes. Tasks stay."
+      },
+      "status": {
+        "markWon": "Won",
+        "markLost": "Lost",
+        "reopen": "Reopen",
+        "wonToast": "Deal marked as won",
+        "lostToast": "Deal marked as lost",
+        "reopenedToast": "Deal reopened",
+        "closedOn": "Closed",
+        "lostTitle": "Why was the deal lost?",
+        "lostText": "The reason shows up in reports and the activity feed.",
+        "confirmLost": "Mark as lost"
+      },
+      "stages": {
+        "label": "Deal stages",
+        "current": "current stage",
+        "moveTo": "Move to “{stage}”",
+        "moved": "Deal moved to “{stage}”"
+      },
+      "board": {
+        "label": "Pipeline stages",
+        "count": "{count, plural, one {# deal} other {# deals}}",
+        "probability": "{value}%",
+        "emptyColumn": "Drop a deal here",
+        "dragHandle": "Move the deal “{title}”",
+        "cardMenu": "Actions for “{title}”",
+        "open": "Open deal",
+        "moveTo": "Move to stage",
+        "moved": "“{title}” → {stage}",
+        "overdueTask": "Overdue task",
+        "closeDate": "Close date:",
+        "truncated": "Showing the first 1,000 deals. Narrow the search or filter.",
+        "announce": {
+          "instructions": "To pick up a deal, press Space or Enter. Use the arrow keys to move it between and within stages. Press Space or Enter to drop it, Escape to cancel.",
+          "start": "Picked up “{title}”. Stage “{stage}”, position {position} of {total}.",
+          "over": "“{title}”: stage “{stage}”, position {position} of {total}.",
+          "outside": "“{title}” is outside the stages.",
+          "end": "Moved “{title}”: stage “{stage}”, position {position} of {total}.",
+          "cancel": "Moving “{title}” cancelled."
+        }
+      }
+    },
+    "tasks": {
+      "title": "My tasks",
+      "new": "New task",
+      "createTitle": "New task",
+      "editTitle": "Edit task",
+      "sheetDescription": "A call, meeting, email or to-do — with a due date and a link to a deal or contact.",
+      "created": "Task created",
+      "saved": "Changes saved",
+      "deleted": "Task deleted",
+      "completedToast": "Done: {title}",
+      "undo": "Undo",
+      "markDone": "Mark as done: {title}",
+      "markUndone": "Mark as not done: {title}",
+      "overdue": "Overdue",
+      "noDue": "No due date",
+      "actions": "Actions for the task “{title}”",
+      "deleteTitle": "Delete the task “{title}”?",
+      "deleteText": "The task and its history will be deleted permanently.",
+      "filters": "Task filters",
+      "assigneeMe": "My tasks",
+      "assigneeAll": "All members",
+      "anyType": "All types",
+      "showDone": "Show completed",
+      "emptyTitle": "No open tasks",
+      "emptyText": "Create a task so you never forget a call, meeting or email.",
+      "loading": "Loading tasks",
+      "truncated": "Showing the first 500 open tasks.",
+      "noDone": "No completed tasks yet.",
+      "groups": {
+        "overdue": "Overdue",
+        "today": "Today",
+        "week": "This week",
+        "later": "Later",
+        "noDue": "No due date",
+        "done": "Completed"
+      },
+      "fields": {
+        "title": "What to do",
+        "type": "Type",
+        "dueAt": "Due",
+        "assignee": "Assignee",
+        "deal": "Deal",
+        "contact": "Contact",
+        "company": "Company",
+        "description": "Description"
+      },
+      "types": {
+        "call": "Call",
+        "meeting": "Meeting",
+        "email": "Email",
+        "todo": "To-do"
+      }
+    },
+    "search": {
+      "open": "Search",
+      "title": "Search the workspace",
+      "description": "Contacts, companies, deals and tasks",
+      "placeholder": "Name, company, deal or task…",
+      "hint": "Start typing a name, email, company, deal or task.",
+      "nothing": "Nothing found",
+      "loading": "Searching…",
+      "groups": {
+        "contacts": "Contacts",
+        "companies": "Companies",
+        "deals": "Deals",
+        "tasks": "Tasks"
+      }
+    },
+    "pipelines": {
+      "title": "Pipelines and stages",
+      "text": "Stages are the kanban columns; probabilities drive the sales forecast. Drag stages to reorder them.",
+      "newPipeline": "New pipeline",
+      "newPipelineText": "The pipeline starts with the standard stages — rename and reorder them as you like.",
+      "pipelineCreated": "Pipeline created",
+      "pipelineDeleted": "Pipeline deleted, deals moved",
+      "default": "Main",
+      "rename": "Rename",
+      "renameTitle": "Rename pipeline",
+      "name": "Name",
+      "saved": "Changes saved",
+      "addStage": "Add stage",
+      "stageCreated": "Stage added",
+      "stageDeleted": "Stage deleted, deals moved",
+      "stageText": "The chance of closing a deal at this stage is used in the forecast.",
+      "stageName": "Stage name",
+      "stageProbability": "Probability to close, %",
+      "editStageTitle": "Edit stage",
+      "editStage": "Edit the stage “{name}”",
+      "deleteStage": "Delete the stage “{name}”",
+      "dragStage": "Move the stage “{name}”",
+      "lastStage": "A pipeline needs at least one stage",
+      "probability": "{value}%",
+      "stagesOf": "Stages of “{name}”",
+      "deleteStageTitle": "Delete the stage “{name}”?",
+      "deleteStageText": "All deals in this stage, closed ones included, move to the stage you choose.",
+      "deletePipelineTitle": "Delete the pipeline “{name}”?",
+      "deletePipelineText": "All its deals move to the chosen stage of another pipeline. Its stages are deleted.",
+      "moveDealsTo": "Move deals to stage",
+      "chooseStage": "Choose a stage",
+      "noTarget": "There is no stage to move the deals to.",
+      "announce": {
+        "instructions": "To pick up a stage, press Space or Enter. Use the up and down arrows to reorder. Press Space or Enter to drop it, Escape to cancel.",
+        "start": "Picked up the stage “{name}”.",
+        "over": "Stage “{name}”: position {position}.",
+        "end": "Stage “{name}” moved to position {position}.",
+        "cancel": "Moving the stage “{name}” cancelled."
       }
     }
   },

@@ -8,6 +8,7 @@ const MATRIX: [Action, boolean, boolean, boolean][] = [
   ["record.edit", true, true, true],
   ["record.delete", false, true, true],
   ["note.manageOthers", false, true, true],
+  ["task.deleteOthers", false, true, true],
   ["csv.export", true, true, true],
   ["csv.import", false, true, true],
   ["pipelines.manage", false, true, true],

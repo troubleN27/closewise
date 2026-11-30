@@ -10,7 +10,9 @@ import { PageHeader } from "@/components/app/page-header";
 import { ActivityFeed } from "@/components/crm/activity-feed";
 import { DetailList } from "@/components/crm/detail-list";
 import { LocalDate } from "@/components/crm/local-date";
-import { LinkedDeals, LinkedTasks } from "@/components/crm/linked-lists";
+import { AddDealButton } from "@/components/crm/deal-actions";
+import { LinkedDeals } from "@/components/crm/linked-lists";
+import { TasksPanel } from "@/components/crm/tasks-panel";
 import { NotesPanel } from "@/components/crm/notes-panel";
 import { ContactCardActions } from "@/components/crm/record-actions";
 import { RecordTabs } from "@/components/crm/record-tabs";
@@ -20,7 +22,9 @@ import { listActivityFeed } from "@/server/activities";
 import { getContact } from "@/server/contacts";
 import { listMemberOptions } from "@/server/members";
 import { listNotes } from "@/server/notes";
-import { listLinkedDeals, listLinkedTasks } from "@/server/related";
+import { listPipelines } from "@/server/pipelines";
+import { listLinkedDeals } from "@/server/related";
+import { listRecordTasks } from "@/server/tasks";
 
 type Props = PageProps<"/[locale]/app/[workspace]/contacts/[id]">;
 
@@ -48,18 +52,20 @@ export default async function ContactPage({ params }: Props) {
   const contact = await getContact(ctx, id);
   if (!contact) notFound();
 
-  const [t, tFields, tSources, tTable, deals, tasks, notes, activity, members] = await Promise.all([
+  const [t, tFields, tSources, tTable, deals, tasks, notes, activity, members, pipelines] = await Promise.all([
     getTranslations("app.contacts"),
     getTranslations("app.contacts.fields"),
     getTranslations("app.contacts.sources"),
     getTranslations("app.table"),
     listLinkedDeals(ctx, { contactId: id }),
-    listLinkedTasks(ctx, { contactId: id }),
+    listRecordTasks(ctx, { contactId: id }),
     listNotes(ctx, "contact", id),
     listActivityFeed(ctx, "contact", id),
     listMemberOptions(ctx),
+    listPipelines(ctx),
   ]);
   const name = fullName(contact);
+  const common = { slug: ctx.slug, pipelines, members, currentUserId: ctx.userId, currency: ctx.currency };
 
   return (
     <>
@@ -122,8 +128,38 @@ export default async function ContactPage({ params }: Props) {
                 </Card>
               ),
             },
-            { id: "deals", count: deals.length, content: <LinkedDeals deals={deals} /> },
-            { id: "tasks", count: tasks.filter((task) => !task.completedAt).length, content: <LinkedTasks tasks={tasks} /> },
+            {
+              id: "deals",
+              count: deals.length,
+              content: (
+                <LinkedDeals
+                  slug={ctx.slug}
+                  deals={deals}
+                  action={
+                    <AddDealButton
+                      {...common}
+                      defaults={{
+                        contact: { id: contact.id, name, companyId: contact.companyId, companyName: contact.companyName },
+                      }}
+                    />
+                  }
+                />
+              ),
+            },
+            {
+              id: "tasks",
+              count: tasks.filter((task) => !task.completedAt).length,
+              content: (
+                <TasksPanel
+                  tasks={tasks}
+                  context={{ slug: ctx.slug, members, currentUserId: ctx.userId, role: ctx.role }}
+                  defaults={{
+                    contact: { id: contact.id, name },
+                    company: contact.companyId && contact.companyName ? { id: contact.companyId, name: contact.companyName } : null,
+                  }}
+                />
+              ),
+            },
             {
               id: "notes",
               count: notes.length,

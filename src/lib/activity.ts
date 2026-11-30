@@ -16,7 +16,8 @@ export type ActivityAction =
   | "won"
   | "lost"
   | "reopened"
-  | "task_completed";
+  | "task_completed"
+  | "task_reopened";
 
 export type ActivityInput = {
   entityType: EntityType;

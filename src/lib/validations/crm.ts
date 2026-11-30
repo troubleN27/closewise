@@ -9,7 +9,7 @@ export const MAX_TAG_LENGTH = 40;
 export const MAX_BULK_IDS = PAGE_SIZE * 4;
 
 /** Empty strings and whitespace become `null` (optional text fields). */
-function optionalText(max: number) {
+export function optionalText(max: number) {
   return z.preprocess(
     (value) => (typeof value === "string" && value.trim() === "" ? null : value),
     z.string().trim().max(max, "valueTooLong").nullable().optional(),
@@ -17,7 +17,7 @@ function optionalText(max: number) {
 }
 
 /** Optional uuid reference: "" / undefined → null. */
-const optionalId = z
+export const optionalId = z
   .preprocess((value) => (value === "" ? null : value), z.uuid().nullable().optional())
   .transform((value) => value ?? null);
 

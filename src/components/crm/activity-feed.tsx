@@ -1,22 +1,45 @@
-import { getTranslations } from "next-intl/server";
+import { getFormatter, getTranslations } from "next-intl/server";
 import { HistoryIcon } from "lucide-react";
 import { LocalDate } from "@/components/crm/local-date";
 import type { FieldChange } from "@/lib/changes";
 import type { ActivityRow } from "@/server/activities";
 
-const KNOWN_ACTIONS = ["created", "updated", "note_added", "stage_changed", "won", "lost", "reopened", "task_completed"] as const;
+const KNOWN_ACTIONS = [
+  "created",
+  "updated",
+  "note_added",
+  "stage_changed",
+  "won",
+  "lost",
+  "reopened",
+  "task_completed",
+  "task_reopened",
+] as const;
 type KnownAction = (typeof KNOWN_ACTIONS)[number];
 
 function isKnownAction(value: string): value is KnownAction {
   return (KNOWN_ACTIONS as readonly string[]).includes(value);
 }
 
+type Meta = {
+  changes?: FieldChange[];
+  excerpt?: string;
+  title?: string;
+  fromStage?: string | null;
+  toStage?: string | null;
+  reason?: string;
+  comment?: string | null;
+};
+
 /** Activity feed of a card (server-rendered). `ownType` entries are the card's own; others get a label. */
-export async function ActivityFeed({ items, ownType }: { items: ActivityRow[]; ownType: "contact" | "company" }) {
-  const [t, tSources, tSizes] = await Promise.all([
+export async function ActivityFeed({ items, ownType }: { items: ActivityRow[]; ownType: "contact" | "company" | "deal" }) {
+  const [t, tSources, tSizes, tTypes, tReasons, format] = await Promise.all([
     getTranslations("app.activity"),
     getTranslations("app.contacts.sources"),
     getTranslations("app.companies.sizes"),
+    getTranslations("app.tasks.types"),
+    getTranslations("app.deals.lostReasons"),
+    getFormatter(),
   ]);
 
   if (items.length === 0) {
@@ -31,25 +54,30 @@ export async function ActivityFeed({ items, ownType }: { items: ActivityRow[]; o
   const fieldLabel = (field: string) =>
     t.has(`fields.${field}` as Parameters<typeof t.has>[0]) ? t(`fields.${field}` as Parameters<typeof t>[0]) : field;
 
-  const valueText = (field: string, value: unknown): string => {
+  const translated = (translate: typeof tSources | typeof tSizes | typeof tTypes, text: string) =>
+    (translate.has as (key: string) => boolean)(text) ? (translate as (key: string) => string)(text) : text;
+
+  const valueText = (field: string, value: unknown): React.ReactNode => {
     if (value === null || value === undefined || value === "" || (Array.isArray(value) && value.length === 0)) {
       return t("empty_value");
     }
     if (Array.isArray(value)) return value.join(", ");
     const text = String(value);
-    if (field === "source" && tSources.has(text as Parameters<typeof tSources.has>[0])) {
-      return tSources(text as Parameters<typeof tSources>[0]);
+    if (field === "source") return translated(tSources, text);
+    if (field === "size") return translated(tSizes, text);
+    if (field === "type") return translated(tTypes, text);
+    if (field === "dueAt") return <LocalDate value={text} options={{ dateStyle: "medium", timeStyle: "short" }} />;
+    if (field === "expectedCloseDate") {
+      return format.dateTime(new Date(`${text}T00:00:00Z`), { dateStyle: "medium", timeZone: "UTC" });
     }
-    if (field === "size" && tSizes.has(text as Parameters<typeof tSizes.has>[0])) {
-      return tSizes(text as Parameters<typeof tSizes>[0]);
-    }
+    if (field === "amount") return format.number(Number(text), { maximumFractionDigits: 2 });
     return text;
   };
 
   return (
     <ol className="relative grid gap-4 border-l pl-5">
       {items.map((item) => {
-        const meta = (item.meta ?? {}) as { changes?: FieldChange[]; excerpt?: string; title?: string };
+        const meta = (item.meta ?? {}) as Meta;
         const changes = Array.isArray(meta.changes) ? meta.changes : [];
         const related = item.entityType !== ownType;
         const relatedName = item.contactName ?? meta.title;
@@ -66,6 +94,19 @@ export async function ActivityFeed({ items, ownType }: { items: ActivityRow[]; o
               <span className="font-medium">{item.actorName ?? t("unknownActor")}</span>{" "}
               {isKnownAction(item.action) ? t(item.action) : t("other")}
             </p>
+            {item.action === "stage_changed" && (meta.fromStage || meta.toStage) ? (
+              <p className="mt-1 text-muted-foreground">
+                <span className="line-through decoration-muted-foreground/50">{meta.fromStage ?? t("empty_value")}</span>
+                {" → "}
+                <span className="text-foreground">{meta.toStage ?? t("empty_value")}</span>
+              </p>
+            ) : null}
+            {item.action === "lost" && meta.reason ? (
+              <p className="mt-1 text-muted-foreground">
+                {t("lostReason")}: {translated(tReasons as typeof tTypes, meta.reason)}
+                {meta.comment ? ` — «${meta.comment}»` : ""}
+              </p>
+            ) : null}
             {changes.length > 0 ? (
               <ul className="mt-1 grid gap-0.5 text-muted-foreground">
                 {changes.map((change, index) =>
@@ -75,7 +116,8 @@ export async function ActivityFeed({ items, ownType }: { items: ActivityRow[]; o
                     </li>
                   ) : (
                     <li key={index}>
-                      {fieldLabel(change.field)}: <span className="line-through decoration-muted-foreground/50">{valueText(change.field, change.from)}</span>
+                      {fieldLabel(change.field)}:{" "}
+                      <span className="line-through decoration-muted-foreground/50">{valueText(change.field, change.from)}</span>
                       {" → "}
                       <span className="text-foreground">{valueText(change.field, change.to)}</span>
                     </li>

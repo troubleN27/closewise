@@ -7,17 +7,18 @@ import { cn } from "@/lib/utils";
 const TABS = [
   { key: "workspace", path: "" },
   { key: "members", path: "/members" },
+  { key: "pipelines", path: "/pipelines" },
   { key: "profile", path: "/profile" },
 ] as const;
 
-export function SettingsTabs({ slug }: { slug: string }) {
+export function SettingsTabs({ slug, canManagePipelines }: { slug: string; canManagePipelines: boolean }) {
   const t = useTranslations("app.settings.tabs");
   const pathname = usePathname();
   const base = `/app/${slug}/settings`;
 
   return (
     <nav aria-label={t("label")} className="-mb-px flex gap-1 overflow-x-auto border-b px-4 sm:px-6">
-      {TABS.map((tab) => {
+      {TABS.filter((tab) => tab.key !== "pipelines" || canManagePipelines).map((tab) => {
         const href = `${base}${tab.path}`;
         const active = pathname === href;
         return (
