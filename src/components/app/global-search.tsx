@@ -3,8 +3,9 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
 import { Building2Icon, KanbanSquareIcon, SearchIcon, UserIcon } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
-import { SidebarMenuButton, useSidebar } from "@/components/ui/sidebar";
+import { useSidebar } from "@/components/ui/sidebar";
 import { Spinner } from "@/components/ui/spinner";
 import { TASK_ICONS } from "@/components/crm/task-list";
 import { useMoney } from "@/components/kanban/deal-card";
@@ -14,6 +15,41 @@ import type { SearchResults } from "@/server/search";
 import { search } from "@/server/search-actions";
 
 const noopSubscribe = () => () => {};
+
+/** Window event the header search pill fires; the single palette in the workspace layout listens. */
+const OPEN_EVENT = "closewise:open-search";
+
+export function openGlobalSearch() {
+  window.dispatchEvent(new Event(OPEN_EVENT));
+}
+
+/** Search pill for page headers (reference: "Search for anything"). Icon-only on phones. */
+export function SearchPill() {
+  const t = useTranslations("app.search");
+  const isMac = useSyncExternalStore(
+    noopSubscribe,
+    () => /Mac|iPhone|iPad/.test(navigator.platform),
+    () => false,
+  );
+  return (
+    <>
+      <Button variant="ghost" size="icon" className="md:hidden" aria-label={t("open")} onClick={openGlobalSearch}>
+        <SearchIcon />
+      </Button>
+      <button
+        type="button"
+        onClick={openGlobalSearch}
+        className="group/search hidden h-9 w-60 items-center gap-2.5 rounded-full bg-surface-2 pr-1.5 pl-3.5 text-sm text-muted-foreground ring-1 ring-white/10 transition-[box-shadow,color,background-color] duration-200 outline-none hover:bg-surface-3 hover:text-foreground hover:ring-white/18 focus-visible:ring-2 focus-visible:ring-ring md:flex lg:w-72"
+      >
+        <SearchIcon className="size-4 shrink-0" aria-hidden />
+        <span className="flex-1 truncate text-left">{t("open")}</span>
+        <kbd className="rounded-full bg-white/[0.06] px-2 py-0.5 font-sans text-[0.6875rem] text-muted-foreground">
+          {isMac ? "⌘K" : "Ctrl K"}
+        </kbd>
+      </button>
+    </>
+  );
+}
 
 const EMPTY: SearchResults = { contacts: [], companies: [], deals: [], tasks: [] };
 
@@ -28,14 +64,8 @@ export function GlobalSearch({ slug }: { slug: string }) {
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<SearchResults>(EMPTY);
   const [loading, setLoading] = useState(false);
-  // The shortcut hint matches the platform (known only in the browser).
-  const isMac = useSyncExternalStore(
-    noopSubscribe,
-    () => /Mac|iPhone|iPad/.test(navigator.platform),
-    () => false,
-  );
-
   useEffect(() => {
+    const onOpen = () => setOpen(true);
     const onKeyDown = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
@@ -43,7 +73,11 @@ export function GlobalSearch({ slug }: { slug: string }) {
       }
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    window.addEventListener(OPEN_EVENT, onOpen);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener(OPEN_EVENT, onOpen);
+    };
   }, []);
 
   useEffect(() => {
@@ -81,13 +115,6 @@ export function GlobalSearch({ slug }: { slug: string }) {
 
   return (
     <>
-      <SidebarMenuButton onClick={() => setOpen(true)} tooltip={t("open")} className="text-muted-foreground">
-        <SearchIcon />
-        <span className="flex-1">{t("open")}</span>
-        <kbd className="pointer-events-none ml-auto rounded border bg-muted px-1.5 font-mono text-[0.65rem] text-muted-foreground group-data-[collapsible=icon]:hidden">
-          {isMac ? "⌘K" : "Ctrl K"}
-        </kbd>
-      </SidebarMenuButton>
       <CommandDialog open={open} onOpenChange={setOpen} title={t("title")} description={t("description")}>
         <Command shouldFilter={false}>
           <CommandInput placeholder={t("placeholder")} value={query} onValueChange={setQuery} />

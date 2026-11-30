@@ -1,4 +1,4 @@
-import { AlertTriangleIcon, EyeIcon, SparklesIcon } from "lucide-react";
+import { AlertTriangleIcon, CrownIcon, EyeIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { PortalButton } from "@/components/billing/billing-buttons";
 import { Button } from "@/components/ui/button";
@@ -24,8 +24,10 @@ function Banner({
     <div
       role={tone === "warning" ? "alert" : "status"}
       className={cn(
-        "flex flex-wrap items-center gap-x-3 gap-y-2 border-b px-4 py-2 text-sm sm:px-6",
-        tone === "warning" ? "border-warning/30 bg-warning/10" : "border-primary/20 bg-primary/5",
+        "flex flex-wrap items-center gap-x-3 gap-y-2 border-b px-4 py-2.5 text-sm md:px-7",
+        tone === "warning"
+          ? "border-warning/20 bg-warning/[0.07]"
+          : "border-white/[0.06] bg-[linear-gradient(90deg,rgb(146_254_157/9%),rgb(0_201_255/6%)_45%,transparent)]",
       )}
     >
       <span className="flex min-w-0 flex-1 items-start gap-2">
@@ -60,7 +62,7 @@ export async function BillingBanners({ ctx, billing }: { ctx: WorkspaceContext; 
       <Banner
         key="trial"
         tone="info"
-        icon={<SparklesIcon className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />}
+        icon={<CrownIcon className="mt-0.5 size-4 shrink-0 text-[#92fe9d]" aria-hidden />}
         action={
           isOwner ? (
             <Button asChild size="sm" variant="outline">

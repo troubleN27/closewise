@@ -18,12 +18,12 @@ export type SwitcherWorkspace = { id: string; name: string; slug: string; logo: 
 function WorkspaceAvatar({ workspace }: { workspace: SwitcherWorkspace }) {
   if (workspace.logo) {
     // eslint-disable-next-line @next/next/no-img-element -- user-uploaded logo of unknown host
-    return <img src={workspace.logo} alt="" className="size-8 shrink-0 rounded-md object-cover" />;
+    return <img src={workspace.logo} alt="" className="size-8 shrink-0 rounded-lg object-cover" />;
   }
   return (
     <span
       aria-hidden
-      className="flex size-8 shrink-0 items-center justify-center rounded-md bg-primary text-sm font-semibold text-primary-foreground"
+      className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-[linear-gradient(140deg,#1b3b37,#0f2a33)] text-sm font-bold text-[#9ff7d8] ring-1 ring-white/10"
     >
       {workspace.name.trim().charAt(0).toUpperCase() || "C"}
     </span>
@@ -47,8 +47,9 @@ export function WorkspaceSwitcher({
           <DropdownMenuTrigger asChild>
             <SidebarMenuButton
               size="lg"
+              variant="outline"
               aria-label={t("workspaces.switch")}
-              className="data-[state=open]:bg-sidebar-accent"
+              className="h-13 rounded-xl px-2.5 text-foreground group-data-[collapsible=icon]:shadow-none data-[state=open]:bg-surface-3"
             >
               <WorkspaceAvatar workspace={current} />
               <span className="grid flex-1 text-left leading-tight">
@@ -57,7 +58,7 @@ export function WorkspaceSwitcher({
                   {t(`plan.${current.plan === "pro" ? "pro" : "free"}`)} · {t(`roles.${roleKey(current.role)}`)}
                 </span>
               </span>
-              <ChevronsUpDownIcon className="ml-auto" />
+              <ChevronsUpDownIcon className="ml-auto text-muted-foreground" />
             </SidebarMenuButton>
           </DropdownMenuTrigger>
           <DropdownMenuContent

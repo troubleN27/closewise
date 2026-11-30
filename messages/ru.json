@@ -372,7 +372,8 @@
     },
     "userMenu": {
       "open": "Меню профиля",
-      "profile": "Профиль"
+      "profile": "Профиль",
+      "subtitle": "Профиль и выход"
     },
     "toggleSidebar": "Показать или скрыть меню",
     "plan": {
@@ -1189,6 +1190,10 @@
         "line": "Строка",
         "reason": "Причина"
       }
+    },
+    "navGroups": {
+      "main": "Меню",
+      "other": "Другое"
     }
   },
   "notFound": {

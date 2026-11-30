@@ -2,7 +2,7 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
-import { ChevronsUpDownIcon, CircleUserIcon, LogOutIcon } from "lucide-react";
+import { ChevronRightIcon, CircleUserIcon, LogOutIcon } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   DropdownMenu,
@@ -42,16 +42,23 @@ export function UserMenu({
       <SidebarMenuItem>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <SidebarMenuButton size="lg" aria-label={tApp("userMenu.open")} className="data-[state=open]:bg-sidebar-accent">
-              <Avatar className="size-8 rounded-md">
+            <SidebarMenuButton
+              size="lg"
+              variant="outline"
+              aria-label={tApp("userMenu.open")}
+              className="h-15 rounded-2xl px-2.5 text-foreground group-data-[collapsible=icon]:bg-transparent group-data-[collapsible=icon]:shadow-none data-[state=open]:bg-surface-3"
+            >
+              <Avatar className="size-9 ring-2 ring-white/10">
                 {user.image ? <AvatarImage src={user.image} alt="" /> : null}
-                <AvatarFallback className="rounded-md">{initials(user.name)}</AvatarFallback>
+                <AvatarFallback>{initials(user.name)}</AvatarFallback>
               </Avatar>
               <span className="grid flex-1 text-left leading-tight">
                 <span className="truncate text-sm font-medium">{user.name}</span>
-                <span className="truncate text-xs text-muted-foreground">{user.email}</span>
+                <span className="flex items-center gap-0.5 truncate text-xs text-muted-foreground">
+                  {tApp("userMenu.subtitle")}
+                  <ChevronRightIcon className="size-3!" aria-hidden />
+                </span>
               </span>
-              <ChevronsUpDownIcon className="ml-auto" />
             </SidebarMenuButton>
           </DropdownMenuTrigger>
           <DropdownMenuContent className="min-w-56" side={isMobile ? "top" : "right"} align="end">

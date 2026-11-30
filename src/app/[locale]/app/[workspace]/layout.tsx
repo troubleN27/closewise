@@ -2,6 +2,7 @@ import { setRequestLocale } from "next-intl/server";
 import { toLocale } from "@/i18n/routing";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/app/app-sidebar";
+import { GlobalSearch } from "@/components/app/global-search";
 import { BillingBanners } from "@/components/billing/billing-banners";
 import { UpgradeProvider } from "@/components/billing/upgrade-dialog";
 import { can, requireWorkspacePage } from "@/lib/access";
@@ -34,7 +35,9 @@ export default async function WorkspaceLayout({ children, params }: LayoutProps<
         workspaces={workspaces}
         user={{ name: session.user.name, email: session.user.email, image: session.user.image ?? null }}
       />
-      <SidebarInset>
+      <GlobalSearch slug={ctx.slug} />
+      <SidebarInset className="isolate">
+        <div aria-hidden className="glow-top pointer-events-none absolute inset-x-0 top-0 -z-10 h-[26rem]" />
         <UpgradeProvider slug={ctx.slug} isOwner={can(ctx.role, "billing.manage")}>
           <BillingBanners ctx={ctx} billing={billing} />
           {children}

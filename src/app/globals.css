@@ -145,11 +145,18 @@
   background-position: 0% 50%;
 }
 
-/* The teal haze behind page headers, as on the reference dashboard. */
+/*
+ * The teal haze across the top of the workspace (reference: the band behind "Dashboard Overview").
+ * Sized to a fixed 26rem so the sticky header and the layer under it show the same slice.
+ */
 @utility glow-top {
   background-image:
-    radial-gradient(60% 120% at 78% -30%, rgb(0 201 255 / 30%) 0%, transparent 60%),
-    radial-gradient(50% 120% at 30% -40%, rgb(146 254 157 / 20%) 0%, transparent 62%);
+    radial-gradient(48% 70% at 72% 0%, rgb(0 201 255 / 34%) 0%, rgb(0 201 255 / 10%) 45%, transparent 75%),
+    radial-gradient(40% 60% at 28% 0%, rgb(146 254 157 / 22%) 0%, transparent 70%),
+    linear-gradient(180deg, rgb(10 60 58 / 55%) 0%, transparent 85%);
+  background-size: 100% 26rem;
+  background-repeat: no-repeat;
+  background-position: top center;
 }
 
 /* Small caps label: table heads, sidebar group titles. */
