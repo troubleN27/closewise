@@ -22,7 +22,7 @@ Closewise — простая CRM для небольших команд (2–10 
 - **Tailwind CSS 4 + shadcn/ui**, иконки lucide-react, уведомления Sonner
 - **next-intl** — RU/EN
 - **Neon (PostgreSQL)** + **Drizzle ORM** / drizzle-kit
-- **Better Auth** — email и пароль, подтверждение email, сброс пароля, рабочие пространства и роли (плагин `organization`), вход через Google
+- **Better Auth** — email и пароль, подтверждение email, сброс пароля, рабочие пространства и роли (плагин `organization`)
 - **Stripe** — подписка Pro: Checkout, личный кабинет (Customer Portal), вебхуки; тестовый режим
 - **nodemailer** (SMTP) + **React Email** — письма
 - **Vitest** — юнит- и интеграционные тесты, **Playwright** — e2e-тесты и скриншоты для сайта
@@ -50,7 +50,6 @@ npm run dev
 | `TEST_DATABASE_URL` | Ветка `test` для интеграционных тестов |
 | `BETTER_AUTH_SECRET` | Секрет сессий; сгенерируйте: `node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"` |
 | `BETTER_AUTH_URL`, `NEXT_PUBLIC_APP_URL` | Адрес приложения |
-| `GOOGLE_CLIENT_ID/SECRET` | Необязательно; без них кнопка Google скрыта |
 | `STRIPE_SECRET_KEY` | Секретный ключ Stripe тестового режима (`sk_test_…`) |
 | `STRIPE_WEBHOOK_SECRET` | Секрет подписи вебхуков (`whsec_…`) |
 | `STRIPE_PRICE_PRO_MONTHLY`, `STRIPE_PRICE_PRO_YEARLY` | ID цен Pro — их записывает `npm run stripe:setup -- --write` |
@@ -181,24 +180,18 @@ tests/              Юнит-, интеграционные и e2e-тесты
 
 Аккаунт Gmail с двухэтапной аутентификацией и паролем приложения — см. «Почта (Gmail)» выше. Переменные `SMTP_*` и `MAIL_FROM`. В production без SMTP письма не отправляются, и пользователи не смогут подтвердить email.
 
-### 4. Вход через Google (необязательно)
-
-1. Google Cloud Console → **APIs & Services → Credentials → Create credentials → OAuth client ID**, тип «Web application».
-2. Authorized redirect URI: `https://{ваш-домен}/api/auth/callback/google` (для локальной разработки — `http://localhost:3000/api/auth/callback/google`).
-3. Client ID и Client secret — в `GOOGLE_CLIENT_ID` и `GOOGLE_CLIENT_SECRET`. Без них кнопка Google скрыта.
-
-### 5. Vercel
+### 4. Vercel
 
 1. **Add New → Project**, импортируйте репозиторий (Framework Preset — Next.js, настройки сборки по умолчанию).
 2. **Settings → Environment Variables** — все переменные из `.env.example`, кроме `TEST_DATABASE_URL`:
    - `DATABASE_URL` — production-строка Neon;
    - `BETTER_AUTH_SECRET` — новый случайный секрет (не тот, что локально);
    - `BETTER_AUTH_URL` и `NEXT_PUBLIC_APP_URL` — `https://{ваш-домен}` без `/` в конце;
-   - `STRIPE_*`, `SMTP_*`, `MAIL_FROM`, при необходимости `GOOGLE_*`.
+   - `STRIPE_*`, `SMTP_*`, `MAIL_FROM`.
 3. **Deploy**. После смены `NEXT_PUBLIC_APP_URL` сделайте повторный деплой — переменная встраивается при сборке.
-4. Если подключаете свой домен (**Settings → Domains**), обновите `BETTER_AUTH_URL`, `NEXT_PUBLIC_APP_URL`, адрес вебхука Stripe и redirect URI Google.
+4. Если подключаете свой домен (**Settings → Domains**), обновите `BETTER_AUTH_URL`, `NEXT_PUBLIC_APP_URL` и адрес вебхука Stripe.
 
-### 6. Проверка после деплоя
+### 5. Проверка после деплоя
 
 1. Регистрация → письмо подтверждения приходит → онбординг «с примерами».
 2. **Настройки → Тариф и оплата → Перейти на Pro**: тестовая карта `4242 4242 4242 4242`, любая будущая дата, любой CVC → статус «Пробный период».

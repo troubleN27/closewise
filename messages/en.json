@@ -12,7 +12,6 @@
     "cancel": "Cancel",
     "close": "Close",
     "save": "Save",
-    "orDivider": "or",
     "language": "Language",
     "languages": {
       "ru": "Русский",
@@ -131,7 +130,7 @@
       "items": [
         {
           "title": "Sign up",
-          "text": "Email and password or your Google account. A workspace on the Free plan is ready right away."
+          "text": "Email and password — a workspace on the Free plan is ready as soon as you confirm your email."
         },
         {
           "title": "Start with sample data",
@@ -182,7 +181,6 @@
       "forgot": "Forgot password?",
       "noAccount": "Don't have an account?",
       "signUpLink": "Sign up",
-      "google": "Sign in with Google",
       "notVerified": "Your email isn't verified yet. We can send the email again.",
       "resend": "Resend email"
     },
@@ -192,7 +190,6 @@
       "submit": "Sign up",
       "hasAccount": "Already have an account?",
       "signInLink": "Sign in",
-      "google": "Continue with Google",
       "terms": "By signing up, you accept the <terms>terms of service</terms> and <privacy>privacy policy</privacy>."
     },
     "fields": {
@@ -600,8 +597,7 @@
           "new": "New password",
           "confirm": "Repeat new password",
           "submit": "Change password",
-          "changed": "Password changed",
-          "none": "You sign in with Google — no password is set."
+          "changed": "Password changed"
         },
         "delete": {
           "title": "Delete account",

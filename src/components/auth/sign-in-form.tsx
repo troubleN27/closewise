@@ -8,17 +8,15 @@ import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
-import { FieldGroup, FieldSeparator } from "@/components/ui/field";
+import { FieldGroup } from "@/components/ui/field";
 import { Spinner } from "@/components/ui/spinner";
 import { FormField } from "@/components/auth/form-field";
-import { GoogleButton } from "@/components/auth/google-button";
 import { authClient } from "@/lib/auth-client";
 import { useAuthErrorMessage } from "@/lib/auth-errors";
 import { signInSchema, type SignInInput } from "@/lib/validations/auth";
 
-export function SignInForm({ googleEnabled, next }: { googleEnabled: boolean; next: string | null }) {
+export function SignInForm({ next }: { next: string | null }) {
   const t = useTranslations("auth");
-  const tCommon = useTranslations("common");
   const locale = useLocale();
   const router = useRouter();
   const errorMessage = useAuthErrorMessage();
@@ -65,12 +63,6 @@ export function SignInForm({ googleEnabled, next }: { googleEnabled: boolean; ne
   return (
     <form onSubmit={form.handleSubmit(onSubmit)} noValidate>
       <FieldGroup>
-        {googleEnabled ? (
-          <>
-            <GoogleButton label={t("signIn.google")} callbackURL={destination} />
-            <FieldSeparator>{tCommon("orDivider")}</FieldSeparator>
-          </>
-        ) : null}
         {unverifiedEmail ? (
           <div role="alert" className="rounded-lg border border-warning/40 bg-warning/10 p-3 text-sm">
             <p>{t("signIn.notVerified")}</p>

@@ -45,7 +45,7 @@ export const removeMemberSchema = z.object({
 
 export const profileSchema = z.object({
   name: z.string().trim().min(1, "nameRequired").max(80, "nameMax"),
-  /** Omitted = unchanged (keeps e.g. a Google photo URL). */
+  /** Omitted = unchanged. */
   image: optionalImage.optional(),
   locale: z.enum(locales),
 });

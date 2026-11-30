@@ -22,17 +22,6 @@ import { deleteSoloWorkspaces, listSharedOwnedWorkspaces } from "@/server/accoun
 
 const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
 
-/** Google profile photos only: other external URLs would let anyone track teammates who load the avatar. */
-function isProviderPhotoUrl(value: unknown) {
-  if (typeof value !== "string" || value.length > 2048) return false;
-  try {
-    const url = new URL(value);
-    return url.protocol === "https:" && url.hostname.endsWith(".googleusercontent.com");
-  } catch {
-    return false;
-  }
-}
-
 /** Re-throws an app ActionError (e.g. LIMIT_REACHED) as a Better Auth error with the same code. */
 async function asAuthError(fn: () => Promise<void>) {
   try {
@@ -42,8 +31,6 @@ async function asAuthError(fn: () => Promise<void>) {
     throw error;
   }
 }
-
-const googleEnabled = Boolean(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET);
 
 export const auth = betterAuth({
   appName: "Closewise",
@@ -95,10 +82,10 @@ export const auth = betterAuth({
   databaseHooks: {
     user: {
       create: {
-        // Sign-up may carry an image too: allow only our data URLs or a Google profile photo URL.
+        // Sign-up may carry an image too: allow only our small data URLs.
         before: async (data) => {
           const image = (data as { image?: unknown }).image;
-          if (image != null && !imageSchema.safeParse(image).success && !isProviderPhotoUrl(image)) {
+          if (image != null && !imageSchema.safeParse(image).success) {
             throw new APIError("BAD_REQUEST", { code: "IMAGE_INVALID" });
           }
           return { data };
@@ -116,14 +103,6 @@ export const auth = betterAuth({
       },
     },
   },
-  socialProviders: googleEnabled
-    ? {
-        google: {
-          clientId: process.env.GOOGLE_CLIENT_ID!,
-          clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
-        },
-      }
-    : undefined,
   rateLimit: {
     enabled: true,
     storage: rateLimitStorage,
@@ -196,4 +175,3 @@ export const auth = betterAuth({
 });
 
 export type Session = typeof auth.$Infer.Session;
-export const isGoogleEnabled = googleEnabled;

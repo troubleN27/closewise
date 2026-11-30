@@ -5,7 +5,6 @@ import { Link } from "@/i18n/navigation";
 import { toLocale } from "@/i18n/routing";
 import { AuthCard } from "@/components/auth/auth-card";
 import { SignInForm } from "@/components/auth/sign-in-form";
-import { isGoogleEnabled } from "@/lib/auth";
 import { safeRedirectPath } from "@/lib/validations/auth";
 import { getSession } from "@/server/session";
 
@@ -36,7 +35,7 @@ export default async function SignInPage({ params, searchParams }: PageProps<"/[
         </span>
       }
     >
-      <SignInForm googleEnabled={isGoogleEnabled} next={nextPath} />
+      <SignInForm next={nextPath} />
     </AuthCard>
   );
 }

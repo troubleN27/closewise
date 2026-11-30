@@ -5,7 +5,6 @@ import { Link } from "@/i18n/navigation";
 import { toLocale } from "@/i18n/routing";
 import { AuthCard } from "@/components/auth/auth-card";
 import { SignUpForm } from "@/components/auth/sign-up-form";
-import { isGoogleEnabled } from "@/lib/auth";
 import { safeRedirectPath } from "@/lib/validations/auth";
 import { getSession } from "@/server/session";
 
@@ -36,7 +35,6 @@ export default async function SignUpPage({ params, searchParams }: PageProps<"/[
       }
     >
       <SignUpForm
-        googleEnabled={isGoogleEnabled}
         next={nextPath}
         defaultEmail={typeof email === "string" ? email.slice(0, 254) : ""}
       />

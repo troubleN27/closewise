@@ -55,7 +55,7 @@ export function ProfileForm({ user }: { user: ProfileUser }) {
   const { errors, isSubmitting, isDirty, dirtyFields } = form.formState;
 
   async function onSubmit(values: ProfileInput) {
-    // An unchanged image is not sent: it may be an external URL (e.g. a Google photo).
+    // An unchanged image is not sent again.
     const payload = { ...values, image: dirtyFields.image ? values.image : undefined };
     const result = await updateProfile(payload);
     if (!result.ok) {
@@ -142,7 +142,7 @@ export function ProfileForm({ user }: { user: ProfileUser }) {
   );
 }
 
-export function PasswordForm({ hasPassword }: { hasPassword: boolean }) {
+export function PasswordForm() {
   const t = useTranslations("app.settings.profile.password");
   const errorMessage = useAuthErrorMessage();
   const form = useForm<ChangePasswordInput>({
@@ -171,10 +171,9 @@ export function PasswordForm({ hasPassword }: { hasPassword: boolean }) {
         <CardTitle>
           <h2>{t("title")}</h2>
         </CardTitle>
-        <CardDescription>{hasPassword ? t("description") : t("none")}</CardDescription>
+        <CardDescription>{t("description")}</CardDescription>
       </CardHeader>
-      {hasPassword ? (
-        <form onSubmit={form.handleSubmit(onSubmit)} noValidate>
+      <form onSubmit={form.handleSubmit(onSubmit)} noValidate>
           <CardContent>
             <FieldGroup>
               <FormField
@@ -209,13 +208,12 @@ export function PasswordForm({ hasPassword }: { hasPassword: boolean }) {
               {t("submit")}
             </Button>
           </CardFooter>
-        </form>
-      ) : null}
+      </form>
     </Card>
   );
 }
 
-export function DeleteAccountCard({ hasPassword, sharedOwned }: { hasPassword: boolean; sharedOwned: string[] }) {
+export function DeleteAccountCard({ sharedOwned }: { sharedOwned: string[] }) {
   const t = useTranslations("app.settings.profile.delete");
   const tCommon = useTranslations("common");
   const locale = useLocale();
@@ -228,7 +226,7 @@ export function DeleteAccountCard({ hasPassword, sharedOwned }: { hasPassword: b
   async function onDelete(event: React.FormEvent) {
     event.preventDefault();
     setPending(true);
-    const { error } = await authClient.deleteUser(hasPassword ? { password } : {});
+    const { error } = await authClient.deleteUser({ password });
     if (error) {
       setPending(false);
       toast.error(errorMessage(error));
@@ -261,23 +259,21 @@ export function DeleteAccountCard({ hasPassword, sharedOwned }: { hasPassword: b
                   {t("text")} {t("dialogText")}
                 </AlertDialogDescription>
               </AlertDialogHeader>
-              {hasPassword ? (
-                <Field>
-                  <FieldLabel htmlFor="delete-password">{t("password")}</FieldLabel>
-                  <Input
-                    id="delete-password"
-                    type="password"
-                    autoComplete="current-password"
-                    value={password}
-                    onChange={(event) => setPassword(event.target.value)}
-                  />
-                </Field>
-              ) : null}
+              <Field>
+                <FieldLabel htmlFor="delete-password">{t("password")}</FieldLabel>
+                <Input
+                  id="delete-password"
+                  type="password"
+                  autoComplete="current-password"
+                  value={password}
+                  onChange={(event) => setPassword(event.target.value)}
+                />
+              </Field>
               <AlertDialogFooter>
                 <AlertDialogCancel type="button" disabled={pending}>
                   {tCommon("cancel")}
                 </AlertDialogCancel>
-                <Button type="submit" variant="destructive" disabled={pending || (hasPassword && !password)}>
+                <Button type="submit" variant="destructive" disabled={pending || !password}>
                   {pending ? <Spinner /> : null}
                   {t("confirm")}
                 </Button>

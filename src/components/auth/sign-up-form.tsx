@@ -7,24 +7,21 @@ import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
-import { FieldGroup, FieldSeparator } from "@/components/ui/field";
+import { FieldGroup } from "@/components/ui/field";
 import { Spinner } from "@/components/ui/spinner";
 import { FormField } from "@/components/auth/form-field";
-import { GoogleButton } from "@/components/auth/google-button";
 import { authClient } from "@/lib/auth-client";
 import { useAuthErrorMessage } from "@/lib/auth-errors";
 import { signUpSchema, type SignUpInput } from "@/lib/validations/auth";
 
 type SignUpFormProps = {
-  googleEnabled: boolean;
   /** Where to land after email verification (e.g. back to an invitation). */
   next?: string | null;
   defaultEmail?: string;
 };
 
-export function SignUpForm({ googleEnabled, next = null, defaultEmail = "" }: SignUpFormProps) {
+export function SignUpForm({ next = null, defaultEmail = "" }: SignUpFormProps) {
   const t = useTranslations("auth");
-  const tCommon = useTranslations("common");
   const locale = useLocale();
   const router = useRouter();
   const errorMessage = useAuthErrorMessage();
@@ -52,12 +49,6 @@ export function SignUpForm({ googleEnabled, next = null, defaultEmail = "" }: Si
   return (
     <form onSubmit={form.handleSubmit(onSubmit)} noValidate>
       <FieldGroup>
-        {googleEnabled ? (
-          <>
-            <GoogleButton label={t("signUp.google")} callbackURL={destination} />
-            <FieldSeparator>{tCommon("orDivider")}</FieldSeparator>
-          </>
-        ) : null}
         <FormField
           id="name"
           label={t("fields.name")}
