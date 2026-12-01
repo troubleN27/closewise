@@ -52,6 +52,12 @@ export async function SiteFooter() {
           </nav>
         ))}
       </div>
+      {/* The name, large and outlined, sinking into the bottom edge. */}
+      <div aria-hidden className="mx-auto max-w-6xl overflow-hidden px-4 sm:px-6">
+        <p className="translate-y-[22%] text-[21vw] leading-[0.8] font-bold tracking-[-0.06em] text-transparent select-none [-webkit-text-stroke:1px_rgb(255_255_255/13%)] lg:text-[15.5rem]">
+          Closewise
+        </p>
+      </div>
     </footer>
   );
 }

@@ -53,8 +53,10 @@ export function PricingPlans({ ctaHref }: { ctaHref: string }) {
         ))}
       </div>
 
-      <div className="mt-10 grid gap-5 md:grid-cols-2">
+      <div role="group" aria-label={t("board")} className="mt-10 grid gap-5 md:grid-cols-2">
         <PlanCard
+          stage={t("free.stage")}
+          line="tone-fill-lemon"
           name={t("free.name")}
           text={t("free.text")}
           price={t("free.price")}
@@ -64,6 +66,9 @@ export function PricingPlans({ ctaHref }: { ctaHref: string }) {
         />
         <PlanCard
           highlighted
+          stage={t("pro.stage")}
+          line="brand-fill"
+          stamp={t("pro.stamp")}
           name={t("pro.name")}
           text={t("pro.text")}
           price={`$${PRO_PRICES[interval]}`}
@@ -83,6 +88,9 @@ export function PricingPlans({ ctaHref }: { ctaHref: string }) {
 }
 
 function PlanCard({
+  stage,
+  line,
+  stamp,
   name,
   text,
   price,
@@ -93,6 +101,9 @@ function PlanCard({
   cta,
   highlighted = false,
 }: {
+  stage: string;
+  line: string;
+  stamp?: string;
   name: string;
   text: string;
   price: string;
@@ -104,30 +115,44 @@ function PlanCard({
   highlighted?: boolean;
 }) {
   return (
-    <section
-      className={cn(
-        "relative isolate flex flex-col overflow-hidden rounded-3xl bg-surface p-7 ring-1 ring-white/[0.08] sm:p-9",
-        highlighted && "shadow-[0_40px_90px_-40px_rgb(0_201_255/55%)] ring-primary/45",
-      )}
-    >
-      {highlighted ? <div aria-hidden className="glow-top pointer-events-none absolute inset-0 -z-10 opacity-90" /> : null}
-      <h2 className="text-xl font-bold tracking-[-0.02em]">{name}</h2>
-      <p className="mt-1 text-sm text-muted-foreground">{text}</p>
-      <p className="mt-6 flex items-baseline gap-2">
-        <span key={price} className="animate-in text-6xl font-bold tracking-[-0.05em] tabular-nums duration-500 fade-in-0 slide-in-from-bottom-2">{price}</span>
-        <span className="text-muted-foreground">{per}</span>
-      </p>
-      <p className="mt-1 h-5 text-sm text-muted-foreground">{hint}</p>
-      <ul className="mt-6 grid flex-1 content-start gap-3">
-        {items.map((item) => (
-          <li key={item} className="flex gap-3 text-sm">
-            <CheckIcon aria-hidden className="mt-0.5 size-4 shrink-0 text-[#7ff3c9]" />
-            {item}
-          </li>
-        ))}
-      </ul>
-      <div className="mt-8">{cta}</div>
-      {note ? <p className="mt-3 text-center text-xs text-muted-foreground">{note}</p> : null}
+    // A plan as a deal card standing in its own board column.
+    <section className="relative flex flex-col overflow-hidden rounded-[1.75rem] bg-surface/90 ring-1 ring-white/[0.07]">
+      <span aria-hidden className={cn("h-1", line)} />
+      <header className="flex items-center justify-between gap-3 px-5 pt-4 pb-3">
+        <span className="text-sm font-bold">{stage}</span>
+        {stamp ? (
+          <span className="brand-fill rotate-[4deg] rounded-full px-3 py-1 text-xs font-bold text-black shadow-[0_8px_24px_-10px_rgb(0_201_255/80%)]">
+            {stamp}
+          </span>
+        ) : null}
+      </header>
+      <div
+        className={cn(
+          "relative isolate mx-2.5 mb-2.5 flex flex-1 flex-col overflow-hidden rounded-[1.375rem] bg-surface-2 p-6 ring-1 ring-white/[0.07] sm:p-8",
+          highlighted && "shadow-[0_40px_90px_-40px_rgb(0_201_255/55%)] ring-primary/40",
+        )}
+      >
+        {highlighted ? <div aria-hidden className="glow-top pointer-events-none absolute inset-0 -z-10 opacity-90" /> : null}
+        <h2 className="text-xl font-bold tracking-[-0.02em]">{name}</h2>
+        <p className="mt-1 text-sm text-muted-foreground">{text}</p>
+        <p className="mt-6 flex items-baseline gap-2 overflow-hidden">
+          <span key={price} className="animate-in text-6xl font-bold tracking-[-0.05em] tabular-nums duration-500 fade-in-0 slide-in-from-bottom-6">
+            {price}
+          </span>
+          <span className="text-muted-foreground">{per}</span>
+        </p>
+        <p className="mt-1 h-5 text-sm text-muted-foreground">{hint}</p>
+        <ul className="mt-6 grid flex-1 content-start gap-3">
+          {items.map((item) => (
+            <li key={item} className="flex gap-3 text-sm">
+              <CheckIcon aria-hidden className={cn("mt-0.5 size-4 shrink-0", highlighted ? "text-primary" : "text-tone-lemon")} />
+              {item}
+            </li>
+          ))}
+        </ul>
+        <div className="mt-8">{cta}</div>
+        {note ? <p className="mt-3 text-center text-xs text-muted-foreground">{note}</p> : null}
+      </div>
     </section>
   );
 }

@@ -1353,7 +1353,8 @@
       "text": "For freelancers and teams of two.",
       "price": "$0",
       "per": "forever",
-      "cta": "Start for free"
+      "cta": "Start for free",
+      "stage": "To start"
     },
     "pro": {
       "name": "Pro",
@@ -1362,7 +1363,9 @@
       "perYear": "per year",
       "yearHint": "${monthly} per month billed yearly",
       "cta": "Try free for 14 days",
-      "trial": "{days} days free, then billed for the chosen period"
+      "trial": "{days} days free, then billed for the chosen period",
+      "stage": "To grow",
+      "stamp": "14 days free"
     },
     "limits": {
       "unlimitedContacts": "Unlimited contacts",
@@ -1426,7 +1429,8 @@
           "a": "Prices are in US dollars. You pay by card through Stripe; the checkout page may show the amount in your local currency."
         }
       ]
-    }
+    },
+    "board": "Closewise plans"
   },
   "legal": {
     "updated": "Updated {date}",
@@ -1519,7 +1523,8 @@
           "body": "We will email you about significant changes to this policy in advance."
         }
       ]
-    }
+    },
+    "toc": "Contents"
   },
   "errorPage": {
     "title": "Something went wrong",
