@@ -31,6 +31,7 @@ import { useNow } from "@/components/crm/use-now";
 import { Link } from "@/i18n/navigation";
 import { useAuthErrorMessage } from "@/lib/auth-errors";
 import type { TaskType } from "@/lib/crm-constants";
+import { TASK_TONE, TONE_TEXT } from "@/lib/neon";
 import { canDeleteTask, type Role } from "@/lib/permissions";
 import { deleteTask, setTaskCompleted } from "@/server/task-actions";
 
@@ -139,7 +140,7 @@ export function TaskRowItem({
         </button>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
           <span className="inline-flex items-center gap-1">
-            <Icon className="size-3.5" aria-hidden />
+            <Icon className={cn("size-3.5", TONE_TEXT[TASK_TONE[task.type as TaskType] ?? "teal"])} aria-hidden />
             {tTypes(task.type as TaskType)}
           </span>
           <span className={cn("inline-flex items-center gap-1", overdue && "font-medium text-destructive")}>

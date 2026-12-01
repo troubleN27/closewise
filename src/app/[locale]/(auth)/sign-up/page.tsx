@@ -28,7 +28,7 @@ export default async function SignUpPage({ params, searchParams }: PageProps<"/[
       footer={
         <span>
           {t("hasAccount")}{" "}
-          <Link href={nextPath ? { pathname: "/sign-in", query: { next: nextPath } } : "/sign-in"} className="font-medium text-[#5fdcff] underline-offset-4 hover:underline">
+          <Link href={nextPath ? { pathname: "/sign-in", query: { next: nextPath } } : "/sign-in"} className="font-medium text-neon-lime decoration-neon-lime/40 underline-offset-4 hover:underline">
             {t("signInLink")}
           </Link>
         </span>

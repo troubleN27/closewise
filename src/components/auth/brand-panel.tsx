@@ -4,6 +4,15 @@ import { Reveal } from "@/components/motion/reveal";
 /** Heights of the decorative columns (a stylised pipeline, not data). */
 const COLUMNS = [38, 62, 54, 88, 70];
 
+/** Neon tones of the columns; the tallest one (index 3) is lit with the brand gradient. */
+const COLUMN_FILLS = [
+  "linear-gradient(180deg, color-mix(in oklab, var(--neon-lime) 85%, transparent), color-mix(in oklab, var(--neon-lime) 18%, transparent))",
+  "linear-gradient(180deg, color-mix(in oklab, var(--neon-violet) 90%, transparent), color-mix(in oklab, var(--neon-violet) 20%, transparent))",
+  "linear-gradient(180deg, color-mix(in oklab, var(--neon-pink) 88%, transparent), color-mix(in oklab, var(--neon-pink) 20%, transparent))",
+  undefined,
+  "linear-gradient(180deg, #1e8a80, #0f3433)",
+];
+
 /**
  * Right half of the sign-in / sign-up screens on wide displays: the product promise over the
  * brand haze with a stylised pipeline chart. Purely decorative apart from the text.
@@ -28,9 +37,13 @@ export async function BrandPanel() {
               className={
                 index === 3
                   ? "brand-fill w-full origin-bottom animate-[cw-grow-y_1s_cubic-bezier(0.22,1,0.36,1)_both] rounded-t-[14px] rounded-b-[5px] shadow-[0_0_40px_-8px_rgb(0_201_255/70%)]"
-                  : "w-full origin-bottom animate-[cw-grow-y_1s_cubic-bezier(0.22,1,0.36,1)_both] rounded-t-[14px] rounded-b-[5px] [background-image:linear-gradient(180deg,#1e8a80,#0f3433)]"
+                  : "w-full origin-bottom animate-[cw-grow-y_1s_cubic-bezier(0.22,1,0.36,1)_both] rounded-t-[14px] rounded-b-[5px]"
               }
-              style={{ height: `${height}%`, animationDelay: `${200 + index * 90}ms` }}
+              style={{
+                height: `${height}%`,
+                animationDelay: `${200 + index * 90}ms`,
+                background: index === 3 ? undefined : COLUMN_FILLS[index],
+              }}
             />
           </div>
         ))}

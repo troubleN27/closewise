@@ -1,3 +1,5 @@
+import { TONE_TEXT, toneAt } from "@/lib/neon";
+import { cn } from "@/lib/utils";
 import { getFormatter, getTranslations } from "next-intl/server";
 
 /** Date of the current version of the legal documents. */
@@ -23,7 +25,7 @@ export async function LegalPage({ document }: { document: "terms" | "privacy" })
       {sections.map((section, index) => (
         <section key={section.title} className="mt-10">
           <h2 className="flex items-baseline gap-3 text-xl font-bold tracking-[-0.02em]">
-            <span className="text-sm font-semibold text-[#7ff3c9] tabular-nums">{String(index + 1).padStart(2, "0")}</span>
+            <span className={cn("text-sm font-semibold tabular-nums", TONE_TEXT[toneAt(index)])}>{String(index + 1).padStart(2, "0")}</span>
             {section.title}
           </h2>
           <p className="mt-3 leading-relaxed text-muted-foreground">{section.body}</p>

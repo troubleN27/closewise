@@ -10,6 +10,9 @@
   --color-brand-from: var(--brand-from);
   --color-brand-to: var(--brand-to);
   --color-surface: var(--surface);
+  --color-neon-violet: var(--neon-violet);
+  --color-neon-lime: var(--neon-lime);
+  --color-neon-pink: var(--neon-pink);
   --color-surface-2: var(--surface-2);
   --color-surface-3: var(--surface-3);
   --color-success: var(--success);
@@ -66,6 +69,10 @@
   --brand-to: #00c9ff;
   --gradient-brand: linear-gradient(100deg, var(--brand-from) 0%, var(--brand-to) 100%);
   --brand: #00c9ff;
+  /* Extra "Neon" colors: charts, stages, tags, people, task types, roles. */
+  --neon-violet: #8a6bff;
+  --neon-lime: #c8ff4d;
+  --neon-pink: #ff4fb8;
   --success: #6ff0a0;
   --warning: #f5b54a;
   --background: #000000;
@@ -90,9 +97,9 @@
   --input: rgb(255 255 255 / 11%);
   --ring: #00c9ff;
   --chart-1: #2ee6c8;
-  --chart-2: #92fe9d;
-  --chart-3: #00c9ff;
-  --chart-4: #1f8f86;
+  --chart-2: #8a6bff;
+  --chart-3: #c8ff4d;
+  --chart-4: #ff4fb8;
   --chart-5: #4d5759;
   --radius: 0.75rem;
   --sidebar: #08090a;
@@ -153,6 +160,7 @@
   background-image:
     radial-gradient(48% 70% at 72% 0%, rgb(0 201 255 / 34%) 0%, rgb(0 201 255 / 10%) 45%, transparent 75%),
     radial-gradient(40% 60% at 28% 0%, rgb(146 254 157 / 22%) 0%, transparent 70%),
+    radial-gradient(30% 50% at 50% 0%, rgb(138 107 255 / 20%) 0%, transparent 70%),
     linear-gradient(180deg, rgb(10 60 58 / 55%) 0%, transparent 85%);
   background-size: 100% 26rem;
   background-repeat: no-repeat;

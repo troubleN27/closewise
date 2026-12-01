@@ -48,7 +48,7 @@ export function PricingPlans({ ctaHref }: { ctaHref: string }) {
             )}
           >
             {t(`interval.${value}`)}
-            {value === "year" ? <span className="ml-2 text-xs font-semibold text-success">{t("interval.save")}</span> : null}
+            {value === "year" ? <span className="ml-2 text-xs font-semibold text-neon-lime">{t("interval.save")}</span> : null}
           </button>
         ))}
       </div>

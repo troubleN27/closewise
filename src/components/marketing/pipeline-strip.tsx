@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { CheckIcon } from "lucide-react";
 import { DealHandoff } from "@/components/marketing/deal-handoff";
 import { cn } from "@/lib/utils";
+import { TONE_SOLID, toneAt } from "@/lib/neon";
 
 /**
  * The hero's signature moment: the default pipeline as a strip of stages, where one deal
@@ -26,7 +27,7 @@ export async function PipelineStrip() {
               index < last - 1 && "hidden md:flex",
             )}
           >
-            <StageHeader name={stage} sum={sums[index]} count={counts[index]} progress={(index + 1) / (stages.length + 1)} />
+            <StageHeader name={stage} sum={sums[index]} count={counts[index]} progress={(index + 1) / (stages.length + 1)} tone={TONE_SOLID[toneAt(index)]} />
             {index === last ? <DealCard title={t("deal")} amount={t("dealAmount")} leave /> : null}
             {Array.from({ length: index === last ? 1 : 2 }, (_, ghost) => (
               <GhostCard key={ghost} />
@@ -47,18 +48,20 @@ function StageHeader({
   sum,
   count,
   progress,
+  tone,
   won = false,
 }: {
   name: string;
   sum: string;
   count: string;
   progress: number;
+  tone?: string;
   won?: boolean;
 }) {
   return (
     <div className="grid min-w-0 gap-1.5 px-1 pt-1">
       <span aria-hidden className="h-0.5 overflow-hidden rounded-full bg-white/[0.06]">
-        <span className={cn("block h-full", won ? "bg-success" : "brand-fill")} style={{ width: `${progress * 100}%` }} />
+        <span className={cn("block h-full", won ? "bg-success" : (tone ?? "brand-fill"))} style={{ width: `${progress * 100}%` }} />
       </span>
       <p className={cn("truncate text-xs font-bold", won && "text-success")}>{name}</p>
       <div className="flex items-baseline justify-between gap-1">

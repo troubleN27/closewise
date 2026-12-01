@@ -20,6 +20,7 @@ import {
 import { SortableContext, arrayMove, sortableKeyboardCoordinates, verticalListSortingStrategy } from "@dnd-kit/sortable";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
+import { TONE_SOLID, toneAt } from "@/lib/neon";
 import { cn } from "cn";
 import { DealCardBody, SortableDealCard, useMoney } from "@/components/kanban/deal-card";
 import { useAuthErrorMessage } from "@/lib/auth-errors";
@@ -215,9 +216,10 @@ export function KanbanBoard({ slug, currency, stages, deals }: Props) {
       accessibility={{ announcements, screenReaderInstructions: { draggable: t("announce.instructions") } }}
     >
       <div className="relative flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 sm:snap-none sm:px-6 md:px-7" role="list" aria-label={t("label")}>
-        {stages.map((stage) => (
+        {stages.map((stage, index) => (
           <KanbanColumn
             key={stage.id}
+            index={index}
             slug={slug}
             stage={stage}
             stages={stages}
@@ -233,6 +235,7 @@ export function KanbanBoard({ slug, currency, stages, deals }: Props) {
 }
 
 function KanbanColumn({
+  index,
   slug,
   stage,
   stages,
@@ -240,6 +243,7 @@ function KanbanColumn({
   currency,
   onMoveTo,
 }: {
+  index: number;
   slug: string;
   stage: Stage;
   stages: Stage[];
@@ -266,7 +270,7 @@ function KanbanColumn({
     >
       {/* Stage progress: how far along the pipeline this stage is (its win probability). */}
       <div aria-hidden className="h-0.5 bg-white/[0.05]">
-        <div className="brand-fill h-full" style={{ width: `${Math.min(Math.max(stage.probability, 0), 100)}%` }} />
+        <div className={cn("h-full", TONE_SOLID[toneAt(index)])} style={{ width: `${Math.min(Math.max(stage.probability, 0), 100)}%` }} />
       </div>
       <header className="grid gap-1 px-3.5 pt-3.5 pb-3">
         <div className="flex items-center justify-between gap-2">

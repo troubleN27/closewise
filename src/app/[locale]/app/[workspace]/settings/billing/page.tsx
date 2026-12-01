@@ -1,3 +1,4 @@
+import { toneAt } from "@/lib/neon";
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
@@ -16,6 +17,10 @@ import { cn } from "@/lib/utils";
 import { getBillingState } from "@/server/billing";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
+
+
+/** Usage bars after the first one take the neon tones. */
+const USAGE_FILL = { lime: "bg-neon-lime", violet: "bg-neon-violet", pink: "bg-neon-pink", teal: "bg-primary" } as const;
 
 export async function generateMetadata({
   params,
@@ -100,7 +105,7 @@ export default async function BillingPage({
         </CardHeader>
         <CardContent>
           <ul className="grid gap-4 sm:grid-cols-2">
-            {LIMIT_KINDS.map((kind) => {
+            {LIMIT_KINDS.map((kind, index) => {
               const limit = limits[kind];
               const used = usage[kind];
               const finite = Number.isFinite(limit);
@@ -123,7 +128,7 @@ export default async function BillingPage({
                     className="h-2 overflow-hidden rounded-full bg-white/[0.06]"
                   >
                     <div
-                      className={cn("h-full origin-left animate-[cw-grow-x_0.9s_cubic-bezier(0.22,1,0.36,1)_both] rounded-full", over ? "bg-warning" : "brand-fill")}
+                      className={cn("h-full origin-left animate-[cw-grow-x_0.9s_cubic-bezier(0.22,1,0.36,1)_both] rounded-full", over ? "bg-warning" : index === 0 ? "brand-fill" : USAGE_FILL[toneAt(index)])}
                       style={{ width: `${finite ? Math.max(ratio * 100, used > 0 ? 4 : 0) : 100}%`, opacity: finite ? 1 : 0.25 }}
                     />
                   </div>

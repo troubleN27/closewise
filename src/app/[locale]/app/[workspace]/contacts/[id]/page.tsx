@@ -5,6 +5,7 @@ import { ArrowLeftIcon } from "lucide-react";
 import { toLocale } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
 import { Badge } from "@/components/ui/badge";
+import { toneOf } from "@/lib/neon";
 import { Card, CardContent } from "@/components/ui/card";
 import { PageHeader } from "@/components/app/page-header";
 import { ActivityFeed } from "@/components/crm/activity-feed";
@@ -111,7 +112,7 @@ export default async function ContactPage({ params }: Props) {
                           label: tFields("tags"),
                           value: contact.tags.length ? (
                             <span className="flex flex-wrap gap-1">
-                              {contact.tags.map((tag) => <Badge key={tag} variant="secondary">{tag}</Badge>)}
+                              {contact.tags.map((tag) => <Badge key={tag} variant={toneOf(tag) as "violet" | "lime" | "pink"}>{tag}</Badge>)}
                             </span>
                           ) : null,
                         },

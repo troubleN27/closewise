@@ -8,6 +8,7 @@ import { Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput, Comma
 import { useSidebar } from "@/components/ui/sidebar";
 import { Spinner } from "@/components/ui/spinner";
 import { TASK_ICONS } from "@/components/crm/task-list";
+import { TASK_TONE, TONE_TEXT } from "@/lib/neon";
 import { useMoney } from "@/components/kanban/deal-card";
 import { useRouter } from "@/i18n/navigation";
 import type { TaskType } from "@/lib/crm-constants";
@@ -169,7 +170,7 @@ export function GlobalSearch({ slug }: { slug: string }) {
                   const Icon = TASK_ICONS[row.type as TaskType];
                   return (
                     <CommandItem key={row.id} value={`task-${row.id}`} onSelect={() => go(`${base}/tasks?assignee=all&task=${row.id}`)}>
-                      <Icon aria-hidden />
+                      <Icon aria-hidden className={TONE_TEXT[TASK_TONE[row.type as TaskType] ?? "teal"]} />
                       <span className={row.completedAt ? "truncate text-muted-foreground line-through" : "truncate"}>{row.title}</span>
                     </CommandItem>
                   );

@@ -1,3 +1,4 @@
+import { cn } from "@/lib/utils";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { HistoryIcon } from "lucide-react";
 import { LocalDate } from "@/components/crm/local-date";
@@ -16,6 +17,15 @@ const KNOWN_ACTIONS = [
   "task_reopened",
 ] as const;
 type KnownAction = (typeof KNOWN_ACTIONS)[number];
+
+/** Timeline dot per kind of event; anything else keeps the brand gradient. */
+const DOT: Partial<Record<KnownAction, string>> = {
+  stage_changed: "bg-neon-violet shadow-[0_0_0_3px_var(--background),0_0_12px_rgb(138_107_255/60%)]",
+  note_added: "bg-neon-pink shadow-[0_0_0_3px_var(--background),0_0_12px_rgb(255_79_184/55%)]",
+  task_completed: "bg-neon-lime shadow-[0_0_0_3px_var(--background),0_0_12px_rgb(200_255_77/45%)]",
+  won: "bg-success shadow-[0_0_0_3px_var(--background),0_0_12px_rgb(111_240_160/50%)]",
+  lost: "bg-destructive shadow-[0_0_0_3px_var(--background),0_0_12px_rgb(255_90_95/50%)]",
+};
 
 function isKnownAction(value: string): value is KnownAction {
   return (KNOWN_ACTIONS as readonly string[]).includes(value);
@@ -83,7 +93,14 @@ export async function ActivityFeed({ items, ownType }: { items: ActivityRow[]; o
         const relatedName = item.contactName ?? meta.title;
         return (
           <li key={item.id} className="relative text-sm">
-            <span className="brand-fill absolute top-1.5 -left-[1.6rem] size-2.5 rounded-full shadow-[0_0_0_3px_var(--background),0_0_12px_rgb(0_201_255/55%)]" aria-hidden />
+            <span
+              className={cn(
+                "absolute top-1.5 -left-[1.6rem] size-2.5 rounded-full",
+                (isKnownAction(item.action) && DOT[item.action]) ||
+                  "brand-fill shadow-[0_0_0_3px_var(--background),0_0_12px_rgb(0_201_255/55%)]",
+              )}
+              aria-hidden
+            />
             <p>
               {related ? (
                 <span className="mr-1 text-muted-foreground">

@@ -14,6 +14,8 @@ const buttonVariants = cva(
           "border-white/10 bg-surface-2 text-foreground hover:border-white/18 hover:bg-surface-3 aria-expanded:border-white/18 aria-expanded:bg-surface-3",
         secondary:
           "bg-white/[0.07] text-foreground hover:bg-white/[0.11] aria-expanded:bg-white/[0.11]",
+        accent:
+          "border-neon-violet/35 bg-neon-violet/12 text-neon-violet hover:border-neon-violet/55 hover:bg-neon-violet/20 aria-expanded:bg-neon-violet/20",
         ghost:
           "text-muted-foreground hover:bg-white/[0.06] hover:text-foreground aria-expanded:bg-white/[0.06] aria-expanded:text-foreground",
         destructive:

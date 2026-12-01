@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "cn"
+import { TONE_SOFT, toneOf } from "@/lib/neon"
 import { Avatar as AvatarPrimitive } from "radix-ui"
 
 function Avatar({
@@ -44,11 +45,14 @@ function AvatarFallback({
   className,
   ...props
 }: React.ComponentProps<typeof AvatarPrimitive.Fallback>) {
+  // Initials pick one of the neon tones, so a person keeps one color everywhere.
+  const tone = typeof props.children === "string" ? TONE_SOFT[toneOf(props.children)] : "bg-surface-3 text-foreground"
   return (
     <AvatarPrimitive.Fallback
       data-slot="avatar-fallback"
       className={cn(
-        "flex size-full items-center justify-center rounded-full bg-[linear-gradient(140deg,#1d2a2a,#132022)] text-sm font-medium text-[#a8f5e6] group-data-[size=sm]/avatar:text-xs",
+        "flex size-full items-center justify-center rounded-full border text-sm font-semibold group-data-[size=sm]/avatar:text-xs",
+        tone,
         className
       )}
       {...props}

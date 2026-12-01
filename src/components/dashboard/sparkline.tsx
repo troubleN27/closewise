@@ -7,7 +7,7 @@ import { gsap, MOTION_OK, useGSAP } from "@/components/motion/gsap";
  * Small trend line for metric cards (reference: the wavy line in "Today's Revenue").
  * Draws only real series; the stroke is drawn in on mount when motion is allowed.
  */
-export function Sparkline({ values, className }: { values: number[]; className?: string }) {
+export function Sparkline({ values, className, color }: { values: number[]; className?: string; color?: string }) {
   const id = useId().replace(/:/g, "");
   const path = useRef<SVGPathElement>(null);
   const width = 120;
@@ -67,6 +67,8 @@ export function Sparkline({ values, className }: { values: number[]; className?:
         d={d}
         fill="none"
         stroke={`url(#spark-${id})`}
+        // CSS custom properties work in style, not in SVG presentation attributes.
+        style={color ? { stroke: color } : undefined}
         strokeWidth="2.2"
         strokeLinecap="round"
         filter={`url(#glow-${id})`}

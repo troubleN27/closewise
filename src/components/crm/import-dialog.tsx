@@ -55,7 +55,7 @@ export function ImportButton({ slug, entity, mode }: { slug: string; entity: Imp
   if (mode === "none") return null;
   return (
     <>
-      <Button variant="outline" onClick={() => (mode === "upgrade" ? openUpgrade("csvImport") : setOpen(true))}>
+      <Button variant="accent" onClick={() => (mode === "upgrade" ? openUpgrade("csvImport") : setOpen(true))}>
         <UploadIcon aria-hidden />
         <span className="hidden sm:inline">{t("button")}</span>
         <span className="sr-only sm:hidden">{t("button")}</span>

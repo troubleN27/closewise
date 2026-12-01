@@ -10,6 +10,7 @@ import { TiltFrame } from "@/components/marketing/tilt-frame";
 import { Reveal } from "@/components/motion/reveal";
 import { SplitTitle } from "@/components/motion/split-title";
 import { initials } from "@/lib/initials";
+import { TONE_SOFT, TONE_TEXT, toneAt, toneOf } from "@/lib/neon";
 import { marketingMetadata } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 import { getSession } from "@/server/session";
@@ -24,6 +25,9 @@ const FEATURES = [
 
 type Step = { title: string; text: string };
 type Testimonial = { quote: string; name: string; role: string };
+
+/** Outline colors of the three step numbers: mint, ultraviolet, fuchsia. */
+const STEP_STROKES = ["rgb(146 254 157 / 60%)", "rgb(138 107 255 / 75%)", "rgb(255 79 184 / 70%)"];
 
 /** Faint square grid that fades out downwards — the backdrop of the hero and the closing call. */
 const GRID =
@@ -115,7 +119,8 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
               <li key={step.title} data-reveal="" className="relative isolate overflow-hidden rounded-3xl bg-surface p-7 ring-1 ring-white/[0.07]">
                 <span
                   aria-hidden
-                  className="block text-[5.5rem] leading-none font-bold tracking-[-0.06em] text-transparent tabular-nums [-webkit-text-stroke:1.5px_rgb(146_254_157/55%)]"
+                  className="block text-[5.5rem] leading-none font-bold tracking-[-0.06em] text-transparent tabular-nums [-webkit-text-stroke:1.5px_var(--step)]"
+                  style={{ "--step": STEP_STROKES[index % STEP_STROKES.length] } as React.CSSProperties}
                 >
                   {String(index + 1).padStart(2, "0")}
                 </span>
@@ -142,13 +147,13 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
                 )}
               >
                 <blockquote className="flex-1 text-lg leading-relaxed text-pretty text-foreground/90">
-                  <span aria-hidden className="mr-1 text-2xl leading-none text-[#92fe9d]">“</span>
+                  <span aria-hidden className={cn("mr-1 text-2xl leading-none", TONE_TEXT[toneAt(index)])}>“</span>
                   {item.quote}
                 </blockquote>
                 <figcaption className="mt-8 flex items-center gap-3 border-t border-white/[0.06] pt-5 text-sm">
                   <span
                     aria-hidden
-                    className="flex size-10 shrink-0 items-center justify-center rounded-full text-sm font-bold text-[#a8f5e6] ring-1 ring-white/10 [background-image:linear-gradient(140deg,#1d3a36,#10262c)]"
+                    className={cn("flex size-10 shrink-0 items-center justify-center rounded-full border text-sm font-bold", TONE_SOFT[toneOf(item.name)])}
                   >
                     {initials(item.name)}
                   </span>
@@ -208,9 +213,9 @@ function FeatureRow({
   return (
     <article className="grid items-center gap-10 lg:grid-cols-[2fr_3fr] lg:gap-16">
       <Reveal onScroll className={cn(reversed && "lg:order-2")}>
-        <p aria-hidden className="flex items-center gap-3 text-sm font-semibold text-[#7ff3c9] tabular-nums">
+        <p aria-hidden className={cn("flex items-center gap-3 text-sm font-semibold tabular-nums", TONE_TEXT[toneAt(index - 1)])}>
           {String(index).padStart(2, "0")}
-          <span className="brand-fill h-px w-10" />
+          <span className="h-px w-10 bg-current opacity-70" />
         </p>
         <h3 className="mt-5 text-[1.75rem] leading-tight font-bold tracking-[-0.03em]">{title}</h3>
         <p className="mt-4 leading-relaxed text-muted-foreground">{text}</p>

@@ -11,6 +11,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { EmptyState } from "@/components/crm/empty-state";
 import { ListPagination } from "@/components/crm/list-controls";
 import { TaskRowItem, TASK_ICONS, useTaskCompletion, type TaskItem, type TaskListContext } from "@/components/crm/task-list";
+import { TASK_TONE, TONE_TEXT } from "@/lib/neon";
 import { TaskSheet } from "@/components/crm/task-sheet";
 import { useListQuery } from "@/components/crm/use-list-query";
 import { useNow } from "@/components/crm/use-now";
@@ -75,7 +76,7 @@ export function MyTasksView({ context, filters, open, completed, focusTask }: Pr
             const active = filters.type === type;
             return (
               <Button key={type} variant={active ? "secondary" : "ghost"} size="sm" aria-pressed={active} onClick={() => setQuery({ type: active ? null : type })}>
-                <Icon aria-hidden />
+                <Icon aria-hidden className={TONE_TEXT[TASK_TONE[type]]} />
                 {tTypes(type)}
               </Button>
             );
