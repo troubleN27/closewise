@@ -3,10 +3,11 @@ import { expect, test, type Page } from "@playwright/test";
 import { cleanupAccount, markWorkspacePro, newAccount, signUp } from "./helpers";
 
 /**
- * `npm run screenshots`: real screenshots of the app with sample data for the public site
- * (SPEC §9) — every page in RU and EN (the app has one dark theme), saved to `public/screenshots/`.
+ * `npm run screenshots`: real captures of the app with sample data, RU and EN, at 2x density.
+ * They are the raw material of the staged site scenes: `scenes/` (Remotion) crops them, adds the
+ * cursor, highlights and floating cards and renders the stills to `public/scenes/` (SPEC §9).
  */
-const OUT_DIR = path.resolve("public/screenshots");
+const OUT_DIR = path.resolve("scenes/public/captures");
 
 const LOCALES = {
   ru: {
@@ -35,7 +36,7 @@ const LOCALES = {
 } as const;
 
 type Locale = keyof typeof LOCALES;
-test.use({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
+test.use({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 });
 
 for (const locale of Object.keys(LOCALES) as Locale[]) {
   const texts = LOCALES[locale];
@@ -81,6 +82,7 @@ for (const locale of Object.keys(LOCALES) as Locale[]) {
           },
         },
         { name: "tasks", url: `${base}/tasks` },
+        { name: "members", url: `${base}/settings/members` },
         { name: "dashboard", url: `${base}/dashboard?period=last_12_months` },
       ];
 

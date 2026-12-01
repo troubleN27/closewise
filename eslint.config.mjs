@@ -17,6 +17,8 @@ const eslintConfig = defineConfig([
     ".e2e/**",
     "test-results/**",
     "playwright-report/**",
+    // Remotion project for the site scenes (its own lint config).
+    "scenes/**",
   ]),
 ]);
 
