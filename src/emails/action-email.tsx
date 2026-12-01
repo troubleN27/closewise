@@ -7,6 +7,7 @@ import {
   Heading,
   Hr,
   Html,
+  Img,
   Link,
   Preview,
   Row,
@@ -34,6 +35,8 @@ const BODY_TEXT = "#D9DCDC";
 const MUTED = "#898989";
 const TEAL = "#00C9FF";
 const GRADIENT = "linear-gradient(100deg, #92FE9D 0%, #00C9FF 100%)";
+/** Absolute address for images: emails are opened outside the site. */
+const APP_URL = (process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000").replace(/\/$/, "");
 
 /**
  * Branded transactional email with a single call to action, on the app's black canvas.
@@ -60,15 +63,8 @@ export function ActionEmail({
         <Container style={{ maxWidth: 540, margin: "0 auto", padding: "36px 16px" }}>
           <Row style={{ marginBottom: 24 }}>
             <Column style={{ width: 30 }}>
-              <div
-                style={{
-                  width: 26,
-                  height: 26,
-                  borderRadius: 8,
-                  backgroundColor: TEAL,
-                  backgroundImage: GRADIENT,
-                }}
-              />
+              {/* The "Steps" mark as a PNG: mail clients do not render inline SVG. */}
+              <Img src={`${APP_URL}/brand/logo-mark.png`} width="28" height="28" alt="" style={{ display: "block" }} />
             </Column>
             <Column>
               <Text style={{ fontSize: 19, fontWeight: 700, letterSpacing: "-0.02em", color: TEXT, margin: "0 0 0 8px" }}>
