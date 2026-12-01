@@ -278,17 +278,3 @@
     animation: cw-reveal-fallback 0s linear 2.5s forwards;
   }
 }
-
-/* Public site: the hero deal hand-off (components/marketing/deal-handoff.tsx). */
-@media (prefers-reduced-motion: no-preference) {
-  [data-arrive] {
-    visibility: hidden;
-    animation: cw-reveal-fallback 0s linear 2.5s forwards;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  [data-leave] {
-    display: none;
-  }
-}

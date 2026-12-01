@@ -1,19 +1,14 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { Scene } from "@/components/marketing/scene";
 import { Reveal } from "@/components/motion/reveal";
-import { TONE_COLUMN } from "@/lib/tones";
-
-/** Heights of the decorative columns (a stylised pipeline, not data). */
-const COLUMNS = [38, 62, 54, 88, 70];
-
-/** Stage tones of the columns; the tallest one (index 3) is lit with the brand gradient. */
-const COLUMN_FILLS = [TONE_COLUMN.lemon, TONE_COLUMN.azure, TONE_COLUMN.electric, undefined, TONE_COLUMN.orange];
+import { toLocale } from "@/i18n/routing";
 
 /**
  * Right half of the sign-in / sign-up screens on wide displays: the product promise over the
- * brand haze with a stylised pipeline chart. Purely decorative apart from the text.
+ * brand haze and the staged "Won" scene — the deal at the end of its journey.
  */
 export async function BrandPanel() {
-  const t = await getTranslations("marketing.hero");
+  const [t, locale] = await Promise.all([getTranslations("marketing.hero"), getLocale()]);
   return (
     <aside className="relative isolate hidden overflow-hidden rounded-[28px] bg-surface ring-1 ring-white/[0.07] lg:flex lg:flex-col lg:justify-between lg:p-12">
       <div aria-hidden className="glow-top pointer-events-none absolute inset-0 -z-10" style={{ backgroundSize: "100% 100%" }} />
@@ -25,24 +20,10 @@ export async function BrandPanel() {
         <p className="text-[2.5rem] leading-[1.05] font-bold tracking-[-0.035em] text-balance">{t("title")}</p>
         <p className="mt-5 text-base leading-relaxed text-muted-foreground">{t("subtitle")}</p>
       </Reveal>
-      <div aria-hidden className="grid grid-cols-5 items-end gap-4">
-        {COLUMNS.map((height, index) => (
-          <div key={index} className="flex h-56 items-end">
-            <div
-              className={
-                index === 3
-                  ? "brand-fill w-full origin-bottom animate-[cw-grow-y_1s_cubic-bezier(0.22,1,0.36,1)_both] rounded-t-[14px] rounded-b-[5px] shadow-[0_0_40px_-8px_rgb(0_201_255/70%)]"
-                  : "w-full origin-bottom animate-[cw-grow-y_1s_cubic-bezier(0.22,1,0.36,1)_both] rounded-t-[14px] rounded-b-[5px]"
-              }
-              style={{
-                height: `${height}%`,
-                animationDelay: `${200 + index * 90}ms`,
-                background: index === 3 ? undefined : COLUMN_FILLS[index],
-              }}
-            />
-          </div>
-        ))}
-      </div>
+      <Reveal delay={0.25} y={30} className="-mx-12 -mb-12 mt-6">
+        {/* "lighten" drops the scene's black backdrop so the panel's haze shows through. */}
+        <Scene locale={toLocale(locale)} name="won" alt="" sizes="(min-width: 1024px) 50vw, 1px" className="mx-auto max-h-[38rem] w-auto mix-blend-lighten" />
+      </Reveal>
     </aside>
   );
 }
