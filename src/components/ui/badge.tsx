@@ -11,9 +11,10 @@ const badgeVariants = cva(
         default: "border-primary/25 bg-primary/10 text-[#5fdcff] [a]:hover:bg-primary/20",
         success: "border-success/25 bg-success/10 text-success [a]:hover:bg-success/20",
         warning: "border-warning/25 bg-warning/10 text-warning [a]:hover:bg-warning/20",
-        violet: "border-neon-violet/30 bg-neon-violet/12 text-neon-violet [a]:hover:bg-neon-violet/20",
-        lime: "border-neon-lime/30 bg-neon-lime/10 text-neon-lime [a]:hover:bg-neon-lime/20",
-        pink: "border-neon-pink/30 bg-neon-pink/12 text-neon-pink [a]:hover:bg-neon-pink/20",
+        azure: "tone-chip-azure",
+        lemon: "tone-chip-lemon",
+        electric: "tone-chip-electric",
+        orange: "tone-chip-orange",
         secondary:
           "border-white/[0.06] bg-white/[0.06] text-foreground/85 [a]:hover:bg-white/10",
         destructive:

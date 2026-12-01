@@ -20,7 +20,7 @@ import {
 import { SortableContext, arrayMove, sortableKeyboardCoordinates, verticalListSortingStrategy } from "@dnd-kit/sortable";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { TONE_SOLID, toneAt } from "@/lib/neon";
+import { TONE_FILL, toneAt } from "@/lib/tones";
 import { cn } from "cn";
 import { DealCardBody, SortableDealCard, useMoney } from "@/components/kanban/deal-card";
 import { useAuthErrorMessage } from "@/lib/auth-errors";
@@ -270,7 +270,7 @@ function KanbanColumn({
     >
       {/* Stage progress: how far along the pipeline this stage is (its win probability). */}
       <div aria-hidden className="h-0.5 bg-white/[0.05]">
-        <div className={cn("h-full", TONE_SOLID[toneAt(index)])} style={{ width: `${Math.min(Math.max(stage.probability, 0), 100)}%` }} />
+        <div className={cn("h-full", TONE_FILL[toneAt(index)])} style={{ width: `${Math.min(Math.max(stage.probability, 0), 100)}%` }} />
       </div>
       <header className="grid gap-1 px-3.5 pt-3.5 pb-3">
         <div className="flex items-center justify-between gap-2">

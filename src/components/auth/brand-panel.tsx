@@ -1,17 +1,12 @@
 import { getTranslations } from "next-intl/server";
 import { Reveal } from "@/components/motion/reveal";
+import { TONE_COLUMN } from "@/lib/tones";
 
 /** Heights of the decorative columns (a stylised pipeline, not data). */
 const COLUMNS = [38, 62, 54, 88, 70];
 
-/** Neon tones of the columns; the tallest one (index 3) is lit with the brand gradient. */
-const COLUMN_FILLS = [
-  "linear-gradient(180deg, color-mix(in oklab, var(--neon-lime) 85%, transparent), color-mix(in oklab, var(--neon-lime) 18%, transparent))",
-  "linear-gradient(180deg, color-mix(in oklab, var(--neon-violet) 90%, transparent), color-mix(in oklab, var(--neon-violet) 20%, transparent))",
-  "linear-gradient(180deg, color-mix(in oklab, var(--neon-pink) 88%, transparent), color-mix(in oklab, var(--neon-pink) 20%, transparent))",
-  undefined,
-  "linear-gradient(180deg, #1e8a80, #0f3433)",
-];
+/** Stage tones of the columns; the tallest one (index 3) is lit with the brand gradient. */
+const COLUMN_FILLS = [TONE_COLUMN.lemon, TONE_COLUMN.azure, TONE_COLUMN.electric, undefined, TONE_COLUMN.orange];
 
 /**
  * Right half of the sign-in / sign-up screens on wide displays: the product promise over the

@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import { PlusIcon, UsersIcon } from "lucide-react";
 import type { RowSelectionState } from "@tanstack/react-table";
 import { Badge } from "@/components/ui/badge";
-import { toneOf } from "@/lib/neon";
+import { toneOf } from "@/lib/tones";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { BulkActions } from "@/components/crm/bulk-actions";
@@ -108,7 +108,7 @@ export function ContactsView(props: Props) {
           row.tags.length ? (
             <div className="flex max-w-56 flex-wrap gap-1">
               {row.tags.map((tag) => (
-                <Badge key={tag} variant={toneOf(tag) as "violet" | "lime" | "pink"}>
+                <Badge key={tag} variant={toneOf(tag)}>
                   {tag}
                 </Badge>
               ))}

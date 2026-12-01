@@ -10,9 +10,10 @@
   --color-brand-from: var(--brand-from);
   --color-brand-to: var(--brand-to);
   --color-surface: var(--surface);
-  --color-neon-violet: var(--neon-violet);
-  --color-neon-lime: var(--neon-lime);
-  --color-neon-pink: var(--neon-pink);
+  --color-tone-azure: var(--tone-azure);
+  --color-tone-lemon: var(--tone-lemon);
+  --color-tone-electric: var(--tone-electric);
+  --color-tone-orange: var(--tone-orange);
   --color-surface-2: var(--surface-2);
   --color-surface-3: var(--surface-3);
   --color-success: var(--success);
@@ -69,10 +70,18 @@
   --brand-to: #00c9ff;
   --gradient-brand: linear-gradient(100deg, var(--brand-from) 0%, var(--brand-to) 100%);
   --brand: #00c9ff;
-  /* Extra "Neon" colors: charts, stages, tags, people, task types, roles. */
-  --neon-violet: #8a6bff;
-  --neon-lime: #c8ff4d;
-  --neon-pink: #ff4fb8;
+  /*
+   * Extra colors (Azure, Lemon, Electric, Orange): charts, stages, tags, people, task types, roles.
+   * Flat values are for text and small icons; the gradients are for fills, lines and chip borders.
+   */
+  --tone-azure: #3d8bff;
+  --tone-lemon: #f2ff5c;
+  --tone-electric: #5470ff;
+  --tone-orange: #ff9a4d;
+  --gradient-azure: linear-gradient(100deg, #2f6bff 0%, #00c9ff 100%);
+  --gradient-lemon: linear-gradient(100deg, #fff27a 0%, #c8ff4d 100%);
+  --gradient-electric: linear-gradient(100deg, #5b7bff 0%, #1f2fd0 100%);
+  --gradient-orange: linear-gradient(100deg, #ffb36b 0%, #ff7a2f 100%);
   --success: #6ff0a0;
   --warning: #f5b54a;
   --background: #000000;
@@ -97,9 +106,9 @@
   --input: rgb(255 255 255 / 11%);
   --ring: #00c9ff;
   --chart-1: #2ee6c8;
-  --chart-2: #8a6bff;
-  --chart-3: #c8ff4d;
-  --chart-4: #ff4fb8;
+  --chart-2: #3d8bff;
+  --chart-3: #f2ff5c;
+  --chart-4: #5470ff;
   --chart-5: #4d5759;
   --radius: 0.75rem;
   --sidebar: #08090a;
@@ -145,6 +154,50 @@
   background-image: var(--gradient-brand);
 }
 
+/* Gradient fills of the extra colors (black text on top where text is needed). */
+@utility tone-fill-azure {
+  background-image: var(--gradient-azure);
+}
+@utility tone-fill-lemon {
+  background-image: var(--gradient-lemon);
+}
+@utility tone-fill-electric {
+  background-image: var(--gradient-electric);
+}
+@utility tone-fill-orange {
+  background-image: var(--gradient-orange);
+}
+
+/* Chips, tags and roles: flat text on a tinted fill inside a gradient hairline. */
+@utility tone-chip-azure {
+  border-color: transparent;
+  color: var(--tone-azure);
+  background:
+    linear-gradient(color-mix(in oklab, var(--tone-azure) 13%, var(--surface-2)), color-mix(in oklab, var(--tone-azure) 13%, var(--surface-2))) padding-box,
+    var(--gradient-azure) border-box;
+}
+@utility tone-chip-lemon {
+  border-color: transparent;
+  color: var(--tone-lemon);
+  background:
+    linear-gradient(color-mix(in oklab, var(--tone-lemon) 9%, var(--surface-2)), color-mix(in oklab, var(--tone-lemon) 9%, var(--surface-2))) padding-box,
+    var(--gradient-lemon) border-box;
+}
+@utility tone-chip-electric {
+  border-color: transparent;
+  color: color-mix(in oklab, var(--tone-electric) 80%, white);
+  background:
+    linear-gradient(color-mix(in oklab, var(--tone-electric) 16%, var(--surface-2)), color-mix(in oklab, var(--tone-electric) 16%, var(--surface-2))) padding-box,
+    var(--gradient-electric) border-box;
+}
+@utility tone-chip-orange {
+  border-color: transparent;
+  color: var(--tone-orange);
+  background:
+    linear-gradient(color-mix(in oklab, var(--tone-orange) 11%, var(--surface-2)), color-mix(in oklab, var(--tone-orange) 11%, var(--surface-2))) padding-box,
+    var(--gradient-orange) border-box;
+}
+
 /* Gradient that drifts on hover (used by the primary button). */
 @utility brand-fill-shift {
   background-image: linear-gradient(100deg, var(--brand-from) 0%, var(--brand-to) 50%, var(--brand-from) 100%);
@@ -160,7 +213,7 @@
   background-image:
     radial-gradient(48% 70% at 72% 0%, rgb(0 201 255 / 34%) 0%, rgb(0 201 255 / 10%) 45%, transparent 75%),
     radial-gradient(40% 60% at 28% 0%, rgb(146 254 157 / 22%) 0%, transparent 70%),
-    radial-gradient(30% 50% at 50% 0%, rgb(138 107 255 / 20%) 0%, transparent 70%),
+    radial-gradient(30% 50% at 50% 0%, rgb(61 139 255 / 20%) 0%, transparent 70%),
     linear-gradient(180deg, rgb(10 60 58 / 55%) 0%, transparent 85%);
   background-size: 100% 26rem;
   background-repeat: no-repeat;

@@ -12,7 +12,7 @@ import { CountUp } from "@/components/motion/count-up";
 import { Reveal } from "@/components/motion/reveal";
 import type { DashboardData } from "@/server/dashboard";
 import { cn } from "@/lib/utils";
-import { toneAt } from "@/lib/neon";
+import { TONE_CHIP, TONE_COLUMN, toneAt } from "@/lib/tones";
 
 /** Server-rendered dashboard blocks (SPEC §8, PRD §9). */
 
@@ -42,7 +42,7 @@ function Bar({ value, max, className, index = 0 }: { value: number; max: number;
 }
 
 /** Small rounded counter next to a metric (reference: the "▲ 4.8%" chip). */
-function Chip({ tone = "neutral", children }: { tone?: "neutral" | "success" | "danger" | "violet" | "pink"; children: ReactNode }) {
+function Chip({ tone = "neutral", children }: { tone?: "neutral" | "success" | "danger" | "azure" | "electric"; children: ReactNode }) {
   return (
     <span
       className={cn(
@@ -50,8 +50,8 @@ function Chip({ tone = "neutral", children }: { tone?: "neutral" | "success" | "
         tone === "success" && "border-success/25 bg-success/10 text-success",
         tone === "danger" && "border-destructive/25 bg-destructive/10 text-destructive",
         tone === "neutral" && "border-white/[0.08] bg-white/[0.05] text-foreground/80",
-        tone === "violet" && "border-neon-violet/30 bg-neon-violet/12 text-neon-violet",
-        tone === "pink" && "border-neon-pink/30 bg-neon-pink/12 text-neon-pink",
+        tone === "azure" && TONE_CHIP.azure,
+        tone === "electric" && TONE_CHIP.electric,
       )}
     >
       {children}
@@ -81,14 +81,17 @@ function MetricCard({
   footer,
   trend,
   accent,
+  stops,
 }: {
   title: string;
   value: number;
   currency: string;
   footer: ReactNode;
   trend?: number[];
-  /** CSS color of the top line and the sparkline; the brand gradient when omitted. */
+  /** CSS background of the top line; the brand gradient when omitted. */
   accent?: string;
+  /** Gradient stops of the sparkline; the brand gradient when omitted. */
+  stops?: [string, string];
 }) {
   return (
     <Card data-reveal="" className={METRIC_CARD}>
@@ -97,7 +100,7 @@ function MetricCard({
         <CardDescription className="text-[0.8125rem] font-medium text-foreground/85">{title}</CardDescription>
         {trend && trend.length > 1 ? (
           <CardAction>
-            <Sparkline values={trend} color={accent} className="-mt-1 h-10 w-24" />
+            <Sparkline values={trend} stops={stops} className="-mt-1 h-10 w-24" />
           </CardAction>
         ) : null}
       </CardHeader>
@@ -133,16 +136,17 @@ export async function KeyMetrics({ data, slug }: Props) {
         value={data.won.amount}
         currency={data.currency}
         trend={revenueTrend}
-        accent="var(--neon-violet)"
+        accent="var(--gradient-azure)"
+        stops={["#2f6bff", "#00c9ff"]}
         footer={
           <>
-            <Chip tone={data.won.count > 0 ? "violet" : "neutral"}>{t("won.count", { count: data.won.count })}</Chip>
+            <Chip tone={data.won.count > 0 ? "azure" : "neutral"}>{t("won.count", { count: data.won.count })}</Chip>
             <OtherCurrency count={data.won.otherCurrency} />
           </>
         }
       />
       <Card data-reveal="" className={cn(METRIC_CARD, "sm:col-span-2 xl:col-span-1")}>
-        <AccentLine color="var(--neon-pink)" />
+        <AccentLine color="var(--gradient-electric)" />
         <CardHeader>
           <CardDescription className="text-[0.8125rem] font-medium text-foreground/85">{t("tasks.title")}</CardDescription>
           <CardAction>
@@ -159,7 +163,7 @@ export async function KeyMetrics({ data, slug }: Props) {
           <div className="grid gap-3">
             <CountUp value={data.tasks.today} className={METRIC_VALUE} />
             <span>
-              <Chip tone={data.tasks.today > 0 ? "pink" : "neutral"}>{t("tasks.today")}</Chip>
+              <Chip tone={data.tasks.today > 0 ? "electric" : "neutral"}>{t("tasks.today")}</Chip>
             </span>
           </div>
           <div className="grid gap-3">
@@ -174,17 +178,9 @@ export async function KeyMetrics({ data, slug }: Props) {
   );
 }
 
-/** Column fill per stage tone: the color fading down into the card. */
-const STAGE_FILL = {
-  lime: "linear-gradient(180deg, color-mix(in oklab, var(--neon-lime) 85%, transparent), color-mix(in oklab, var(--neon-lime) 22%, transparent))",
-  violet: "linear-gradient(180deg, color-mix(in oklab, var(--neon-violet) 90%, transparent), color-mix(in oklab, var(--neon-violet) 25%, transparent))",
-  pink: "linear-gradient(180deg, color-mix(in oklab, var(--neon-pink) 88%, transparent), color-mix(in oklab, var(--neon-pink) 24%, transparent))",
-  teal: "linear-gradient(180deg, #1e8a80, #12403f)",
-} as const;
-
 /**
  * Money on each stage of the pipeline as columns (reference: "Returns"): the largest stage is lit
- * with the brand gradient and labelled; the others take the neon stage tones. Screen readers get a list.
+ * with the brand gradient and labelled; the others take the stage tones. Screen readers get a list.
  */
 export async function StageTotals({ data, isDefault }: { data: DashboardData; isDefault: boolean }) {
   const [t, format] = await Promise.all([getTranslations("app.dashboard.stages"), getFormatter()]);
@@ -233,7 +229,7 @@ export async function StageTotals({ data, isDefault }: { data: DashboardData; is
                       style={{
                         height: `${height}%`,
                         animationDelay: `${index * 80}ms`,
-                        background: lit ? undefined : STAGE_FILL[toneAt(index)],
+                        background: lit ? undefined : TONE_COLUMN[toneAt(index)],
                       }}
                     >
                       {lit ? (
@@ -299,7 +295,7 @@ export async function ProReports({ data, locked = false }: { data: DashboardData
         <h2 id="pro-reports" className="text-lg font-bold tracking-[-0.02em]">
           {t("pro.title")}
         </h2>
-        <Badge variant="pink">{t("pro.badge")}</Badge>
+        <Badge variant="electric">{t("pro.badge")}</Badge>
         <p className="w-full text-sm text-muted-foreground sm:w-auto">{t("pro.description")}</p>
       </div>
       {locked ? (

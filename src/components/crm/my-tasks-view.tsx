@@ -11,7 +11,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { EmptyState } from "@/components/crm/empty-state";
 import { ListPagination } from "@/components/crm/list-controls";
 import { TaskRowItem, TASK_ICONS, useTaskCompletion, type TaskItem, type TaskListContext } from "@/components/crm/task-list";
-import { TASK_TONE, TONE_TEXT } from "@/lib/neon";
+import { TASK_TONE, TONE_TEXT } from "@/lib/tones";
 import { TaskSheet } from "@/components/crm/task-sheet";
 import { useListQuery } from "@/components/crm/use-list-query";
 import { useNow } from "@/components/crm/use-now";

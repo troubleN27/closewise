@@ -1,4 +1,4 @@
-import { toneAt } from "@/lib/neon";
+import { toneAt } from "@/lib/tones";
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
@@ -19,8 +19,8 @@ import { getBillingState } from "@/server/billing";
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 
-/** Usage bars after the first one take the neon tones. */
-const USAGE_FILL = { lime: "bg-neon-lime", violet: "bg-neon-violet", pink: "bg-neon-pink", teal: "bg-primary" } as const;
+/** Usage bars after the first one take the extra tones (gradients). */
+const USAGE_FILL = { lemon: "tone-fill-lemon", azure: "tone-fill-azure", electric: "tone-fill-electric", orange: "tone-fill-orange" } as const;
 
 export async function generateMetadata({
   params,

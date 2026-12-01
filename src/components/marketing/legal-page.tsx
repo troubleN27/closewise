@@ -1,4 +1,4 @@
-import { TONE_TEXT, toneAt } from "@/lib/neon";
+import { TONE_TEXT, toneAt } from "@/lib/tones";
 import { cn } from "@/lib/utils";
 import { getFormatter, getTranslations } from "next-intl/server";
 

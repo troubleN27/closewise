@@ -2,7 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { CheckIcon } from "lucide-react";
 import { DealHandoff } from "@/components/marketing/deal-handoff";
 import { cn } from "@/lib/utils";
-import { TONE_SOLID, toneAt } from "@/lib/neon";
+import { TONE_FILL, toneAt } from "@/lib/tones";
 
 /**
  * The hero's signature moment: the default pipeline as a strip of stages, where one deal
@@ -27,7 +27,7 @@ export async function PipelineStrip() {
               index < last - 1 && "hidden md:flex",
             )}
           >
-            <StageHeader name={stage} sum={sums[index]} count={counts[index]} progress={(index + 1) / (stages.length + 1)} tone={TONE_SOLID[toneAt(index)]} />
+            <StageHeader name={stage} sum={sums[index]} count={counts[index]} progress={(index + 1) / (stages.length + 1)} tone={TONE_FILL[toneAt(index)]} />
             {index === last ? <DealCard title={t("deal")} amount={t("dealAmount")} leave /> : null}
             {Array.from({ length: index === last ? 1 : 2 }, (_, ghost) => (
               <GhostCard key={ghost} />

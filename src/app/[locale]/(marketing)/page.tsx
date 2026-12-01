@@ -10,7 +10,7 @@ import { TiltFrame } from "@/components/marketing/tilt-frame";
 import { Reveal } from "@/components/motion/reveal";
 import { SplitTitle } from "@/components/motion/split-title";
 import { initials } from "@/lib/initials";
-import { TONE_SOFT, TONE_TEXT, toneAt, toneOf } from "@/lib/neon";
+import { TONE_FILL, TONE_TEXT, toneAt, toneOf } from "@/lib/tones";
 import { marketingMetadata } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 import { getSession } from "@/server/session";
@@ -26,8 +26,8 @@ const FEATURES = [
 type Step = { title: string; text: string };
 type Testimonial = { quote: string; name: string; role: string };
 
-/** Outline colors of the three step numbers: mint, ultraviolet, fuchsia. */
-const STEP_STROKES = ["rgb(146 254 157 / 60%)", "rgb(138 107 255 / 75%)", "rgb(255 79 184 / 70%)"];
+/** Outline colors of the three step numbers: mint, azure, electric. */
+const STEP_STROKES = ["rgb(146 254 157 / 60%)", "rgb(61 139 255 / 75%)", "rgb(84 112 255 / 70%)"];
 
 /** Faint square grid that fades out downwards — the backdrop of the hero and the closing call. */
 const GRID =
@@ -153,7 +153,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
                 <figcaption className="mt-8 flex items-center gap-3 border-t border-white/[0.06] pt-5 text-sm">
                   <span
                     aria-hidden
-                    className={cn("flex size-10 shrink-0 items-center justify-center rounded-full border text-sm font-bold", TONE_SOFT[toneOf(item.name)])}
+                    className={cn("flex size-10 shrink-0 items-center justify-center rounded-full text-sm font-bold", TONE_FILL[toneOf(item.name)])}
                   >
                     {initials(item.name)}
                   </span>
