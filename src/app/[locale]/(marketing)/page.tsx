@@ -1,37 +1,34 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { ArrowRightIcon, CheckIcon } from "lucide-react";
+import { ArrowDownIcon, ArrowRightIcon, CheckIcon } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { toLocale, type Locale } from "@/i18n/routing";
 import { Button } from "@/components/ui/button";
-import { PipelineStrip } from "@/components/marketing/pipeline-strip";
-import { Screenshot, type ScreenshotName } from "@/components/marketing/screenshot";
-import { TiltFrame } from "@/components/marketing/tilt-frame";
+import { MiniBoard } from "@/components/marketing/mini-board";
+import { Scene, type SceneName } from "@/components/marketing/scene";
+import { StoryRail } from "@/components/marketing/story-rail";
 import { Reveal } from "@/components/motion/reveal";
 import { SplitTitle } from "@/components/motion/split-title";
 import { initials } from "@/lib/initials";
-import { TONE_FILL, TONE_TEXT, toneAt, toneOf } from "@/lib/tones";
 import { marketingMetadata } from "@/lib/seo";
+import { TONE_FILL, TONE_TEXT, type Tone } from "@/lib/tones";
 import { cn } from "@/lib/utils";
 import { getSession } from "@/server/session";
 
-const FEATURES = [
-  { key: "pipeline", screenshot: "deal" },
-  { key: "contacts", screenshot: "contacts" },
-  { key: "tasks", screenshot: "tasks" },
-  { key: "team", screenshot: "contact" },
-  { key: "reports", screenshot: "dashboard" },
-] as const satisfies ReadonlyArray<{ key: string; screenshot: ScreenshotName }>;
+type Stage = { name: string; title: string; text: string; points: string[]; alt: string };
+type Note = { quote: string; name: string; role: string; time: string; female: boolean };
 
-type Step = { title: string; text: string };
-type Testimonial = { quote: string; name: string; role: string };
+/** Each pipeline stage: its tone, its fill and its staged scene (SPEC §10). */
+const STAGES: ReadonlyArray<{ tone: Tone; fill: string; scene: SceneName }> = [
+  { tone: "lemon", fill: "tone-fill-lemon", scene: "contacts" },
+  { tone: "azure", fill: "tone-fill-azure", scene: "contact" },
+  { tone: "electric", fill: "tone-fill-electric", scene: "tasks" },
+  { tone: "orange", fill: "tone-fill-orange", scene: "team" },
+  { tone: "azure", fill: "brand-fill", scene: "dashboard" },
+];
 
-/** Outline colors of the three step numbers: mint, azure, electric. */
-const STEP_STROKES = ["rgb(146 254 157 / 60%)", "rgb(61 139 255 / 75%)", "rgb(84 112 255 / 70%)"];
-
-/** Faint square grid that fades out downwards — the backdrop of the hero and the closing call. */
-const GRID =
-  "pointer-events-none absolute inset-0 -z-10 [background-image:linear-gradient(rgb(255_255_255/3.5%)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255/3.5%)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:radial-gradient(70%_60%_at_50%_0%,black,transparent)]";
+/** Five faint vertical lanes behind the hero, like the columns of a board. */
+const LANES = 5;
 
 export async function generateMetadata({ params }: PageProps<"/[locale]">): Promise<Metadata> {
   const locale = toLocale((await params).locale);
@@ -42,28 +39,35 @@ export async function generateMetadata({ params }: PageProps<"/[locale]">): Prom
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const locale = toLocale((await params).locale);
   setRequestLocale(locale);
-  const [t, tCommon, session] = await Promise.all([
-    getTranslations("marketing"),
-    getTranslations("common"),
-    getSession(),
-  ]);
-  const start = session
-    ? { href: "/app", label: tCommon("openApp") }
-    : { href: "/sign-up", label: tCommon("startFree") };
+  const [t, tCommon, session] = await Promise.all([getTranslations("marketing"), getTranslations("common"), getSession()]);
+  const start = session ? { href: "/app", label: tCommon("openApp") } : { href: "/sign-up", label: tCommon("startFree") };
+  const stages = t.raw("story.stages") as Stage[];
+  const notes = t.raw("feed.items") as Note[];
 
   return (
     <>
+      {/* Hero: the deal we are going to follow. */}
       <section className="relative isolate overflow-hidden">
-        <div aria-hidden className={GRID} />
-        <div className="mx-auto max-w-6xl px-4 pt-14 pb-16 sm:px-6 sm:pt-24 lg:pb-24">
-          <div className="max-w-4xl">
-            <SplitTitle
-              text={t("hero.title")}
-              className="text-[2.6rem] leading-[1.02] font-bold tracking-[-0.045em] text-balance sm:text-6xl lg:text-[5.25rem]"
-            />
-            <Reveal delay={0.45}>
-              <p className="mt-7 max-w-2xl text-lg leading-relaxed text-pretty text-muted-foreground sm:text-xl">{t("hero.subtitle")}</p>
-              <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <div aria-hidden className="absolute inset-0 -z-10 mx-auto grid max-w-6xl grid-cols-5 px-4 sm:px-6">
+          {Array.from({ length: LANES }, (_, i) => (
+            <span key={i} className="border-l border-white/[0.04] [mask-image:linear-gradient(180deg,black,transparent_75%)] last:border-r" />
+          ))}
+        </div>
+        <div className="mx-auto max-w-6xl px-4 pt-14 pb-10 sm:px-6 sm:pt-20">
+          <Reveal>
+            <span className="inline-flex items-center gap-2 rounded-full bg-surface-2/80 py-1 pr-3 pl-1 text-xs font-medium text-foreground/85 ring-1 ring-white/10">
+              <span className="brand-fill rounded-full px-2 py-0.5 text-[0.6875rem] font-bold text-black">CRM</span>
+              {t("hero.eyebrow")}
+            </span>
+          </Reveal>
+          <SplitTitle
+            text={t("hero.title")}
+            className="mt-6 max-w-5xl text-[2.75rem] leading-[0.98] font-bold tracking-[-0.05em] text-balance sm:text-7xl lg:text-[6.25rem]"
+          />
+          <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+            <Reveal delay={0.4}>
+              <p className="max-w-xl text-lg leading-relaxed text-pretty text-muted-foreground sm:text-xl">{t("hero.subtitle")}</p>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <Button asChild size="lg">
                   <Link href={start.href}>
                     {start.label}
@@ -74,165 +78,247 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
                   <Link href="/pricing">{t("hero.secondary")}</Link>
                 </Button>
               </div>
-              <p className="mt-5 text-sm text-muted-foreground">{t("hero.note")}</p>
+              <p className="mt-4 text-sm text-muted-foreground">{t("hero.note")}</p>
+            </Reveal>
+            {/* The ticket of the deal followed down the page. */}
+            <Reveal delay={0.6} className="w-full max-w-xs justify-self-start lg:justify-self-end">
+              <a
+                href="#story"
+                className="group block rotate-[-2deg] rounded-2xl bg-surface-2 p-4 shadow-[0_30px_60px_-30px_rgb(0_0_0/90%),0_0_0_1px_rgb(255_255_255/8%)] transition-transform duration-300 outline-none hover:rotate-0 focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <span className="flex items-center justify-between gap-3">
+                  <span className="caps-label">{stages[0].name}</span>
+                  <span className="tone-fill-lemon h-1.5 w-10 rounded-full" />
+                </span>
+                <span className="mt-2 block text-[0.9375rem] leading-snug font-semibold">{t("hero.deal")}</span>
+                <span className="mt-1 block text-xl font-bold tabular-nums">{t("hero.dealAmount")}</span>
+                <span className="mt-3 flex items-center gap-1.5 border-t border-white/[0.06] pt-3 text-xs text-muted-foreground transition-colors group-hover:text-foreground">
+                  <ArrowDownIcon className="size-3.5 transition-transform duration-300 group-hover:translate-y-0.5" aria-hidden />
+                  {t("hero.scroll")}
+                </span>
+              </a>
             </Reveal>
           </div>
+        </div>
+        <Reveal delay={0.5} y={40} className="mx-auto -mt-6 max-w-7xl px-0 pb-16 sm:px-4 lg:pb-20">
+          <Scene locale={locale} name="hero" alt={t("hero.sceneAlt")} priority sizes="(min-width: 1280px) 1280px, 100vw" />
+        </Reveal>
+      </section>
 
-          <Reveal delay={0.7} className="mt-16 sm:mt-20">
-            <PipelineStrip />
+      {/* Try it: a playable mini board. */}
+      <section id="features" className="scroll-mt-20 border-t border-white/[0.06]">
+        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-[minmax(0,17rem)_minmax(0,1fr)] lg:gap-12">
+          <Reveal onScroll>
+            <span className="caps-label text-tone-lemon">{t("try.kicker")}</span>
+            <h2 className="mt-4 text-[2rem] leading-[1.05] font-bold tracking-[-0.035em] text-balance sm:text-5xl">{t("try.title")}</h2>
+            <p className="mt-5 leading-relaxed text-muted-foreground">{t("try.text")}</p>
           </Reveal>
-          <TiltFrame className="mt-5">
-            <Screenshot locale={locale} name="deals" alt={t("hero.screenshotAlt")} priority sizes="(min-width: 1152px) 1104px, 100vw" />
-          </TiltFrame>
+          <Reveal onScroll delay={0.1} className="min-w-0">
+            <MiniBoard />
+          </Reveal>
         </div>
       </section>
 
-      <section id="features" className="scroll-mt-20 border-t border-white/[0.06]">
-        <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
-          <Reveal onScroll className="max-w-2xl">
-            <h2 className="text-[2rem] leading-[1.08] font-bold tracking-[-0.035em] text-balance sm:text-5xl">{t("features.title")}</h2>
-            <p className="mt-5 text-lg text-muted-foreground">{t("features.subtitle")}</p>
+      {/* The story: one deal through five stages. */}
+      <section id="story" className="scroll-mt-16 border-t border-white/[0.06]">
+        <div className="mx-auto max-w-6xl px-4 pt-20 sm:px-6 sm:pt-28">
+          <Reveal onScroll className="max-w-3xl">
+            <h2 className="text-[2.25rem] leading-[1.02] font-bold tracking-[-0.045em] text-balance sm:text-6xl">{t("story.title")}</h2>
+            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">{t("story.text")}</p>
           </Reveal>
-          <div className="mt-16 grid gap-20 sm:mt-24 sm:gap-32">
-            {FEATURES.map(({ key, screenshot }, index) => (
-              <FeatureRow
-                key={key}
-                locale={locale}
-                index={index + 1}
-                title={t(`features.${key}.title`)}
-                text={t(`features.${key}.text`)}
-                points={t.raw(`features.${key}.points`) as string[]}
-                screenshot={screenshot}
-                alt={t(`features.${key}.alt`)}
-                reversed={index % 2 === 1}
-              />
+        </div>
+        <div className="mt-12">
+          <StoryRail
+              stages={stages.map((stage, index) => ({ name: stage.name, fill: STAGES[index].fill }))}
+              won={t("won.stage")}
+              deal={t("hero.deal")}
+              amount={t("hero.dealAmount")}
+              progressLabel={[...stages.map((_, index) => t("story.progress", { n: index + 1 })), t("won.stage")]}
+          />
+          <div className="mx-auto grid max-w-6xl gap-24 px-4 pt-16 pb-10 sm:gap-32 sm:px-6">
+            {stages.map((stage, index) => (
+              <StagePanel key={stage.name} locale={locale} index={index} stage={stage} progress={t("story.progress", { n: index + 1 })} />
             ))}
           </div>
         </div>
       </section>
 
+      {/* Notes in the feed: testimonials shown as activity. */}
       <section className="border-t border-white/[0.06]">
-        <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
-          <h2 className="text-[2rem] font-bold tracking-[-0.035em] sm:text-5xl">{t("steps.title")}</h2>
-          <Reveal as="ol" onScroll stagger={0.12} className="mt-12 grid gap-4 md:grid-cols-3">
-            {(t.raw("steps.items") as Step[]).map((step, index) => (
-              <li key={step.title} data-reveal="" className="relative isolate overflow-hidden rounded-3xl bg-surface p-7 ring-1 ring-white/[0.07]">
-                <span
-                  aria-hidden
-                  className="block text-[5.5rem] leading-none font-bold tracking-[-0.06em] text-transparent tabular-nums [-webkit-text-stroke:1.5px_var(--step)]"
-                  style={{ "--step": STEP_STROKES[index % STEP_STROKES.length] } as React.CSSProperties}
-                >
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <h3 className="mt-8 text-xl font-bold tracking-[-0.02em]">{step.title}</h3>
-                <p className="mt-2 leading-relaxed text-muted-foreground">{step.text}</p>
-                <span aria-hidden className="brand-fill absolute inset-x-7 bottom-0 h-px opacity-50" />
-              </li>
-            ))}
+        <div className="mx-auto grid max-w-6xl gap-12 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]">
+          <Reveal onScroll>
+            <span className="caps-label">{t("feed.label")}</span>
+            <h2 className="mt-4 text-[2rem] leading-[1.05] font-bold tracking-[-0.035em] text-balance sm:text-5xl">{t("feed.title")}</h2>
+            <p className="mt-5 leading-relaxed text-muted-foreground">{t("feed.text")}</p>
           </Reveal>
-        </div>
-      </section>
-
-      <section className="border-t border-white/[0.06]">
-        <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
-          <h2 className="text-[2rem] font-bold tracking-[-0.035em] sm:text-5xl">{t("testimonials.title")}</h2>
-          <Reveal onScroll stagger={0.12} className="mt-12 grid gap-4 md:grid-cols-3">
-            {(t.raw("testimonials.items") as Testimonial[]).map((item, index) => (
-              <figure
-                key={item.name}
-                data-reveal=""
-                className={cn(
-                  "flex flex-col rounded-3xl bg-surface p-7 ring-1 ring-white/[0.07]",
-                  index === 1 && "md:translate-y-8",
-                )}
-              >
-                <blockquote className="flex-1 text-lg leading-relaxed text-pretty text-foreground/90">
-                  <span aria-hidden className={cn("mr-1 text-2xl leading-none", TONE_TEXT[toneAt(index)])}>“</span>
-                  {item.quote}
-                </blockquote>
-                <figcaption className="mt-8 flex items-center gap-3 border-t border-white/[0.06] pt-5 text-sm">
+          <Reveal as="ol" onScroll stagger={0.14} className="relative grid gap-8 border-l border-white/[0.08] pl-8 sm:pl-10">
+            {notes.map((note, index) => {
+              const tone = (["azure", "lemon", "electric"] as const)[index % 3];
+              return (
+                <li key={note.name} data-reveal="" className="relative">
                   <span
                     aria-hidden
-                    className={cn("flex size-10 shrink-0 items-center justify-center rounded-full text-sm font-bold", TONE_FILL[toneOf(item.name)])}
+                    className={cn("absolute top-3.5 -left-[2.4rem] size-3 rounded-full ring-4 ring-background sm:-left-[2.9rem]", TONE_FILL[tone])}
+                  />
+                  <div className="flex flex-wrap items-center gap-3">
+                    <span className={cn("grid size-10 place-items-center rounded-full text-sm font-bold", TONE_FILL[tone])} aria-hidden>
+                      {initials(note.name)}
+                    </span>
+                    <p className="text-sm">
+                      <b className="font-semibold">{note.name}</b>{" "}
+                      <span className="text-muted-foreground">{note.female ? t("feed.action") : t("feed.actionMale")}</span>
+                      <span className="block text-xs text-muted-foreground">
+                        {note.role} · {note.time}
+                      </span>
+                    </p>
+                  </div>
+                  <blockquote
+                    className={cn(
+                      "mt-4 rounded-2xl rounded-tl-md bg-surface p-5 text-lg leading-relaxed text-pretty ring-1 ring-white/[0.07] sm:p-6",
+                      index === 1 && "sm:ml-10",
+                    )}
                   >
-                    {initials(item.name)}
-                  </span>
-                  <span>
-                    <span className="block font-semibold">{item.name}</span>
-                    <span className="block text-muted-foreground">{item.role}</span>
-                  </span>
-                </figcaption>
-              </figure>
-            ))}
+                    {note.quote}
+                  </blockquote>
+                </li>
+              );
+            })}
           </Reveal>
         </div>
       </section>
 
-      <section className="px-4 pt-8 pb-20 sm:px-6 sm:pb-28">
-        <Reveal
-          onScroll
-          className="relative isolate mx-auto flex max-w-6xl flex-col gap-8 overflow-hidden rounded-[32px] bg-surface px-6 py-14 ring-1 ring-white/[0.08] sm:px-14 sm:py-20 md:flex-row md:items-end md:justify-between"
-        >
-          <div aria-hidden className="glow-top pointer-events-none absolute inset-0 -z-10" style={{ backgroundSize: "100% 100%" }} />
-          <div aria-hidden className={GRID} />
-          <div className="max-w-xl">
-            <h2 className="text-[2rem] leading-[1.05] font-bold tracking-[-0.035em] text-balance sm:text-5xl">{t("cta.title")}</h2>
-            <p className="mt-4 text-lg text-muted-foreground">{t("cta.text")}</p>
+      {/* Won: the deal closes, the visitor starts. */}
+      <section className="px-2 pb-16 sm:px-4 sm:pb-24">
+        <Reveal onScroll className="brand-fill relative isolate mx-auto max-w-6xl overflow-hidden rounded-[2rem] text-black sm:rounded-[2.5rem]">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 -z-10 [background-image:linear-gradient(rgb(0_0_0/7%)_1px,transparent_1px),linear-gradient(90deg,rgb(0_0_0/7%)_1px,transparent_1px)] [background-size:56px_56px]"
+          />
+          <div className="grid gap-10 px-6 py-14 sm:px-14 sm:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:items-center">
+            <div>
+              <span className="inline-flex items-center gap-2 rounded-full bg-black px-3.5 py-1.5 text-sm font-bold text-[#92fe9d]">
+                <CheckIcon className="size-4" aria-hidden />
+                {t("won.stage")}
+              </span>
+              <h2 className="mt-6 text-[2.25rem] leading-[1.02] font-bold tracking-[-0.045em] text-balance sm:text-6xl">{t("won.title")}</h2>
+              <p className="mt-5 max-w-xl text-lg leading-relaxed text-black/70">{t("won.text")}</p>
+              <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
+                <Button asChild size="lg" className="bg-black [background-image:none] text-white shadow-none hover:bg-black/85">
+                  <Link href={start.href}>
+                    {start.label}
+                    <ArrowRightIcon aria-hidden data-icon="inline-end" />
+                  </Link>
+                </Button>
+                <Link href="/pricing" className="rounded-md text-sm font-semibold underline decoration-black/30 underline-offset-4 hover:decoration-black">
+                  {t("won.compare")}
+                </Link>
+              </div>
+            </div>
+            <div className="grid gap-3">
+              <ol className="grid gap-2">
+                {(t.raw("won.steps") as string[]).map((step, index) => (
+                  <li key={step} className="flex items-center gap-3 rounded-2xl bg-black/[0.08] px-4 py-3 text-sm font-semibold">
+                    <span className="grid size-7 shrink-0 place-items-center rounded-full bg-black text-xs font-bold text-white tabular-nums">{index + 1}</span>
+                    {step}
+                  </li>
+                ))}
+              </ol>
+              <p className="px-1 text-sm text-black/70">
+                {t("won.free")}
+                <br />
+                {t("won.pro")}
+              </p>
+            </div>
           </div>
-          <Button asChild size="lg" className="shrink-0">
-            <Link href={start.href}>
-              {start.label}
-              <ArrowRightIcon aria-hidden data-icon="inline-end" />
-            </Link>
-          </Button>
         </Reveal>
       </section>
     </>
   );
 }
 
-function FeatureRow({
-  locale,
-  index,
-  title,
-  text,
-  points,
-  screenshot,
-  alt,
-  reversed,
-}: {
-  locale: Locale;
-  index: number;
-  title: string;
-  text: string;
-  points: string[];
-  screenshot: ScreenshotName;
-  alt: string;
-  reversed: boolean;
-}) {
+/** One stage of the story; each stage draws its points in its own way. */
+function StagePanel({ locale, index, stage, progress }: { locale: Locale; index: number; stage: Stage; progress: string }) {
+  const { tone, fill, scene } = STAGES[index];
   return (
-    <article className="grid items-center gap-10 lg:grid-cols-[2fr_3fr] lg:gap-16">
-      <Reveal onScroll className={cn(reversed && "lg:order-2")}>
-        <p aria-hidden className={cn("flex items-center gap-3 text-sm font-semibold tabular-nums", TONE_TEXT[toneAt(index - 1)])}>
-          {String(index).padStart(2, "0")}
-          <span className="h-px w-10 bg-current opacity-70" />
-        </p>
-        <h3 className="mt-5 text-[1.75rem] leading-tight font-bold tracking-[-0.03em]">{title}</h3>
-        <p className="mt-4 leading-relaxed text-muted-foreground">{text}</p>
-        <ul className="mt-7 grid gap-3.5">
-          {points.map((point) => (
-            <li key={point} className="flex gap-3 text-sm">
-              <span aria-hidden className="brand-fill mt-0.5 flex size-[1.125rem] shrink-0 items-center justify-center rounded-full text-black">
-                <CheckIcon className="size-3" strokeWidth={3} />
-              </span>
-              {point}
-            </li>
-          ))}
-        </ul>
+    <article data-story-stage={index} className="relative grid scroll-mt-24 gap-8">
+      <Reveal onScroll className="grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-16">
+        <div>
+          <div className="flex flex-wrap items-center gap-3">
+            <span className={cn("rounded-full px-3 py-1 text-xs font-bold", fill, tone === "electric" ? "text-white" : "text-black")}>{stage.name}</span>
+            <span className="caps-label">{progress}</span>
+          </div>
+          <h3 className="mt-5 text-[1.875rem] leading-[1.08] font-bold tracking-[-0.035em] text-balance sm:text-[2.5rem]">{stage.title}</h3>
+          <p className="mt-4 leading-relaxed text-muted-foreground">{stage.text}</p>
+        </div>
+        <StagePoints index={index} tone={tone} points={stage.points} />
       </Reveal>
-      <Reveal onScroll delay={0.12} y={32}>
-        <Screenshot locale={locale} name={screenshot} alt={alt} sizes="(min-width: 1024px) 640px, 100vw" />
+      <Reveal onScroll y={36} className="relative -mx-4 sm:-mx-6 lg:-mx-12">
+        <span aria-hidden className={cn("absolute inset-x-[20%] bottom-[8%] -z-10 h-24 rounded-full opacity-30 blur-3xl", fill)} />
+        <Scene locale={locale} name={scene} alt={stage.alt} sizes="(min-width: 1152px) 1240px, 100vw" />
       </Reveal>
     </article>
+  );
+}
+
+function StagePoints({ index, tone, points }: { index: number; tone: Tone; points: string[] }) {
+  // Stage 1: tags; 2: a mini timeline; 3: a checklist; 4: numbered roles; 5: gradient-marked rows.
+  if (index === 0) {
+    return (
+      <ul className="flex flex-wrap content-start gap-2 lg:pt-12">
+        {points.map((point, i) => (
+          <li key={point} className={cn("rounded-full border px-4 py-2 text-sm", ["tone-chip-lemon", "tone-chip-azure", "tone-chip-electric"][i % 3])}>
+            {point}
+          </li>
+        ))}
+      </ul>
+    );
+  }
+  if (index === 1) {
+    return (
+      <ol className="relative grid content-start gap-4 border-l border-white/[0.08] pl-6 lg:mt-12">
+        {points.map((point) => (
+          <li key={point} className="relative text-sm">
+            <span aria-hidden className="tone-fill-azure absolute top-1.5 -left-[1.85rem] size-2.5 rounded-full ring-4 ring-background" />
+            {point}
+          </li>
+        ))}
+      </ol>
+    );
+  }
+  if (index === 2) {
+    return (
+      <ul className="grid content-start gap-2 lg:mt-12">
+        {points.map((point) => (
+          <li key={point} className="flex items-center gap-3 rounded-xl bg-surface px-4 py-3 text-sm ring-1 ring-white/[0.06]">
+            <span aria-hidden className="tone-fill-electric grid size-5 shrink-0 place-items-center rounded-md">
+              <CheckIcon className="size-3.5 text-white" strokeWidth={3} />
+            </span>
+            {point}
+          </li>
+        ))}
+      </ul>
+    );
+  }
+  if (index === 3) {
+    return (
+      <ol className="grid content-start gap-3 lg:mt-12">
+        {points.map((point, i) => (
+          <li key={point} className="flex items-baseline gap-3 text-sm">
+            <span className={cn("text-3xl leading-none font-bold tabular-nums", TONE_TEXT[tone])}>{i + 1}</span>
+            {point}
+          </li>
+        ))}
+      </ol>
+    );
+  }
+  return (
+    <ul className="grid content-start divide-y divide-white/[0.06] rounded-2xl bg-surface ring-1 ring-white/[0.07] lg:mt-12">
+      {points.map((point) => (
+        <li key={point} className="flex items-center gap-3 px-4 py-3 text-sm">
+          <span aria-hidden className="brand-fill h-6 w-1 shrink-0 rounded-full" />
+          {point}
+        </li>
+      ))}
+    </ul>
   );
 }

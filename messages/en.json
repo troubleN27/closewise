@@ -30,135 +30,184 @@
       "home": "Home"
     },
     "hero": {
+      "eyebrow": "CRM for teams of 2–10",
       "title": "Sales without spreadsheets or lost leads",
-      "subtitle": "Closewise keeps your team's clients, deals and tasks in one place. See how much money is in play at every stage and who needs a call next.",
+      "subtitle": "Closewise walks every deal from the first lead to the payment. See how much money sits at each stage and who needs a call next.",
       "secondary": "See pricing",
       "note": "Free for teams of up to 2. No card required.",
-      "screenshotAlt": "Closewise deal kanban board",
-      "board": {
-        "label": "Sales pipeline: a deal moves from Negotiation to Won",
-        "stages": [
-          "New lead",
-          "Qualification",
-          "Meeting",
-          "Proposal",
-          "Negotiation"
-        ],
-        "won": "Won",
-        "deal": "Annual logistics contract",
-        "dealAmount": "$32,000",
-        "sums": [
-          "$19,000",
-          "$29,500",
-          "$33,500",
-          "$29,000",
-          "$7,000"
-        ],
-        "wonSum": "$32,000",
-        "counts": [
-          "3 deals",
-          "3 deals",
-          "2 deals",
-          "2 deals",
-          "1 deal"
-        ],
-        "wonCount": "1 deal"
-      }
+      "sceneAlt": "Closewise kanban board: a deal is moved to the next stage",
+      "scroll": "Follow one deal through the pipeline",
+      "deal": "Annual logistics contract",
+      "dealAmount": "$32,000"
     },
-    "features": {
-      "title": "Everything a small sales team needs",
-      "subtitle": "No week-long setup: sign up, invite your colleagues and get to work.",
-      "pipeline": {
-        "title": "Pipeline and deals",
-        "text": "Drag deals between stages with a mouse, on a phone or from the keyboard. Every stage header shows the deal count and the amount in play.",
-        "points": [
-          "Multiple pipelines with their own stages",
-          "Loss reasons and the full history of every deal",
-          "Filtered list view and CSV export"
-        ],
-        "alt": "Deal page with stages, tasks and activity feed"
-      },
-      "contacts": {
-        "title": "Contacts and companies",
-        "text": "The whole relationship lives on the contact page: deals, tasks, notes and a feed of changes. Closewise warns you when a contact already exists.",
-        "points": [
-          "Filters, tags and bulk actions",
-          "CSV import on Pro",
-          "Duplicate check by email and phone"
-        ],
-        "alt": "Contacts table with filters"
-      },
-      "tasks": {
-        "title": "Tasks and reminders",
-        "text": "Calls, meetings and emails are grouped by due date: overdue, today, this week. Marking one done takes a single click.",
-        "points": [
-          "Tasks linked to deals and contacts",
-          "Due dates in your time zone",
-          "Filter by assignee for managers"
-        ],
-        "alt": "My tasks page grouped by due date"
-      },
-      "team": {
-        "title": "Built for teams",
-        "text": "Everyone owns their deals and tasks, managers see the whole picture. Roles decide who manages pipelines, the team and billing.",
-        "points": [
-          "Owner, admin and member roles",
-          "Invitations by email or link",
-          "Several workspaces in one account"
-        ],
-        "alt": "Contact page with notes and activity feed"
-      },
-      "reports": {
-        "title": "Reports and forecast",
-        "text": "The dashboard shows open deals, wins for the period and totals by stage. Pro adds monthly revenue, conversion, loss reasons and a forecast.",
-        "points": [
-          "Filter by period, pipeline and owner",
-          "Forecast: amount × stage probability",
-          "Results for every team member"
-        ],
-        "alt": "Dashboard with revenue, conversion and forecast"
-      }
-    },
-    "steps": {
-      "title": "How to get started",
-      "items": [
+    "try": {
+      "kicker": "Try it right here",
+      "title": "Drag a deal to the next stage",
+      "text": "This is a Closewise board in miniature: stage totals update at once. The app works the same way, only with your clients.",
+      "hint": "Mouse, finger or keyboard: Tab, Space and the arrows",
+      "currency": "USD",
+      "columns": [
+        "New lead",
+        "Meeting",
+        "Negotiation",
+        "Won"
+      ],
+      "deals": [
         {
-          "title": "Sign up",
-          "text": "Email and password — a workspace on the Free plan is ready as soon as you confirm your email."
+          "id": "d1",
+          "title": "Website for a coffee chain",
+          "client": "Artisan Coffee",
+          "amount": 4500,
+          "column": 0
         },
         {
-          "title": "Start with sample data",
-          "text": "See how everything works on ready-made deals and tasks — then delete them with one click."
+          "id": "d2",
+          "title": "Office renovation estimate",
+          "client": "Northline Build",
+          "amount": 12000,
+          "column": 0
         },
         {
-          "title": "Invite your team",
-          "text": "Send invitations to colleagues, add your contacts or import them from CSV."
+          "id": "d3",
+          "title": "New product branding",
+          "client": "Pixel Media",
+          "amount": 8000,
+          "column": 1
+        },
+        {
+          "id": "d4",
+          "title": "IT infrastructure support",
+          "client": "TechLine",
+          "amount": 24000,
+          "column": 2
+        },
+        {
+          "id": "d5",
+          "title": "Annual logistics contract",
+          "client": "Logistic Plus",
+          "amount": 32000,
+          "column": 3
+        }
+      ],
+      "count": "{count, plural, one {# deal} other {# deals}}",
+      "inWork": "In play",
+      "wonTotal": "Won",
+      "reset": "Reset the board",
+      "celebrate": "Deal won",
+      "board": "Mini deal board",
+      "card": "Deal “{title}”, {client}, {amount}",
+      "announce": {
+        "instructions": "To pick up a deal, press Space. Left and right arrows move it between stages, Space drops it, Esc cancels.",
+        "start": "Picked up deal “{title}”.",
+        "over": "Stage “{stage}”.",
+        "end": "Deal “{title}” moved to stage “{stage}”.",
+        "cancel": "Move cancelled."
+      }
+    },
+    "story": {
+      "title": "The journey of one deal",
+      "text": "Five pipeline stages and five jobs Closewise takes off your team. Scroll on and watch the deal reach the payment.",
+      "progress": "Stage {n} of 5",
+      "stages": [
+        {
+          "name": "New lead",
+          "title": "Every client in its place",
+          "text": "Leads, contacts and companies in one table instead of chats and notebooks. Closewise warns you when the client already exists.",
+          "points": [
+            "Filters, tags and bulk actions",
+            "CSV import with duplicate check (Pro)",
+            "CSV export that respects your filters"
+          ],
+          "alt": "Contacts table with tags and a CSV import summary"
+        },
+        {
+          "name": "Qualification",
+          "title": "The whole client story on one card",
+          "text": "Deals, tasks, notes and a change log. A new rep understands what was agreed in a minute.",
+          "points": [
+            "Activity feed for every client",
+            "Notes with author and time",
+            "Linked companies and deals"
+          ],
+          "alt": "Contact page with the activity feed and a new note"
+        },
+        {
+          "name": "Meeting",
+          "title": "No call slips through",
+          "text": "Calls, meetings and emails sorted by due date: overdue, today, this week. Marking one done takes a click.",
+          "points": [
+            "Tasks linked to deals and contacts",
+            "Due dates in your time zone",
+            "Filter by owner for team leads"
+          ],
+          "alt": "My tasks page with a task being marked done"
+        },
+        {
+          "name": "Proposal",
+          "title": "The team moves in one rhythm",
+          "text": "Everyone has their own deals and tasks, and the lead sees the whole picture. Roles decide who manages pipelines, the team and billing.",
+          "points": [
+            "Roles: owner, admin, member",
+            "Invitations by email and link",
+            "Several workspaces in one account"
+          ],
+          "alt": "Workspace members and a sent invitation"
+        },
+        {
+          "name": "Negotiation",
+          "title": "See where the money is and what is coming",
+          "text": "The dashboard shows open deals, wins for the period and totals by stage. On Pro: revenue by month, conversion and forecast.",
+          "points": [
+            "Filters by period, pipeline and owner",
+            "Forecast: amount × stage probability",
+            "Results for every team member"
+          ],
+          "alt": "Dashboard with stage totals and a forecast"
         }
       ]
     },
-    "testimonials": {
-      "title": "What teams say",
+    "feed": {
+      "title": "Notes in the feed",
+      "text": "What teams that already run their sales in Closewise write about it.",
+      "label": "Activity feed",
+      "action": "added a note",
+      "actionMale": "added a note",
       "items": [
         {
           "quote": "Our deals used to live in a spreadsheet and in every rep's head. Now I open the board in the morning and see right away where money is stuck.",
           "name": "Rachel Moore",
-          "role": "Head of a web design studio"
+          "role": "Head of a web design studio",
+          "time": "today, 9:12 AM",
+          "female": true
         },
         {
           "quote": "We moved over in one evening: imported contacts from CSV, set up the stages, and the next day the team was already working in Closewise.",
           "name": "Owen Clarke",
-          "role": "Founder of an IT services company"
+          "role": "Founder of an IT services company",
+          "time": "yesterday, 6:40 PM",
+          "female": false
         },
         {
-          "quote": "Call reminders fixed our biggest problem — we stopped losing repeat sales.",
+          "quote": "Call reminders fixed our biggest problem: we stopped losing repeat sales.",
           "name": "Priya Nair",
-          "role": "Co-owner of a coffee equipment store"
+          "role": "Co-owner of a coffee equipment store",
+          "time": "Nov 28, 11:05 AM",
+          "female": true
         }
       ]
     },
-    "cta": {
-      "title": "Start running your sales in Closewise today",
-      "text": "Free for teams of up to 2. Pro is free for 14 days."
+    "won": {
+      "stage": "Won",
+      "title": "Deal closed. Run the next one in Closewise",
+      "text": "A workspace with sample data is ready in a minute. Try Pro free for 14 days.",
+      "steps": [
+        "Sign up with your email",
+        "Start with sample data or an empty workspace",
+        "Invite your team"
+      ],
+      "free": "Free — $0 forever, up to 2 members",
+      "pro": "Pro — $29 a month, up to 10 members",
+      "compare": "Compare plans"
     },
     "footer": {
       "rights": "© {year} Closewise",
