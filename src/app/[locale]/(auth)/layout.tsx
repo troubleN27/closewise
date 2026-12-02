@@ -21,6 +21,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
         </main>
       </div>
       <BrandPanel />
+      <div aria-hidden className="grain pointer-events-none fixed inset-0 z-[60]" />
     </div>
   );
 }

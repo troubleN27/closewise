@@ -111,8 +111,7 @@ npm run dev
 | `npm run typecheck` | Проверка типов TypeScript |
 | `npm test` | Юнит- и интеграционные тесты (Vitest; интеграционным нужен `TEST_DATABASE_URL`) |
 | `npm run test:e2e` | E2E-тесты Playwright (см. «Тесты») |
-| `npm run screenshots` | Снять приложение в 2x для сцен сайта в `scenes/public/captures/` |
-| `cd scenes; npm run stills` | Собрать постановочные сцены (Remotion) в `public/scenes/` |
+| `npm run screenshots` | Снять скриншоты приложения (2x) для сайта в `public/screenshots/` |
 | `npm run db:generate` | Создать миграцию из `src/db/schema.ts` |
 | `npm run db:migrate` | Применить миграции к `DATABASE_URL` |
 | `npm run db:migrate:test` | Применить миграции к `TEST_DATABASE_URL` |
@@ -139,7 +138,7 @@ stripe login
 
 `npm run dev` на порту 3000 можно не останавливать. Созданные тестом пользователь, пространство и подписка Stripe удаляются после прогона. Отчёт о неудачном прогоне — `npx playwright show-report`.
 
-`npm run screenshots` запускает тот же сервер, создаёт пространства с примерами на RU и EN и снимает приложение в 2x в `scenes/public/captures/`. Затем `cd scenes; npm install; npm run stills` собирает из этих снимков постановочные сцены (курсор, подсветки, всплывающие карточки) в `public/scenes/{locale}-{scene}.jpg` — их показывают главная и экран входа. Подробнее — `scenes/README.md`.
+`npm run screenshots` запускает тот же сервер, создаёт пространства с примерами на RU и EN и снимает приложение в 2x в `public/screenshots/`: доску целиком (`{locale}-deals.png`) и страницы без бокового меню (`{locale}-{name}-content.png`). Размеры снимков записываются в `src/lib/screenshots.json` — их показывают главная страница и её «главы».
 
 ## Структура
 
@@ -147,8 +146,7 @@ stripe login
 docs/               PRD и техническая спецификация
 messages/           Переводы RU/EN (сайт, приложение, письма)
 db/migrations/      SQL-миграции drizzle-kit
-public/scenes/     Постановочные сцены сайта (scenes/, npm run stills)
-scenes/            Remotion-проект сцен (свой package.json)
+public/screenshots/ Скриншоты приложения для сайта (npm run screenshots)
 scripts/            Служебные скрипты (Stripe, схема Better Auth, миграции тестовой БД)
 src/app/[locale]/   Сайт, вход и регистрация, онбординг, приложение /app/{workspace}
 src/app/api/auth/   Обработчик Better Auth

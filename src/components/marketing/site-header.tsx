@@ -20,7 +20,7 @@ export async function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-black/85">
-      <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-2 px-4 sm:px-6 md:h-[4.5rem]">
+      <div className="mx-auto flex h-16 w-full max-w-7xl items-center gap-2 px-4 sm:px-6 md:h-[4.5rem] lg:px-8">
         <Link href="/" aria-label={tCommon("brand")} className="mr-6 rounded-md">
           <Logo />
         </Link>

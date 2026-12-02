@@ -31,7 +31,7 @@ export async function SiteFooter() {
   return (
     <footer className="relative isolate overflow-hidden border-t border-white/[0.06]">
       <div aria-hidden className="brand-fill absolute inset-x-0 top-0 h-px opacity-40" />
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:grid-cols-[1fr_auto_auto] sm:gap-20 sm:px-6">
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:grid-cols-[1fr_auto_auto] sm:gap-20 sm:px-6 lg:px-8">
         <div>
           <Logo />
           <p className="mt-3 text-sm text-muted-foreground">{t("tagline")}</p>
@@ -53,7 +53,7 @@ export async function SiteFooter() {
         ))}
       </div>
       {/* The name, large and outlined, sinking into the bottom edge. */}
-      <div aria-hidden className="mx-auto max-w-6xl overflow-hidden px-4 sm:px-6">
+      <div aria-hidden className="mx-auto max-w-7xl overflow-hidden px-4 sm:px-6 lg:px-8">
         <p className="translate-y-[22%] text-[21vw] leading-[0.8] font-bold tracking-[-0.06em] text-transparent select-none [-webkit-text-stroke:1px_rgb(255_255_255/13%)] lg:text-[15.5rem]">
           Closewise
         </p>

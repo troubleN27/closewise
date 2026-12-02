@@ -278,3 +278,21 @@
     animation: cw-reveal-fallback 0s linear 2.5s forwards;
   }
 }
+
+/*
+ * Film grain over the public site and sign-in screens (instead of a grid): a fixed layer of
+ * fractal noise, faint enough to give the black a material feel.
+ */
+@utility grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+  opacity: 0.06;
+}
+
+/* Soft brand light for the hero and the closing block only. */
+@utility light-spot {
+  background:
+    radial-gradient(closest-side, rgb(0 201 255 / 30%), transparent),
+    radial-gradient(closest-side at 30% 60%, rgb(146 254 157 / 22%), transparent);
+  filter: blur(40px);
+}

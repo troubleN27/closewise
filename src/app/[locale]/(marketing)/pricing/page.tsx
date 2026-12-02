@@ -48,12 +48,8 @@ export default async function PricingPage({ params }: PageProps<"/[locale]/prici
 
   return (
     <div className="relative isolate">
-      <div aria-hidden className="absolute inset-x-0 top-0 -z-10 mx-auto grid h-[40rem] max-w-5xl grid-cols-4 px-4 sm:px-6">
-        {[0, 1, 2, 3].map((i) => (
-          <span key={i} className="border-l border-white/[0.04] [mask-image:linear-gradient(180deg,black,transparent)] last:border-r" />
-        ))}
-      </div>
-    <div className="mx-auto max-w-5xl px-4 pt-12 pb-16 sm:px-6 sm:pt-20 sm:pb-24">
+      <div aria-hidden className="light-spot pointer-events-none absolute top-[-16rem] right-[-12rem] -z-10 size-[44rem] opacity-60" />
+    <div className="mx-auto max-w-7xl px-4 pt-12 pb-16 sm:px-6 sm:pt-20 sm:pb-24 lg:px-8">
       <SplitTitle
         text={t("title")}
         className="max-w-4xl text-[2.6rem] leading-[1] font-bold tracking-[-0.05em] text-balance sm:text-6xl lg:text-[5.25rem]"
