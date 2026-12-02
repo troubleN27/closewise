@@ -17,10 +17,11 @@ export async function BrandPanel() {
   return (
     <aside className="relative isolate hidden overflow-hidden rounded-[28px] bg-surface ring-1 ring-white/[0.07] lg:flex lg:flex-col lg:items-center lg:justify-center lg:p-12">
       <div aria-hidden className="light-spot pointer-events-none absolute top-1/2 left-1/2 -z-10 size-[42rem] -translate-x-1/2 -translate-y-[60%] opacity-70" />
-      <div className="grid justify-items-center text-center">
-        <AnimatedMark className="size-72 xl:size-96" />
+      {/* The name sets the width; the mark (cropped to its ink) spans exactly the same width. */}
+      <div className="-mt-16 grid w-max justify-items-center text-center">
+        <AnimatedMark className="aspect-[85/75] h-auto w-full [contain:inline-size]" />
         <Reveal delay={0.9}>
-          <p className="mt-10 text-[clamp(3.5rem,6vw,6rem)] leading-none font-bold tracking-[-0.06em]">Closewise</p>
+          <p className="mt-9 text-[clamp(3.5rem,6vw,6rem)] leading-none font-bold tracking-[-0.06em]">Closewise</p>
           <p className="mt-4 text-lg text-foreground/70">{tFooter("tagline")}</p>
         </Reveal>
       </div>

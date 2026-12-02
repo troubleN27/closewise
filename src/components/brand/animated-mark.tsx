@@ -12,6 +12,8 @@ const BASELINE = 42;
  * baseline, then the check is drawn — a deal closing. Same drawing as `LogoMark`.
  * The parts are hidden by CSS (`data-mark-part`) until the animation starts, so the finished
  * mark never flashes before hydration. Static with reduced motion.
+ * The view box is cropped to the drawing itself (check caps included), so the box is the ink
+ * and the mark lines up with text around it.
  */
 export function AnimatedMark({ className }: { className?: string }) {
   const id = useId().replace(/:/g, "");
@@ -47,7 +49,7 @@ export function AnimatedMark({ className }: { className?: string }) {
   );
 
   return (
-    <svg ref={root} viewBox="0 0 48 48" aria-hidden className={cn("overflow-visible", className)}>
+    <svg ref={root} viewBox="4 4.5 42.5 37.5" aria-hidden className={cn("overflow-visible", className)}>
       <defs>
         <linearGradient id={`${id}-l`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#fff27a" />
