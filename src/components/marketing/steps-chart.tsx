@@ -8,8 +8,8 @@ import { EASE_OUT, gsap, MOTION_OK, useGSAP } from "@/components/motion/gsap";
 type Stage = { name: string; probability: number };
 type Note = { value: string; label: string };
 
-/** Lemon, Azure, Electric, Orange, then the brand for the last stage (SPEC §10). */
-const FILLS = ["tone-fill-lemon", "tone-fill-azure", "tone-fill-electric", "tone-fill-orange", "brand-fill"];
+/** Stage order of the tones: Lemon, Azure, Orange, Electric, then the brand (SPEC §10). */
+const FILLS = ["tone-fill-lemon", "tone-fill-azure", "tone-fill-orange", "tone-fill-electric", "brand-fill"];
 
 /**
  * "Steps": the default pipeline every workspace starts with, drawn like the Closewise mark —

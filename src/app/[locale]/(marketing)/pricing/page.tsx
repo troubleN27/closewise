@@ -70,7 +70,9 @@ export default async function PricingPage({ params }: PageProps<"/[locale]/prici
               <tr className="border-b border-white/[0.07] text-[0.6875rem] tracking-[0.08em] text-muted-foreground uppercase">
                 <th scope="col" className="py-3 pr-4 font-medium">{t("compare.feature")}</th>
                 <th scope="col" className="w-1/4 py-3 pr-4 font-medium">{t("free.name")}</th>
-                <th scope="col" className="w-1/4 bg-primary/[0.06] px-4 py-3 font-medium text-primary">{t("pro.name")}</th>
+                <th scope="col" className="w-1/4 bg-primary/[0.06] px-4 py-3 font-medium">
+                  <span className="brand-fill rounded-md px-2 py-0.5 text-black">{t("pro.name")}</span>
+                </th>
               </tr>
             </thead>
             <tbody>
@@ -92,7 +94,7 @@ export default async function PricingPage({ params }: PageProps<"/[locale]/prici
           {(t.raw("faq.items") as Faq[]).map((item, index) => (
             <details key={item.q} className="group rounded-2xl bg-surface px-5 ring-1 ring-white/[0.07] transition-colors open:bg-surface-2 open:ring-white/[0.14]">
               <summary className="flex cursor-pointer list-none items-center gap-4 rounded-sm py-4 font-medium outline-none focus-visible:ring-3 focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden">
-                <span className={["text-tone-lemon", "text-tone-azure", "text-tone-electric", "text-tone-orange"][index % 4] + " w-6 shrink-0 text-sm font-bold tabular-nums"}>
+                <span className={["text-tone-lemon", "text-tone-azure", "text-tone-orange", "text-tone-electric"][index % 4] + " w-6 shrink-0 text-sm font-bold tabular-nums"}>
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <span className="flex-1">{item.q}</span>

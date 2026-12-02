@@ -42,8 +42,8 @@ export function AnimatedMark({ className }: { className?: string }) {
           <stop offset="1" stopColor="#00c9ff" />
         </linearGradient>
         <linearGradient id={`${id}-e`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#5b7bff" />
-          <stop offset="1" stopColor="#1f2fd0" />
+          <stop offset="0" stopColor="#ffb36b" />
+          <stop offset="1" stopColor="#ff7a2f" />
         </linearGradient>
         <linearGradient id={`${id}-b`} x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" stopColor="#92fe9d" />
@@ -57,12 +57,12 @@ export function AnimatedMark({ className }: { className?: string }) {
           </feMerge>
         </filter>
       </defs>
-      <rect data-bar="" x="4" y="30" width="8" height="12" rx="2.6" fill={`url(#${id}-l)`} />
-      <rect data-bar="" x="14.5" y="22" width="8" height="20" rx="2.6" fill={`url(#${id}-a)`} />
-      <rect data-bar="" x="25" y="26" width="8" height="16" rx="2.6" fill={`url(#${id}-e)`} />
+      <rect data-bar="" x="3" y="33" width="8" height="10" rx="2.6" fill={`url(#${id}-l)`} />
+      <rect data-bar="" x="13" y="26" width="8" height="17" rx="2.6" fill={`url(#${id}-a)`} />
+      <rect data-bar="" x="23" y="19" width="8" height="24" rx="2.6" fill={`url(#${id}-e)`} />
       <path
         data-check=""
-        d="M28 14 L33.5 19.5 L44 7"
+        d="M31.5 16.5 L36.5 21.5 L45.5 6.5"
         fill="none"
         stroke={`url(#${id}-b)`}
         strokeWidth="5"

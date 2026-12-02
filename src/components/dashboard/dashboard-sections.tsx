@@ -295,7 +295,7 @@ export async function ProReports({ data, locked = false }: { data: DashboardData
         <h2 id="pro-reports" className="text-lg font-bold tracking-[-0.02em]">
           {t("pro.title")}
         </h2>
-        <Badge variant="electric">{t("pro.badge")}</Badge>
+        <Badge variant="brand">{t("pro.badge")}</Badge>
         <p className="w-full text-sm text-muted-foreground sm:w-auto">{t("pro.description")}</p>
       </div>
       {locked ? (

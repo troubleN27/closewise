@@ -15,6 +15,7 @@ const badgeVariants = cva(
         lemon: "tone-chip-lemon",
         electric: "tone-chip-electric",
         orange: "tone-chip-orange",
+        brand: "brand-fill border-transparent font-semibold text-black",
         secondary:
           "border-white/[0.06] bg-white/[0.06] text-foreground/85 [a]:hover:bg-white/10",
         destructive:

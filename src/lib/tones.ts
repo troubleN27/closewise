@@ -1,11 +1,11 @@
 import type { TaskType } from "@/lib/crm-constants";
 
 /**
- * Extra colors (SPEC §10) next to the brand gradient: Azure, Lemon, Electric and Orange.
+ * Extra colors (SPEC §10) next to the brand gradient: Lemon, Azure, Orange and Electric (stage order).
  * Flat colors are for text and small icons; gradients are for fills, lines and chip borders.
  * Class strings are written out in full so Tailwind can find them.
  */
-export type Tone = "azure" | "lemon" | "electric" | "orange";
+export type Tone = "azure" | "lemon" | "electric" | "orange" | "brand";
 
 /** Tones for things that only need to differ from each other (tags, people). */
 const ROTATION: readonly Tone[] = ["azure", "lemon", "electric"];
@@ -16,6 +16,7 @@ export const TONE_TEXT: Record<Tone, string> = {
   lemon: "text-tone-lemon",
   electric: "text-tone-electric",
   orange: "text-tone-orange",
+  brand: "text-primary",
 };
 
 /** Chip look: flat text on a tinted fill inside a gradient hairline (tags, roles, labels). */
@@ -24,6 +25,7 @@ export const TONE_CHIP: Record<Tone, string> = {
   lemon: "tone-chip-lemon",
   electric: "tone-chip-electric",
   orange: "tone-chip-orange",
+  brand: "tone-chip-brand",
 };
 
 /** Gradient fill with black text on top (avatars, stage lines, icon tiles). */
@@ -32,6 +34,7 @@ export const TONE_FILL: Record<Tone, string> = {
   lemon: "tone-fill-lemon text-black",
   electric: "tone-fill-electric text-white",
   orange: "tone-fill-orange text-black",
+  brand: "brand-fill text-black",
 };
 
 /** Vertical gradient for chart columns, as an inline `background` value. */
@@ -40,6 +43,7 @@ export const TONE_COLUMN: Record<Tone, string> = {
   lemon: "linear-gradient(180deg, #fff27a, #c8ff4d)",
   electric: "linear-gradient(180deg, #5b7bff, #1f2fd0)",
   orange: "linear-gradient(180deg, #ffb36b, #ff7a2f)",
+  brand: "linear-gradient(180deg, #92fe9d, #00c9ff)",
 };
 
 /** Same text always gets the same tone (tags, people). */
@@ -49,9 +53,15 @@ export function toneOf(text: string): Tone {
   return ROTATION[hash % ROTATION.length];
 }
 
-/** Tone of the n-th item in a sequence (pipeline stages, steps): Lemon, Azure, Electric, Orange. */
+/**
+ * The order of the tones in any sequence (pipeline stages, steps, chapters): warm and cool
+ * alternate so neighbours never look alike — Lemon, Azure, Orange, Electric, then the brand.
+ */
+export const TONE_ORDER: readonly Tone[] = ["lemon", "azure", "orange", "electric", "brand"];
+
+/** Tone of the n-th item in a sequence (wraps after the brand). */
 export function toneAt(index: number): Tone {
-  return (["lemon", "azure", "electric", "orange"] as const)[((index % 4) + 4) % 4];
+  return TONE_ORDER[((index % TONE_ORDER.length) + TONE_ORDER.length) % TONE_ORDER.length];
 }
 
 /** Each task type has its own color: calls, meetings, emails, plain tasks. */

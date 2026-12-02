@@ -20,7 +20,7 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 
 
 /** Usage bars after the first one take the extra tones (gradients). */
-const USAGE_FILL = { lemon: "tone-fill-lemon", azure: "tone-fill-azure", electric: "tone-fill-electric", orange: "tone-fill-orange" } as const;
+const USAGE_FILL = { lemon: "tone-fill-lemon", azure: "tone-fill-azure", electric: "tone-fill-electric", orange: "tone-fill-orange", brand: "brand-fill" } as const;
 
 export async function generateMetadata({
   params,
@@ -80,7 +80,11 @@ export default async function BillingPage({
         </CardHeader>
         <CardContent className="grid gap-4">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-2xl font-semibold">{isPro ? "Pro" : "Free"}</span>
+            {isPro ? (
+              <span className="brand-fill rounded-lg px-2.5 py-0.5 text-2xl font-bold text-black">Pro</span>
+            ) : (
+              <span className="text-2xl font-semibold">Free</span>
+            )}
             <Badge variant={billing.status === "past_due" ? "destructive" : "secondary"}>{statusLabel}</Badge>
             {live && billing.interval ? (
               <span className="text-sm text-muted-foreground">
@@ -142,7 +146,9 @@ export default async function BillingPage({
       {!live ? (
         <Card>
           <CardHeader>
-            <CardTitle>{t("pro.title")}</CardTitle>
+            <CardTitle className="flex items-center gap-2">
+              Closewise <Badge variant="brand">Pro</Badge>
+            </CardTitle>
           </CardHeader>
           <CardContent>
             {isStripeConfigured() ? (

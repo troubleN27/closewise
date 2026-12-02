@@ -133,7 +133,9 @@ function PlanCard({
         )}
       >
         {highlighted ? <div aria-hidden className="glow-top pointer-events-none absolute inset-0 -z-10 opacity-90" /> : null}
-        <h2 className="text-xl font-bold tracking-[-0.02em]">{name}</h2>
+        <h2 className="text-xl font-bold tracking-[-0.02em]">
+          {highlighted ? <span className="brand-fill rounded-lg px-2.5 py-0.5 text-black">{name}</span> : name}
+        </h2>
         <p className="mt-1 text-sm text-muted-foreground">{text}</p>
         <p className="mt-6 flex items-baseline gap-2 overflow-hidden">
           <span key={price} className="animate-in text-6xl font-bold tracking-[-0.05em] tabular-nums duration-500 fade-in-0 slide-in-from-bottom-6">

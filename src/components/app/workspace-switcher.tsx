@@ -55,7 +55,12 @@ export function WorkspaceSwitcher({
               <span className="grid flex-1 text-left leading-tight">
                 <span className="truncate text-sm font-semibold">{current.name}</span>
                 <span className="truncate text-xs text-muted-foreground">
-                  {t(`plan.${current.plan === "pro" ? "pro" : "free"}`)} · {t(`roles.${roleKey(current.role)}`)}
+                  {current.plan === "pro" ? (
+                    <span className="brand-fill mr-1 rounded px-1 text-[0.625rem] font-bold text-black">{t("plan.pro")}</span>
+                  ) : (
+                    <>{t("plan.free")} · </>
+                  )}
+                  {t(`roles.${roleKey(current.role)}`)}
                 </span>
               </span>
               <ChevronsUpDownIcon className="ml-auto text-muted-foreground" />

@@ -5,16 +5,16 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 /** Stage columns of the stylised chart; the tallest is lit like on the dashboard. */
-const COLUMNS = [0.42, 0.66, 0.56, 1, 0.74];
+const COLUMNS = [0.36, 0.52, 0.68, 0.84, 1];
 
 /** Stage tones: Lemon, Azure, Electric, the brand-lit leader, Orange (SPEC §10). */
 const COLUMN_FILLS = [
   "linear-gradient(180deg, #fff27a, #c8ff4d)",
   "linear-gradient(180deg, #2f6bff, #00c9ff)",
+  "linear-gradient(180deg, #ffb36b, #ff7a2f)",
   "linear-gradient(180deg, #5b7bff, #1f2fd0)",
   "linear-gradient(180deg, #92fe9d, #00c9ff)",
-  "linear-gradient(180deg, #ffb36b, #ff7a2f)",
-];
+]
 
 /**
  * Social preview for every page: the brand on the black canvas with the teal haze and a
@@ -50,18 +50,18 @@ export default function OpengraphImage() {
                 <stop offset="1" stopColor="#00c9ff" />
               </linearGradient>
               <linearGradient id="e" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stopColor="#5b7bff" />
-                <stop offset="1" stopColor="#1f2fd0" />
+                <stop offset="0" stopColor="#ffb36b" />
+                <stop offset="1" stopColor="#ff7a2f" />
               </linearGradient>
               <linearGradient id="b" x1="0" y1="0" x2="1" y2="0">
                 <stop offset="0" stopColor="#92fe9d" />
                 <stop offset="1" stopColor="#00c9ff" />
               </linearGradient>
             </defs>
-            <rect x="4" y="30" width="8" height="12" rx="2.6" fill="url(#l)" />
-            <rect x="14.5" y="22" width="8" height="20" rx="2.6" fill="url(#a)" />
-            <rect x="25" y="26" width="8" height="16" rx="2.6" fill="url(#e)" />
-            <path d="M28 14 L33.5 19.5 L44 7" fill="none" stroke="url(#b)" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+            <rect x="3" y="33" width="8" height="10" rx="2.6" fill="url(#l)" />
+            <rect x="13" y="26" width="8" height="17" rx="2.6" fill="url(#a)" />
+            <rect x="23" y="19" width="8" height="24" rx="2.6" fill="url(#e)" />
+            <path d="M31.5 16.5 L36.5 21.5 L45.5 6.5" fill="none" stroke="url(#b)" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
           <div style={{ fontSize: 88, fontWeight: 700, letterSpacing: -4 }}>Closewise</div>
         </div>
@@ -75,7 +75,7 @@ export default function OpengraphImage() {
                 height: Math.round(260 * height),
                 borderRadius: "22px 22px 8px 8px",
                 backgroundImage: COLUMN_FILLS[index],
-                boxShadow: index === 3 ? "0 0 60px rgba(0,201,255,0.55)" : "none",
+                boxShadow: index === 4 ? "0 0 60px rgba(0,201,255,0.55)" : "none",
               }}
             />
           ))}

@@ -22,17 +22,17 @@ type Step = { title: string; text: string };
 
 /** Each chapter: its screenshot and its tone from the palette (SPEC §10). */
 const CHAPTERS: ReadonlyArray<{ shot: ScreenshotName; tone: Tone }> = [
-  { shot: "deal-content", tone: "azure" },
-  { shot: "contacts-content", tone: "lemon" },
-  { shot: "tasks-content", tone: "electric" },
-  { shot: "members-content", tone: "orange" },
-  { shot: "dashboard-content", tone: "azure" },
+  { shot: "deal-content", tone: "lemon" },
+  { shot: "contacts-content", tone: "azure" },
+  { shot: "tasks-content", tone: "orange" },
+  { shot: "members-content", tone: "electric" },
+  { shot: "dashboard-content", tone: "brand" },
 ];
 
 /** A pull quote follows these chapters (0-based). */
 const QUOTE_AFTER = [0, 2, 4];
 
-const STEP_TONES: Tone[] = ["lemon", "azure", "electric"];
+const STEP_TONES: Tone[] = ["lemon", "azure", "orange"];
 
 export async function generateMetadata({ params }: PageProps<"/[locale]">): Promise<Metadata> {
   const locale = toLocale((await params).locale);
