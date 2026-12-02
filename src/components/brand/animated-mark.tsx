@@ -4,9 +4,14 @@ import { useId, useRef } from "react";
 import { cn } from "@/lib/utils";
 import { gsap, MOTION_OK, useGSAP } from "@/components/motion/gsap";
 
+/** Bottom edge shared by the three columns, in the 48×48 drawing. */
+const BASELINE = 42;
+
 /**
- * The "Steps" mark, large, building itself: the three columns rise one after another and the
- * check is drawn on top — a deal closing. Same drawing as `LogoMark`. Static with reduced motion.
+ * The "Steps" mark, large, building itself: the three columns rise one by one from the same
+ * baseline, then the check is drawn — a deal closing. Same drawing as `LogoMark`.
+ * The parts are hidden by CSS (`data-mark-part`) until the animation starts, so the finished
+ * mark never flashes before hydration. Static with reduced motion.
  */
 export function AnimatedMark({ className }: { className?: string }) {
   const id = useId().replace(/:/g, "");
@@ -18,12 +23,23 @@ export function AnimatedMark({ className }: { className?: string }) {
       if (!svg) return;
       const mm = gsap.matchMedia();
       mm.add(MOTION_OK, () => {
+        const bars = svg.querySelectorAll<SVGRectElement>("[data-bar]");
         const check = svg.querySelector<SVGPathElement>("[data-check]");
         const length = check?.getTotalLength() ?? 0;
         gsap
-          .timeline({ delay: 0.3 })
-          .fromTo(svg.querySelectorAll("[data-bar]"), { scaleY: 0 }, { scaleY: 1, duration: 0.7, stagger: 0.14, ease: "back.out(1.6)", transformOrigin: "50% 100%" })
-          .fromTo(check, { strokeDasharray: length, strokeDashoffset: length }, { strokeDashoffset: 0, duration: 0.6, ease: "power2.out" }, "-=0.15");
+          .timeline({ delay: 0.25 })
+          .set(bars, { visibility: "visible", animation: "none" })
+          // Grow the real height up from the baseline (attributes, not a transform, so every
+          // column stays exactly on the same line).
+          .from(bars, { attr: { y: BASELINE, height: 0 }, duration: 0.55, stagger: 0.32, ease: "power3.out" })
+          // The check shows up only when it starts drawing (a round cap would otherwise leave a dot).
+          .set(check, { visibility: "visible", animation: "none" }, "+=0.05")
+          .fromTo(
+            check,
+            { strokeDasharray: length, strokeDashoffset: length },
+            { strokeDashoffset: 0, duration: 0.55, ease: "power3.out" },
+            "<",
+          );
       });
       return () => mm.revert();
     },
@@ -41,7 +57,7 @@ export function AnimatedMark({ className }: { className?: string }) {
           <stop offset="0" stopColor="#2f6bff" />
           <stop offset="1" stopColor="#00c9ff" />
         </linearGradient>
-        <linearGradient id={`${id}-e`} x1="0" y1="0" x2="0" y2="1">
+        <linearGradient id={`${id}-o`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#ffb36b" />
           <stop offset="1" stopColor="#ff7a2f" />
         </linearGradient>
@@ -57,12 +73,13 @@ export function AnimatedMark({ className }: { className?: string }) {
           </feMerge>
         </filter>
       </defs>
-      <rect data-bar="" x="3" y="33" width="8" height="10" rx="2.6" fill={`url(#${id}-l)`} />
-      <rect data-bar="" x="13" y="26" width="8" height="17" rx="2.6" fill={`url(#${id}-a)`} />
-      <rect data-bar="" x="23" y="19" width="8" height="24" rx="2.6" fill={`url(#${id}-e)`} />
+      <rect data-bar="" data-mark-part="" x="4" y="30" width="8" height="12" rx="2.6" fill={`url(#${id}-l)`} />
+      <rect data-bar="" data-mark-part="" x="14.5" y="22" width="8" height="20" rx="2.6" fill={`url(#${id}-a)`} />
+      <rect data-bar="" data-mark-part="" x="25" y="26" width="8" height="16" rx="2.6" fill={`url(#${id}-o)`} />
       <path
         data-check=""
-        d="M31.5 16.5 L36.5 21.5 L45.5 6.5"
+        data-mark-part=""
+        d="M28 14 L33.5 19.5 L44 7"
         fill="none"
         stroke={`url(#${id}-b)`}
         strokeWidth="5"

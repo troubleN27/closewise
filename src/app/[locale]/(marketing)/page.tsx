@@ -15,7 +15,6 @@ import { TONE_FILL, TONE_TEXT, type Tone } from "@/lib/tones";
 import { cn } from "@/lib/utils";
 import { getSession } from "@/server/session";
 
-type Note = { value: string; label: string };
 type Chapter = { name: string; title: string; text: string; points: string[]; caption: string; alt: string };
 type Quote = { quote: string; name: string; role: string };
 type Step = { title: string; text: string };
@@ -87,7 +86,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
       {/* "Steps": the default pipeline as an infographic, shaped like the logo. */}
       <section className="mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32 lg:px-8">
-        <div className="grid gap-12 lg:grid-cols-12">
+        <div className="grid gap-12 lg:grid-cols-12 lg:items-end">
           <Reveal onScroll className="lg:col-span-4">
             <h2 className="text-[2.5rem] leading-[1] font-bold tracking-[-0.045em] text-balance sm:text-6xl">{t("stats.title")}</h2>
             <p className="mt-6 text-lg leading-relaxed text-foreground/75">{t("stats.text")}</p>
@@ -96,7 +95,6 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             <StepsChart
               stages={pipeline.stages.map((stage) => ({ name: stage.name, probability: stage.probability }))}
               won={t("stats.won")}
-              notes={t.raw("stats.notes.items") as Note[]}
               probabilityLabel={t("stats.probability")}
             />
           </div>

@@ -6,7 +6,6 @@ import { cn } from "@/lib/utils";
 import { EASE_OUT, gsap, MOTION_OK, useGSAP } from "@/components/motion/gsap";
 
 type Stage = { name: string; probability: number };
-type Note = { value: string; label: string };
 
 /** Stage order of the tones: Lemon, Azure, Orange, Electric, then the brand (SPEC §10). */
 const FILLS = ["tone-fill-lemon", "tone-fill-azure", "tone-fill-orange", "tone-fill-electric", "brand-fill"];
@@ -14,9 +13,9 @@ const FILLS = ["tone-fill-lemon", "tone-fill-azure", "tone-fill-orange", "tone-f
 /**
  * "Steps": the default pipeline every workspace starts with, drawn like the Closewise mark —
  * columns rise to each stage's win probability and end in a check. Real values, not decoration.
- * On scroll the columns grow one by one, the percentages count up, then the notes appear.
+ * On scroll the columns grow one by one and the percentages count up.
  */
-export function StepsChart({ stages, won, notes, probabilityLabel }: { stages: Stage[]; won: string; notes: Note[]; probabilityLabel: string }) {
+export function StepsChart({ stages, won, probabilityLabel }: { stages: Stage[]; won: string; probabilityLabel: string }) {
   const root = useRef<HTMLDivElement>(null);
 
   useGSAP(
@@ -29,8 +28,7 @@ export function StepsChart({ stages, won, notes, probabilityLabel }: { stages: S
         const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: "top 75%", once: true }, defaults: { ease: EASE_OUT } });
         tl.fromTo(q("[data-col]"), { scaleY: 0 }, { scaleY: 1, duration: 0.9, stagger: 0.12, transformOrigin: "bottom" })
           .fromTo(q("[data-label]"), { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.5, stagger: 0.12 }, 0.3)
-          .fromTo(q("[data-won]"), { autoAlpha: 0, scale: 0.6 }, { autoAlpha: 1, scale: 1, duration: 0.6, ease: "back.out(2)" }, "-=0.2")
-          .fromTo(q("[data-note]"), { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.6, stagger: 0.12 }, "-=0.2");
+          .fromTo(q("[data-won]"), { autoAlpha: 0, scale: 0.6 }, { autoAlpha: 1, scale: 1, duration: 0.6, ease: "back.out(2)" }, "-=0.2");
         // Count the percentages up while their columns grow.
         q("[data-percent]").forEach((node, index) => {
           const target = stages[index]?.probability ?? 0;
@@ -74,14 +72,6 @@ export function StepsChart({ stages, won, notes, probabilityLabel }: { stages: S
           <span aria-hidden className="block h-[var(--chart-h)] w-full rounded-t-xl rounded-b-md border border-dashed border-white/20 sm:rounded-t-2xl" />
         </li>
       </ol>
-      <ul className="mt-14 grid gap-8 sm:grid-cols-3">
-        {notes.map((note) => (
-          <li key={note.label} data-note="" data-reveal="" className="grid gap-2">
-            <span className="text-5xl font-bold tracking-[-0.05em] whitespace-nowrap tabular-nums">{note.value}</span>
-            <span className="max-w-xs leading-snug text-foreground/70">{note.label}</span>
-          </li>
-        ))}
-      </ul>
     </div>
   );
 }

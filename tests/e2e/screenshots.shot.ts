@@ -5,7 +5,7 @@ import { cleanupAccount, markWorkspacePro, newAccount, signUp } from "./helpers"
 
 /**
  * `npm run screenshots`: real screenshots of the app with sample data for the public site
- * (SPEC §9), RU and EN, at 2x density, saved to `public/screenshots/`:
+ * (SPEC §9), RU and EN, at 3x density, saved to `public/screenshots/`:
  * `{locale}-{name}.png` — the whole window; `{locale}-{name}-content.png` — the page without the
  * sidebar, cut just below its content (for large, readable crops).
  */
@@ -47,7 +47,7 @@ const LOCALES = {
 } as const;
 
 type Locale = keyof typeof LOCALES;
-test.use({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 });
+test.use({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 3 });
 
 for (const locale of Object.keys(LOCALES) as Locale[]) {
   const texts = LOCALES[locale];

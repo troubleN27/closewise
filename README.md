@@ -111,7 +111,7 @@ npm run dev
 | `npm run typecheck` | Проверка типов TypeScript |
 | `npm test` | Юнит- и интеграционные тесты (Vitest; интеграционным нужен `TEST_DATABASE_URL`) |
 | `npm run test:e2e` | E2E-тесты Playwright (см. «Тесты») |
-| `npm run screenshots` | Снять скриншоты приложения (2x) для сайта в `public/screenshots/` |
+| `npm run screenshots` | Снять скриншоты приложения (3x) для сайта в `public/screenshots/` |
 | `npm run db:generate` | Создать миграцию из `src/db/schema.ts` |
 | `npm run db:migrate` | Применить миграции к `DATABASE_URL` |
 | `npm run db:migrate:test` | Применить миграции к `TEST_DATABASE_URL` |
@@ -138,7 +138,7 @@ stripe login
 
 `npm run dev` на порту 3000 можно не останавливать. Созданные тестом пользователь, пространство и подписка Stripe удаляются после прогона. Отчёт о неудачном прогоне — `npx playwright show-report`.
 
-`npm run screenshots` запускает тот же сервер, создаёт пространства с примерами на RU и EN и снимает приложение в 2x в `public/screenshots/`: доску целиком (`{locale}-deals.png`) и страницы без бокового меню (`{locale}-{name}-content.png`). Размеры снимков записываются в `src/lib/screenshots.json` — их показывают главная страница и её «главы».
+`npm run screenshots` запускает тот же сервер, создаёт пространства с примерами на RU и EN и снимает приложение в 3x в `public/screenshots/`: доску целиком (`{locale}-deals.png`) и страницы без бокового меню (`{locale}-{name}-content.png`). Размеры снимков записываются в `src/lib/screenshots.json` — их показывают главная страница и её «главы».
 
 ## Структура
 

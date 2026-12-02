@@ -58,10 +58,10 @@ export default function OpengraphImage() {
                 <stop offset="1" stopColor="#00c9ff" />
               </linearGradient>
             </defs>
-            <rect x="3" y="33" width="8" height="10" rx="2.6" fill="url(#l)" />
-            <rect x="13" y="26" width="8" height="17" rx="2.6" fill="url(#a)" />
-            <rect x="23" y="19" width="8" height="24" rx="2.6" fill="url(#e)" />
-            <path d="M31.5 16.5 L36.5 21.5 L45.5 6.5" fill="none" stroke="url(#b)" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+            <rect x="4" y="30" width="8" height="12" rx="2.6" fill="url(#l)" />
+            <rect x="14.5" y="22" width="8" height="20" rx="2.6" fill="url(#a)" />
+            <rect x="25" y="26" width="8" height="16" rx="2.6" fill="url(#e)" />
+            <path d="M28 14 L33.5 19.5 L44 7" fill="none" stroke="url(#b)" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
           <div style={{ fontSize: 88, fontWeight: 700, letterSpacing: -4 }}>Closewise</div>
         </div>

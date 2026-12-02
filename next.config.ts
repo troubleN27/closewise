@@ -6,8 +6,8 @@ const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 const nextConfig: NextConfig = {
   // End-to-end tests run their own dev server next to `npm run dev`, in a separate build folder.
   distDir: process.env.NEXT_DIST_DIR || ".next",
-  // Site scenes are large stills: serve modern formats.
-  images: { formats: ["image/avif", "image/webp"] },
+  // Site screenshots are large stills with fine text: modern formats, and 100 allowed for them.
+  images: { formats: ["image/avif", "image/webp"], qualities: [75, 100] },
   turbopack: {
     rules: {
       "*.css": {

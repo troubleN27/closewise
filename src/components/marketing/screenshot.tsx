@@ -13,7 +13,7 @@ export type ScreenshotName =
   | "members-content"
   | "dashboard-content";
 
-/** A real screenshot of the app (2x), in the visitor's language, served as AVIF/WebP. */
+/** A real screenshot of the app (3x), in the visitor's language, served as AVIF/WebP at full quality so text stays crisp. */
 export function Screenshot({
   locale,
   name,
@@ -39,6 +39,7 @@ export function Screenshot({
       height={height}
       sizes={sizesAttr}
       priority={priority}
+      quality={100}
       className={cn("block h-auto w-full", className)}
     />
   );

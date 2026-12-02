@@ -281,7 +281,8 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  [data-reveal] {
+  [data-reveal],
+  [data-mark-part] {
     visibility: hidden;
     animation: cw-reveal-fallback 0s linear 2.5s forwards;
   }

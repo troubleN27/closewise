@@ -41,23 +41,7 @@
       "title": "A pipeline ready on day one",
       "text": "Five stages, each with a win probability Closewise uses for the forecast. Rename them, reorder them or add your own.",
       "probability": "Default pipeline stages and their win probability",
-      "won": "Won",
-      "notes": {
-        "items": [
-          {
-            "value": "2",
-            "label": "people work free, with no time limit"
-          },
-          {
-            "value": "14",
-            "label": "days of Pro free; you are charged only after the trial"
-          },
-          {
-            "value": "10",
-            "label": "members on Pro — one price for the whole workspace"
-          }
-        ]
-      }
+      "won": "Won"
     },
     "chapters": {
       "items": [

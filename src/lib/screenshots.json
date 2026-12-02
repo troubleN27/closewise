@@ -1,50 +1,50 @@
 {
   "en-contacts-content": {
-    "width": 2368,
-    "height": 1800
+    "width": 3552,
+    "height": 2700
   },
   "en-dashboard-content": {
-    "width": 2368,
-    "height": 1800
+    "width": 3552,
+    "height": 2700
   },
   "en-deal-content": {
-    "width": 2368,
-    "height": 1366
+    "width": 3552,
+    "height": 2049
   },
   "en-deals": {
-    "width": 2880,
-    "height": 1800
+    "width": 4320,
+    "height": 2700
   },
   "en-members-content": {
-    "width": 2368,
-    "height": 1276
+    "width": 3552,
+    "height": 1914
   },
   "en-tasks-content": {
-    "width": 2368,
-    "height": 1800
+    "width": 3552,
+    "height": 2700
   },
   "ru-contacts-content": {
-    "width": 2368,
-    "height": 1800
+    "width": 3552,
+    "height": 2700
   },
   "ru-dashboard-content": {
-    "width": 2368,
-    "height": 1800
+    "width": 3552,
+    "height": 2700
   },
   "ru-deal-content": {
-    "width": 2368,
-    "height": 1366
+    "width": 3552,
+    "height": 2049
   },
   "ru-deals": {
-    "width": 2880,
-    "height": 1800
+    "width": 4320,
+    "height": 2700
   },
   "ru-members-content": {
-    "width": 2368,
-    "height": 1316
+    "width": 3552,
+    "height": 1974
   },
   "ru-tasks-content": {
-    "width": 2368,
-    "height": 1800
+    "width": 3552,
+    "height": 2700
   }
 }

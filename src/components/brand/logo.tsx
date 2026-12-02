@@ -4,8 +4,8 @@ import { useId } from "react";
 import { cn } from "@/lib/utils";
 
 /**
- * Closewise mark "Steps": three evenly rising columns (Lemon, Azure, Orange) and a check in the
- * brand gradient as the fourth step — money moving through the pipeline to a closed deal.
+ * Closewise mark "Steps": three columns (Lemon, Azure, Orange — the stage order) and a check in the
+ * brand gradient — money moving through the pipeline to a closed deal.
  * Gradient ids are unique per instance, so a hidden copy never takes the others' fills with it.
  * The same drawing lives in `src/app/icon.svg` (browser tab) and `public/brand/` (emails).
  */
@@ -31,11 +31,11 @@ export function LogoMark({ className }: { className?: string }) {
           <stop offset="1" stopColor="#00c9ff" />
         </linearGradient>
       </defs>
-      <rect x="3" y="33" width="8" height="10" rx="2.6" fill={`url(#${id}-lemon)`} />
-      <rect x="13" y="26" width="8" height="17" rx="2.6" fill={`url(#${id}-azure)`} />
-      <rect x="23" y="19" width="8" height="24" rx="2.6" fill={`url(#${id}-orange)`} />
+      <rect x="4" y="30" width="8" height="12" rx="2.6" fill={`url(#${id}-lemon)`} />
+      <rect x="14.5" y="22" width="8" height="20" rx="2.6" fill={`url(#${id}-azure)`} />
+      <rect x="25" y="26" width="8" height="16" rx="2.6" fill={`url(#${id}-orange)`} />
       <path
-        d="M31.5 16.5 L36.5 21.5 L45.5 6.5"
+        d="M28 14 L33.5 19.5 L44 7"
         fill="none"
         stroke={`url(#${id}-brand)`}
         strokeWidth="5"
