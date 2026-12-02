@@ -30,7 +30,6 @@
       "home": "Home"
     },
     "hero": {
-      "kicker": "CRM for teams of 2–10",
       "title": "Sales without spreadsheets or lost leads",
       "lead": "Your team's clients, deals and tasks in one calm place. See how much money sits at each stage and who needs a call next.",
       "secondary": "See pricing",
@@ -38,25 +37,27 @@
       "caption": "The kanban board. Every deal at its stage, the amount in play above each column.",
       "alt": "Closewise deal kanban board"
     },
-    "facts": {
-      "items": [
-        {
-          "value": "5",
-          "label": "pipeline stages ready on day one"
-        },
-        {
-          "value": "2",
-          "label": "people work free, with no time limit"
-        },
-        {
-          "value": "14",
-          "label": "days of Pro at no cost"
-        },
-        {
-          "value": "RU / EN",
-          "label": "interface and emails in two languages"
-        }
-      ]
+    "stats": {
+      "title": "A pipeline ready on day one",
+      "text": "Five stages, each with a win probability Closewise uses for the forecast. Rename them, reorder them or add your own.",
+      "probability": "Default pipeline stages and their win probability",
+      "won": "Won",
+      "notes": {
+        "items": [
+          {
+            "value": "2",
+            "label": "people work free, with no time limit"
+          },
+          {
+            "value": "14",
+            "label": "days of Pro free; you are charged only after the trial"
+          },
+          {
+            "value": "RU / EN",
+            "label": "interface and emails in two languages"
+          }
+        ]
+      }
     },
     "chapters": {
       "items": [
@@ -170,8 +171,7 @@
         "Tasks.",
         "Team.",
         "Reports."
-      ],
-      "note": "Free for teams of up to 2. Pro is free for 14 days."
+      ]
     },
     "footer": {
       "rights": "© {year} Closewise",

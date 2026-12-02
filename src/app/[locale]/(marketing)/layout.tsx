@@ -1,5 +1,6 @@
 import { SiteFooter } from "@/components/marketing/site-footer";
 import { SiteHeader } from "@/components/marketing/site-header";
+import { ScrollTopOnLoad } from "@/components/marketing/home-link";
 
 export default function MarketingLayout({ children }: LayoutProps<"/[locale]">) {
   return (
@@ -9,8 +10,7 @@ export default function MarketingLayout({ children }: LayoutProps<"/[locale]">) 
         {children}
       </main>
       <SiteFooter />
-      {/* Film grain over the whole site (see `grain` in globals.css). */}
-      <div aria-hidden className="grain pointer-events-none fixed inset-0 z-[60]" />
+      <ScrollTopOnLoad />
     </div>
   );
 }

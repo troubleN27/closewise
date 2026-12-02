@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import { HomeLink } from "@/components/marketing/home-link";
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/brand/logo";
 import { LocaleSwitcher } from "@/components/locale-switcher";
@@ -21,9 +22,9 @@ export async function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-black/85">
       <div className="mx-auto flex h-16 w-full max-w-7xl items-center gap-2 px-4 sm:px-6 md:h-[4.5rem] lg:px-8">
-        <Link href="/" aria-label={tCommon("brand")} className="mr-6 rounded-md">
+        <HomeLink label={tCommon("brand")} className="mr-6 rounded-md">
           <Logo />
-        </Link>
+        </HomeLink>
         <nav aria-label={t("menu")} className="hidden items-center gap-0.5 rounded-full bg-surface-2/80 p-1 ring-1 ring-white/[0.07] md:flex">
           {links.map((link) => (
             <Button key={link.href} asChild variant="ghost" size="sm" className="h-7 rounded-full px-3.5">
