@@ -42,7 +42,7 @@ function Bar({ value, max, className, index = 0 }: { value: number; max: number;
 }
 
 /** Small rounded counter next to a metric (reference: the "▲ 4.8%" chip). */
-function Chip({ tone = "neutral", children }: { tone?: "neutral" | "success" | "danger" | "azure" | "moss"; children: ReactNode }) {
+function Chip({ tone = "neutral", children }: { tone?: "neutral" | "success" | "danger" | "blue" | "purple"; children: ReactNode }) {
   return (
     <span
       className={cn(
@@ -50,8 +50,8 @@ function Chip({ tone = "neutral", children }: { tone?: "neutral" | "success" | "
         tone === "success" && "border-success/25 bg-success/10 text-success",
         tone === "danger" && "border-destructive/25 bg-destructive/10 text-destructive",
         tone === "neutral" && "border-white/[0.08] bg-white/[0.05] text-foreground/80",
-        tone === "azure" && TONE_CHIP.azure,
-        tone === "moss" && TONE_CHIP.moss,
+        tone === "blue" && TONE_CHIP.blue,
+        tone === "purple" && TONE_CHIP.purple,
       )}
     >
       {children}
@@ -136,17 +136,17 @@ export async function KeyMetrics({ data, slug }: Props) {
         value={data.won.amount}
         currency={data.currency}
         trend={revenueTrend}
-        accent="var(--gradient-azure)"
-        stops={["#2f6bff", "#00c9ff"]}
+        accent="var(--tone-blue)"
+        stops={["#0a84ff", "#0a84ff"]}
         footer={
           <>
-            <Chip tone={data.won.count > 0 ? "azure" : "neutral"}>{t("won.count", { count: data.won.count })}</Chip>
+            <Chip tone={data.won.count > 0 ? "blue" : "neutral"}>{t("won.count", { count: data.won.count })}</Chip>
             <OtherCurrency count={data.won.otherCurrency} />
           </>
         }
       />
       <Card data-reveal="" className={cn(METRIC_CARD, "sm:col-span-2 xl:col-span-1")}>
-        <AccentLine color="var(--gradient-moss)" />
+        <AccentLine color="var(--tone-purple)" />
         <CardHeader>
           <CardDescription className="text-[0.8125rem] font-medium text-foreground/85">{t("tasks.title")}</CardDescription>
           <CardAction>
@@ -163,7 +163,7 @@ export async function KeyMetrics({ data, slug }: Props) {
           <div className="grid gap-3">
             <CountUp value={data.tasks.today} className={METRIC_VALUE} />
             <span>
-              <Chip tone={data.tasks.today > 0 ? "moss" : "neutral"}>{t("tasks.today")}</Chip>
+              <Chip tone={data.tasks.today > 0 ? "purple" : "neutral"}>{t("tasks.today")}</Chip>
             </span>
           </div>
           <div className="grid gap-3">

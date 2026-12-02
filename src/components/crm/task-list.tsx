@@ -140,7 +140,7 @@ export function TaskRowItem({
         </button>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
           <span className="inline-flex items-center gap-1">
-            <Icon className={cn("size-3.5", TONE_TEXT[TASK_TONE[task.type as TaskType] ?? "moss"])} aria-hidden />
+            <Icon className={cn("size-3.5", TONE_TEXT[TASK_TONE[task.type as TaskType] ?? "purple"])} aria-hidden />
             {tTypes(task.type as TaskType)}
           </span>
           <span className={cn("inline-flex items-center gap-1", overdue && "font-medium text-destructive")}>

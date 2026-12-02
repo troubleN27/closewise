@@ -4,28 +4,28 @@ import { useRef } from "react";
 import { cn } from "@/lib/utils";
 import { EASE_OUT, gsap, MOTION_OK, useGSAP } from "@/components/motion/gsap";
 
-export type ShowcaseTone = "brand" | "azure" | "lemon" | "scarlet" | "moss";
+export type ShowcaseTone = "brand" | "blue" | "yellow" | "red" | "purple";
 
 /** The coloured studio light behind each screenshot, by tone (SPEC §10). */
 const BACKDROP: Record<ShowcaseTone, string> = {
   brand:
     "radial-gradient(90% 70% at 12% 0%, rgb(146 254 157 / 30%), transparent 62%), radial-gradient(80% 80% at 100% 100%, rgb(0 201 255 / 32%), transparent 60%)",
-  azure:
-    "radial-gradient(90% 70% at 10% 0%, rgb(47 107 255 / 34%), transparent 62%), radial-gradient(70% 80% at 100% 100%, rgb(0 201 255 / 24%), transparent 62%)",
-  lemon:
-    "radial-gradient(90% 70% at 12% 0%, rgb(242 255 92 / 24%), transparent 60%), radial-gradient(70% 80% at 100% 100%, rgb(146 254 157 / 18%), transparent 62%)",
-  scarlet:
-    "radial-gradient(90% 70% at 10% 0%, rgb(255 106 92 / 30%), transparent 62%), radial-gradient(70% 80% at 100% 100%, rgb(240 38 27 / 22%), transparent 62%)",
-  moss:
-    "radial-gradient(90% 70% at 12% 0%, rgb(104 176 20 / 32%), transparent 60%), radial-gradient(70% 80% at 100% 100%, rgb(58 115 10 / 30%), transparent 62%)",
+  blue:
+    "radial-gradient(90% 70% at 10% 0%, rgb(10 132 255 / 34%), transparent 62%), radial-gradient(70% 80% at 100% 100%, rgb(10 132 255 / 20%), transparent 62%)",
+  yellow:
+    "radial-gradient(90% 70% at 12% 0%, rgb(255 214 10 / 24%), transparent 60%), radial-gradient(70% 80% at 100% 100%, rgb(255 214 10 / 14%), transparent 62%)",
+  red:
+    "radial-gradient(90% 70% at 10% 0%, rgb(255 59 48 / 28%), transparent 62%), radial-gradient(70% 80% at 100% 100%, rgb(255 59 48 / 18%), transparent 62%)",
+  purple:
+    "radial-gradient(90% 70% at 12% 0%, rgb(191 90 242 / 32%), transparent 60%), radial-gradient(70% 80% at 100% 100%, rgb(191 90 242 / 20%), transparent 62%)",
 };
 
 const NUMBER_FILL: Record<ShowcaseTone, string> = {
   brand: "brand-fill text-black",
-  azure: "tone-fill-azure text-black",
-  lemon: "tone-fill-lemon text-black",
-  scarlet: "tone-fill-scarlet text-black",
-  moss: "tone-fill-moss text-black",
+  blue: "tone-fill-blue text-black",
+  yellow: "tone-fill-yellow text-black",
+  red: "tone-fill-red text-black",
+  purple: "tone-fill-purple text-black",
 };
 
 /**

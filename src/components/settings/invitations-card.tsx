@@ -99,7 +99,7 @@ function InvitationRow({ slug, invitation }: { slug: string; invitation: Invitat
           {t("expires", { date: format.dateTime(new Date(invitation.expiresAt), { dateStyle: "medium" }) })}
         </p>
       </div>
-      <Badge variant={invitation.role === "admin" ? "azure" : "secondary"}>{tRoles(invitation.role)}</Badge>
+      <Badge variant={invitation.role === "admin" ? "blue" : "secondary"}>{tRoles(invitation.role)}</Badge>
       <div className="flex items-center gap-1">
         <Button
           variant="ghost"

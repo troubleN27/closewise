@@ -48,7 +48,7 @@ export function PricingPlans({ ctaHref }: { ctaHref: string }) {
             )}
           >
             {t(`interval.${value}`)}
-            {value === "year" ? <span className="ml-2 text-xs font-semibold text-tone-lemon">{t("interval.save")}</span> : null}
+            {value === "year" ? <span className="ml-2 text-xs font-semibold text-tone-yellow">{t("interval.save")}</span> : null}
           </button>
         ))}
       </div>
@@ -56,7 +56,7 @@ export function PricingPlans({ ctaHref }: { ctaHref: string }) {
       <div role="group" aria-label={t("board")} className="mt-10 grid gap-5 md:grid-cols-2">
         <PlanCard
           stage={t("free.stage")}
-          line="tone-fill-lemon"
+          line="tone-fill-yellow"
           name={t("free.name")}
           text={t("free.text")}
           price={t("free.price")}
@@ -147,7 +147,7 @@ function PlanCard({
         <ul className="mt-6 grid flex-1 content-start gap-3">
           {items.map((item) => (
             <li key={item} className="flex gap-3 text-sm">
-              <CheckIcon aria-hidden className={cn("mt-0.5 size-4 shrink-0", highlighted ? "text-primary" : "text-tone-lemon")} />
+              <CheckIcon aria-hidden className={cn("mt-0.5 size-4 shrink-0", highlighted ? "text-primary" : "text-tone-yellow")} />
               {item}
             </li>
           ))}

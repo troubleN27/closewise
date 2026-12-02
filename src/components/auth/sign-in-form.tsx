@@ -90,7 +90,7 @@ export function SignInForm({ next }: { next: string | null }) {
             error={errors.password}
             {...form.register("password")}
           />
-          <Link href="/forgot-password" className="justify-self-end text-sm text-tone-lemon decoration-tone-lemon/40 underline-offset-4 hover:underline">
+          <Link href="/forgot-password" className="justify-self-end text-sm text-tone-yellow decoration-tone-yellow/40 underline-offset-4 hover:underline">
             {t("signIn.forgot")}
           </Link>
         </div>

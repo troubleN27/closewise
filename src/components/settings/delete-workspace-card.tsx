@@ -46,7 +46,7 @@ export function DeleteWorkspaceCard({ slug, name }: { slug: string; name: string
   }
 
   return (
-    <Card className="ring-destructive/25 [background-image:linear-gradient(160deg,rgb(255_90_95/6%),transparent_45%)]">
+    <Card className="ring-destructive/25 [background-image:linear-gradient(160deg,rgb(255_59_48/6%),transparent_45%)]">
       <CardHeader>
         <CardTitle>
           <h2>{t("title")}</h2>

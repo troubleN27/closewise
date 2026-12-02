@@ -20,7 +20,7 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 
 
 /** Usage bars after the first one take the extra tones (gradients). */
-const USAGE_FILL = { lemon: "tone-fill-lemon", azure: "tone-fill-azure", scarlet: "tone-fill-scarlet", moss: "tone-fill-moss", brand: "brand-fill" } as const;
+const USAGE_FILL = { yellow: "tone-fill-yellow", blue: "tone-fill-blue", red: "tone-fill-red", purple: "tone-fill-purple", brand: "brand-fill" } as const;
 
 export async function generateMetadata({
   params,

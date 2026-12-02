@@ -51,18 +51,6 @@ export function AnimatedMark({ className }: { className?: string }) {
   return (
     <svg ref={root} viewBox="4 4.5 42.5 37.5" aria-hidden className={cn("overflow-visible", className)}>
       <defs>
-        <linearGradient id={`${id}-l`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#fff27a" />
-          <stop offset="1" stopColor="#c8ff4d" />
-        </linearGradient>
-        <linearGradient id={`${id}-a`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#2f6bff" />
-          <stop offset="1" stopColor="#00c9ff" />
-        </linearGradient>
-        <linearGradient id={`${id}-o`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#68b014" />
-          <stop offset="1" stopColor="#3a730a" />
-        </linearGradient>
         <linearGradient id={`${id}-b`} x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" stopColor="#92fe9d" />
           <stop offset="1" stopColor="#00c9ff" />
@@ -75,9 +63,9 @@ export function AnimatedMark({ className }: { className?: string }) {
           </feMerge>
         </filter>
       </defs>
-      <rect data-bar="" data-mark-part="" x="4" y="30" width="8" height="12" rx="2.6" fill={`url(#${id}-l)`} />
-      <rect data-bar="" data-mark-part="" x="14.5" y="22" width="8" height="20" rx="2.6" fill={`url(#${id}-a)`} />
-      <rect data-bar="" data-mark-part="" x="25" y="26" width="8" height="16" rx="2.6" fill={`url(#${id}-o)`} />
+      <rect data-bar="" data-mark-part="" x="4" y="30" width="8" height="12" rx="2.6" fill="#ffd60a" />
+      <rect data-bar="" data-mark-part="" x="14.5" y="22" width="8" height="20" rx="2.6" fill="#0a84ff" />
+      <rect data-bar="" data-mark-part="" x="25" y="26" width="8" height="16" rx="2.6" fill="#ff3b30" />
       <path
         data-check=""
         data-mark-part=""

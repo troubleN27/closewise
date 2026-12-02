@@ -21,17 +21,17 @@ type Step = { title: string; text: string };
 
 /** Each chapter: its screenshot and its tone from the palette (SPEC §10). */
 const CHAPTERS: ReadonlyArray<{ shot: ScreenshotName; tone: Tone }> = [
-  { shot: "deal-content", tone: "lemon" },
-  { shot: "contacts-content", tone: "azure" },
-  { shot: "tasks-content", tone: "moss" },
-  { shot: "members-content", tone: "scarlet" },
+  { shot: "deal-content", tone: "yellow" },
+  { shot: "contacts-content", tone: "blue" },
+  { shot: "tasks-content", tone: "red" },
+  { shot: "members-content", tone: "purple" },
   { shot: "dashboard-content", tone: "brand" },
 ];
 
 /** A pull quote follows these chapters (0-based). */
 const QUOTE_AFTER = [0, 2, 4];
 
-const STEP_TONES: Tone[] = ["lemon", "azure", "moss"];
+const STEP_TONES: Tone[] = ["yellow", "blue", "red"];
 
 export async function generateMetadata({ params }: PageProps<"/[locale]">): Promise<Metadata> {
   const locale = toLocale((await params).locale);
@@ -107,7 +107,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           <div key={chapter.name}>
             <ChapterSpread locale={locale} index={index} chapter={chapter} figure={index + 2} />
             {QUOTE_AFTER.includes(index) ? (
-              <PullQuote quote={quotes[QUOTE_AFTER.indexOf(index)]} tone={CHAPTERS[index + 1]?.tone ?? "lemon"} shift={QUOTE_AFTER.indexOf(index) % 2 === 1} />
+              <PullQuote quote={quotes[QUOTE_AFTER.indexOf(index)]} tone={CHAPTERS[index + 1]?.tone ?? "yellow"} shift={QUOTE_AFTER.indexOf(index) % 2 === 1} />
             ) : null}
           </div>
         ))}

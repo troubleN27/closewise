@@ -94,7 +94,7 @@ export default async function PricingPage({ params }: PageProps<"/[locale]/prici
           {(t.raw("faq.items") as Faq[]).map((item, index) => (
             <details key={item.q} className="group rounded-2xl bg-surface px-5 ring-1 ring-white/[0.07] transition-colors open:bg-surface-2 open:ring-white/[0.14]">
               <summary className="flex cursor-pointer list-none items-center gap-4 rounded-sm py-4 font-medium outline-none focus-visible:ring-3 focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden">
-                <span className={["text-tone-lemon", "text-tone-azure", "text-tone-moss", "text-tone-scarlet"][index % 4] + " w-6 shrink-0 text-sm font-bold tabular-nums"}>
+                <span className={["text-tone-yellow", "text-tone-blue", "text-tone-red", "text-tone-purple"][index % 4] + " w-6 shrink-0 text-sm font-bold tabular-nums"}>
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <span className="flex-1">{item.q}</span>

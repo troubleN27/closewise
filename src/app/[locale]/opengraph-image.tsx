@@ -7,14 +7,8 @@ export const contentType = "image/png";
 /** Stage columns of the stylised chart; the tallest is lit like on the dashboard. */
 const COLUMNS = [0.36, 0.52, 0.68, 0.84, 1];
 
-/** Stage tones in their order: Lemon, Azure, Moss, Scarlet, then the brand-lit leader (SPEC §10). */
-const COLUMN_FILLS = [
-  "linear-gradient(180deg, #fff27a, #c8ff4d)",
-  "linear-gradient(180deg, #2f6bff, #00c9ff)",
-  "linear-gradient(180deg, #68b014, #3a730a)",
-  "linear-gradient(180deg, #ff6a5c, #f0261b)",
-  "linear-gradient(180deg, #92fe9d, #00c9ff)",
-]
+/** Stage tones in their order: Yellow, Blue, Red, Purple (flat), then the brand-lit leader (SPEC §10). */
+const COLUMN_FILLS = ["#ffd60a", "#0a84ff", "#ff3b30", "#bf5af2", "linear-gradient(180deg, #92fe9d, #00c9ff)"]
 
 /**
  * Social preview for every page: the brand on the black canvas with the teal haze and a
@@ -41,26 +35,14 @@ export default function OpengraphImage() {
           {/* The "Steps" mark (see components/brand/logo.tsx). */}
           <svg width="96" height="96" viewBox="0 0 48 48">
             <defs>
-              <linearGradient id="l" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stopColor="#fff27a" />
-                <stop offset="1" stopColor="#c8ff4d" />
-              </linearGradient>
-              <linearGradient id="a" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stopColor="#2f6bff" />
-                <stop offset="1" stopColor="#00c9ff" />
-              </linearGradient>
-              <linearGradient id="e" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stopColor="#68b014" />
-                <stop offset="1" stopColor="#3a730a" />
-              </linearGradient>
               <linearGradient id="b" x1="0" y1="0" x2="1" y2="0">
                 <stop offset="0" stopColor="#92fe9d" />
                 <stop offset="1" stopColor="#00c9ff" />
               </linearGradient>
             </defs>
-            <rect x="4" y="30" width="8" height="12" rx="2.6" fill="url(#l)" />
-            <rect x="14.5" y="22" width="8" height="20" rx="2.6" fill="url(#a)" />
-            <rect x="25" y="26" width="8" height="16" rx="2.6" fill="url(#e)" />
+            <rect x="4" y="30" width="8" height="12" rx="2.6" fill="#ffd60a" />
+            <rect x="14.5" y="22" width="8" height="20" rx="2.6" fill="#0a84ff" />
+            <rect x="25" y="26" width="8" height="16" rx="2.6" fill="#ff3b30" />
             <path d="M28 14 L33.5 19.5 L44 7" fill="none" stroke="url(#b)" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
           <div style={{ fontSize: 88, fontWeight: 700, letterSpacing: -4 }}>Closewise</div>

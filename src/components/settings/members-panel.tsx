@@ -165,7 +165,7 @@ function MemberRow({
             </SelectContent>
           </Select>
         ) : (
-          <Badge variant={member.role === "owner" ? "lemon" : member.role === "admin" ? "azure" : "secondary"}>{tRoles(member.role)}</Badge>
+          <Badge variant={member.role === "owner" ? "yellow" : member.role === "admin" ? "blue" : "secondary"}>{tRoles(member.role)}</Badge>
         )}
         {manageable ? (
           <DropdownMenu>

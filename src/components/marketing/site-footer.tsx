@@ -43,7 +43,7 @@ export async function SiteFooter() {
             <ul className="mt-4 grid gap-2.5 text-sm text-foreground/80">
               {group.links.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="rounded-sm transition-colors hover:text-tone-lemon">
+                  <Link href={link.href} className="rounded-sm transition-colors hover:text-tone-yellow">
                     {link.label}
                   </Link>
                 </li>
