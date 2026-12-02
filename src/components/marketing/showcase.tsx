@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { cn } from "@/lib/utils";
 import { EASE_OUT, gsap, MOTION_OK, useGSAP } from "@/components/motion/gsap";
 
-export type ShowcaseTone = "brand" | "azure" | "lemon" | "electric" | "orange";
+export type ShowcaseTone = "brand" | "azure" | "lemon" | "scarlet" | "moss";
 
 /** The coloured studio light behind each screenshot, by tone (SPEC §10). */
 const BACKDROP: Record<ShowcaseTone, string> = {
@@ -14,18 +14,18 @@ const BACKDROP: Record<ShowcaseTone, string> = {
     "radial-gradient(90% 70% at 10% 0%, rgb(47 107 255 / 34%), transparent 62%), radial-gradient(70% 80% at 100% 100%, rgb(0 201 255 / 24%), transparent 62%)",
   lemon:
     "radial-gradient(90% 70% at 12% 0%, rgb(242 255 92 / 24%), transparent 60%), radial-gradient(70% 80% at 100% 100%, rgb(146 254 157 / 18%), transparent 62%)",
-  electric:
-    "radial-gradient(90% 70% at 10% 0%, rgb(91 123 255 / 36%), transparent 62%), radial-gradient(70% 80% at 100% 100%, rgb(31 47 208 / 30%), transparent 62%)",
-  orange:
-    "radial-gradient(90% 70% at 12% 0%, rgb(255 179 107 / 28%), transparent 60%), radial-gradient(70% 80% at 100% 100%, rgb(255 122 47 / 20%), transparent 62%)",
+  scarlet:
+    "radial-gradient(90% 70% at 10% 0%, rgb(255 106 92 / 30%), transparent 62%), radial-gradient(70% 80% at 100% 100%, rgb(240 38 27 / 22%), transparent 62%)",
+  moss:
+    "radial-gradient(90% 70% at 12% 0%, rgb(104 176 20 / 32%), transparent 60%), radial-gradient(70% 80% at 100% 100%, rgb(58 115 10 / 30%), transparent 62%)",
 };
 
 const NUMBER_FILL: Record<ShowcaseTone, string> = {
   brand: "brand-fill text-black",
   azure: "tone-fill-azure text-black",
   lemon: "tone-fill-lemon text-black",
-  electric: "tone-fill-electric text-white",
-  orange: "tone-fill-orange text-black",
+  scarlet: "tone-fill-scarlet text-black",
+  moss: "tone-fill-moss text-black",
 };
 
 /**

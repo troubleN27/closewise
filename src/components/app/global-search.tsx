@@ -170,7 +170,7 @@ export function GlobalSearch({ slug }: { slug: string }) {
                   const Icon = TASK_ICONS[row.type as TaskType];
                   return (
                     <CommandItem key={row.id} value={`task-${row.id}`} onSelect={() => go(`${base}/tasks?assignee=all&task=${row.id}`)}>
-                      <Icon aria-hidden className={TONE_TEXT[TASK_TONE[row.type as TaskType] ?? "orange"]} />
+                      <Icon aria-hidden className={TONE_TEXT[TASK_TONE[row.type as TaskType] ?? "moss"]} />
                       <span className={row.completedAt ? "truncate text-muted-foreground line-through" : "truncate"}>{row.title}</span>
                     </CommandItem>
                   );

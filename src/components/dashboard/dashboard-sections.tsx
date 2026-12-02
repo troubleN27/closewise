@@ -42,7 +42,7 @@ function Bar({ value, max, className, index = 0 }: { value: number; max: number;
 }
 
 /** Small rounded counter next to a metric (reference: the "▲ 4.8%" chip). */
-function Chip({ tone = "neutral", children }: { tone?: "neutral" | "success" | "danger" | "azure" | "electric"; children: ReactNode }) {
+function Chip({ tone = "neutral", children }: { tone?: "neutral" | "success" | "danger" | "azure" | "moss"; children: ReactNode }) {
   return (
     <span
       className={cn(
@@ -51,7 +51,7 @@ function Chip({ tone = "neutral", children }: { tone?: "neutral" | "success" | "
         tone === "danger" && "border-destructive/25 bg-destructive/10 text-destructive",
         tone === "neutral" && "border-white/[0.08] bg-white/[0.05] text-foreground/80",
         tone === "azure" && TONE_CHIP.azure,
-        tone === "electric" && TONE_CHIP.electric,
+        tone === "moss" && TONE_CHIP.moss,
       )}
     >
       {children}
@@ -146,7 +146,7 @@ export async function KeyMetrics({ data, slug }: Props) {
         }
       />
       <Card data-reveal="" className={cn(METRIC_CARD, "sm:col-span-2 xl:col-span-1")}>
-        <AccentLine color="var(--gradient-electric)" />
+        <AccentLine color="var(--gradient-moss)" />
         <CardHeader>
           <CardDescription className="text-[0.8125rem] font-medium text-foreground/85">{t("tasks.title")}</CardDescription>
           <CardAction>
@@ -163,7 +163,7 @@ export async function KeyMetrics({ data, slug }: Props) {
           <div className="grid gap-3">
             <CountUp value={data.tasks.today} className={METRIC_VALUE} />
             <span>
-              <Chip tone={data.tasks.today > 0 ? "electric" : "neutral"}>{t("tasks.today")}</Chip>
+              <Chip tone={data.tasks.today > 0 ? "moss" : "neutral"}>{t("tasks.today")}</Chip>
             </span>
           </div>
           <div className="grid gap-3">

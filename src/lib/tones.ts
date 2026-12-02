@@ -1,21 +1,22 @@
 import type { TaskType } from "@/lib/crm-constants";
 
 /**
- * Extra colors (SPEC §10) next to the brand gradient: Lemon, Azure, Orange and Electric (stage order).
+ * Extra colors (SPEC §10) next to the brand gradient: Lemon, Azure, Moss and Scarlet (stage order).
  * Flat colors are for text and small icons; gradients are for fills, lines and chip borders.
  * Class strings are written out in full so Tailwind can find them.
  */
-export type Tone = "azure" | "lemon" | "electric" | "orange" | "brand";
+export type Tone = "azure" | "lemon" | "scarlet" | "moss" | "brand";
 
 /** Tones for things that only need to differ from each other (tags, people). */
-const ROTATION: readonly Tone[] = ["azure", "lemon", "electric"];
+// Scarlet is left out on purpose: next to the red "overdue" status it would read as an error.
+const ROTATION: readonly Tone[] = ["azure", "lemon", "moss"];
 
 /** Text color of a tone. */
 export const TONE_TEXT: Record<Tone, string> = {
   azure: "text-tone-azure",
   lemon: "text-tone-lemon",
-  electric: "text-tone-electric",
-  orange: "text-tone-orange",
+  scarlet: "text-tone-scarlet",
+  moss: "text-tone-moss",
   brand: "text-primary",
 };
 
@@ -23,8 +24,8 @@ export const TONE_TEXT: Record<Tone, string> = {
 export const TONE_CHIP: Record<Tone, string> = {
   azure: "tone-chip-azure",
   lemon: "tone-chip-lemon",
-  electric: "tone-chip-electric",
-  orange: "tone-chip-orange",
+  scarlet: "tone-chip-scarlet",
+  moss: "tone-chip-moss",
   brand: "tone-chip-brand",
 };
 
@@ -32,8 +33,8 @@ export const TONE_CHIP: Record<Tone, string> = {
 export const TONE_FILL: Record<Tone, string> = {
   azure: "tone-fill-azure text-black",
   lemon: "tone-fill-lemon text-black",
-  electric: "tone-fill-electric text-white",
-  orange: "tone-fill-orange text-black",
+  scarlet: "tone-fill-scarlet text-black",
+  moss: "tone-fill-moss text-black",
   brand: "brand-fill text-black",
 };
 
@@ -41,8 +42,8 @@ export const TONE_FILL: Record<Tone, string> = {
 export const TONE_COLUMN: Record<Tone, string> = {
   azure: "linear-gradient(180deg, #2f6bff, #00c9ff)",
   lemon: "linear-gradient(180deg, #fff27a, #c8ff4d)",
-  electric: "linear-gradient(180deg, #5b7bff, #1f2fd0)",
-  orange: "linear-gradient(180deg, #ffb36b, #ff7a2f)",
+  scarlet: "linear-gradient(180deg, #ff6a5c, #f0261b)",
+  moss: "linear-gradient(180deg, #68b014, #3a730a)",
   brand: "linear-gradient(180deg, #92fe9d, #00c9ff)",
 };
 
@@ -55,9 +56,9 @@ export function toneOf(text: string): Tone {
 
 /**
  * The order of the tones in any sequence (pipeline stages, steps, chapters): warm and cool
- * alternate so neighbours never look alike — Lemon, Azure, Orange, Electric, then the brand.
+ * alternate so neighbours never look alike — Lemon, Azure, Moss, Scarlet, then the brand.
  */
-export const TONE_ORDER: readonly Tone[] = ["lemon", "azure", "orange", "electric", "brand"];
+export const TONE_ORDER: readonly Tone[] = ["lemon", "azure", "moss", "scarlet", "brand"];
 
 /** Tone of the n-th item in a sequence (wraps after the brand). */
 export function toneAt(index: number): Tone {
@@ -68,6 +69,6 @@ export function toneAt(index: number): Tone {
 export const TASK_TONE: Record<TaskType, Tone> = {
   call: "lemon",
   meeting: "azure",
-  email: "electric",
-  todo: "orange",
+  email: "scarlet",
+  todo: "moss",
 };

@@ -23,15 +23,15 @@ type Step = { title: string; text: string };
 const CHAPTERS: ReadonlyArray<{ shot: ScreenshotName; tone: Tone }> = [
   { shot: "deal-content", tone: "lemon" },
   { shot: "contacts-content", tone: "azure" },
-  { shot: "tasks-content", tone: "orange" },
-  { shot: "members-content", tone: "electric" },
+  { shot: "tasks-content", tone: "moss" },
+  { shot: "members-content", tone: "scarlet" },
   { shot: "dashboard-content", tone: "brand" },
 ];
 
 /** A pull quote follows these chapters (0-based). */
 const QUOTE_AFTER = [0, 2, 4];
 
-const STEP_TONES: Tone[] = ["lemon", "azure", "orange"];
+const STEP_TONES: Tone[] = ["lemon", "azure", "moss"];
 
 export async function generateMetadata({ params }: PageProps<"/[locale]">): Promise<Metadata> {
   const locale = toLocale((await params).locale);

@@ -2,7 +2,7 @@
   <defs>
     <linearGradient id="l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff27a"/><stop offset="1" stop-color="#c8ff4d"/></linearGradient>
     <linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6bff"/><stop offset="1" stop-color="#00c9ff"/></linearGradient>
-    <linearGradient id="o" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb36b"/><stop offset="1" stop-color="#ff7a2f"/></linearGradient>
+    <linearGradient id="o" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#68b014"/><stop offset="1" stop-color="#3a730a"/></linearGradient>
     <linearGradient id="b" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#92fe9d"/><stop offset="1" stop-color="#00c9ff"/></linearGradient>
   </defs>
   <rect width="48" height="48" rx="11" fill="#0b0c0d"/>

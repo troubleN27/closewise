@@ -21,7 +21,7 @@ type KnownAction = (typeof KNOWN_ACTIONS)[number];
 /** Timeline dot per kind of event; anything else keeps the brand gradient. */
 const DOT: Partial<Record<KnownAction, string>> = {
   stage_changed: "bg-tone-azure shadow-[0_0_0_3px_var(--background),0_0_12px_rgb(61_139_255/60%)]",
-  note_added: "bg-tone-electric shadow-[0_0_0_3px_var(--background),0_0_12px_rgb(84_112_255/55%)]",
+  note_added: "bg-tone-moss shadow-[0_0_0_3px_var(--background),0_0_12px_rgb(93_163_15/55%)]",
   task_completed: "bg-tone-lemon shadow-[0_0_0_3px_var(--background),0_0_12px_rgb(242_255_92/45%)]",
   won: "bg-success shadow-[0_0_0_3px_var(--background),0_0_12px_rgb(111_240_160/50%)]",
   lost: "bg-destructive shadow-[0_0_0_3px_var(--background),0_0_12px_rgb(255_90_95/50%)]",

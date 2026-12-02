@@ -60,8 +60,8 @@ export function AnimatedMark({ className }: { className?: string }) {
           <stop offset="1" stopColor="#00c9ff" />
         </linearGradient>
         <linearGradient id={`${id}-o`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#ffb36b" />
-          <stop offset="1" stopColor="#ff7a2f" />
+          <stop offset="0" stopColor="#68b014" />
+          <stop offset="1" stopColor="#3a730a" />
         </linearGradient>
         <linearGradient id={`${id}-b`} x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" stopColor="#92fe9d" />

@@ -7,12 +7,12 @@ export const contentType = "image/png";
 /** Stage columns of the stylised chart; the tallest is lit like on the dashboard. */
 const COLUMNS = [0.36, 0.52, 0.68, 0.84, 1];
 
-/** Stage tones: Lemon, Azure, Electric, the brand-lit leader, Orange (SPEC §10). */
+/** Stage tones in their order: Lemon, Azure, Moss, Scarlet, then the brand-lit leader (SPEC §10). */
 const COLUMN_FILLS = [
   "linear-gradient(180deg, #fff27a, #c8ff4d)",
   "linear-gradient(180deg, #2f6bff, #00c9ff)",
-  "linear-gradient(180deg, #ffb36b, #ff7a2f)",
-  "linear-gradient(180deg, #5b7bff, #1f2fd0)",
+  "linear-gradient(180deg, #68b014, #3a730a)",
+  "linear-gradient(180deg, #ff6a5c, #f0261b)",
   "linear-gradient(180deg, #92fe9d, #00c9ff)",
 ]
 
@@ -50,8 +50,8 @@ export default function OpengraphImage() {
                 <stop offset="1" stopColor="#00c9ff" />
               </linearGradient>
               <linearGradient id="e" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stopColor="#ffb36b" />
-                <stop offset="1" stopColor="#ff7a2f" />
+                <stop offset="0" stopColor="#68b014" />
+                <stop offset="1" stopColor="#3a730a" />
               </linearGradient>
               <linearGradient id="b" x1="0" y1="0" x2="1" y2="0">
                 <stop offset="0" stopColor="#92fe9d" />

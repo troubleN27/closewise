@@ -13,8 +13,8 @@ const badgeVariants = cva(
         warning: "border-warning/25 bg-warning/10 text-warning [a]:hover:bg-warning/20",
         azure: "tone-chip-azure",
         lemon: "tone-chip-lemon",
-        electric: "tone-chip-electric",
-        orange: "tone-chip-orange",
+        scarlet: "tone-chip-scarlet",
+        moss: "tone-chip-moss",
         brand: "brand-fill border-transparent font-semibold text-black",
         secondary:
           "border-white/[0.06] bg-white/[0.06] text-foreground/85 [a]:hover:bg-white/10",
