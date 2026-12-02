@@ -23,7 +23,7 @@ const DOT: Partial<Record<KnownAction, string>> = {
   stage_changed: "bg-tone-blue shadow-[0_0_0_3px_var(--background),0_0_12px_rgb(10_132_255/60%)]",
   note_added: "bg-tone-purple shadow-[0_0_0_3px_var(--background),0_0_12px_rgb(191_90_242/55%)]",
   task_completed: "bg-tone-yellow shadow-[0_0_0_3px_var(--background),0_0_12px_rgb(255_214_10/45%)]",
-  won: "bg-success shadow-[0_0_0_3px_var(--background),0_0_12px_rgb(111_240_160/50%)]",
+  won: "bg-success shadow-[0_0_0_3px_var(--background),0_0_12px_rgb(146_254_157/50%)]",
   lost: "bg-destructive shadow-[0_0_0_3px_var(--background),0_0_12px_rgb(255_59_48/50%)]",
 };
 

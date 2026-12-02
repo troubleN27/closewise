@@ -16,7 +16,7 @@ export function EmptyState({
   return (
     <div className="flex flex-1 items-center justify-center p-6 py-16">
       <div className="flex max-w-sm flex-col items-center text-center">
-        <span className="relative flex size-16 items-center justify-center rounded-2xl bg-surface-2 text-[#7ff3c9] shadow-[0_0_48px_-12px_rgb(0_201_255/60%)] ring-1 ring-white/10">
+        <span className="relative flex size-16 items-center justify-center rounded-2xl bg-surface-2 text-primary shadow-[0_0_48px_-12px_rgb(0_201_255/60%)] ring-1 ring-white/10">
           <span aria-hidden className="brand-fill absolute inset-x-4 -top-px h-px opacity-80" />
           <Icon className="size-7" aria-hidden />
         </span>

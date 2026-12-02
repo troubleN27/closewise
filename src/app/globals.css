@@ -78,8 +78,8 @@
   --tone-blue: #0a84ff;
   --tone-red: #ff3b30;
   --tone-purple: #bf5af2;
-  --success: #6ff0a0;
-  --warning: #f5b54a;
+  --success: #92fe9d;
+  --warning: #ffd60a;
   --background: #000000;
   --foreground: #ffffff;
   --surface: #0b0c0d;
@@ -101,7 +101,7 @@
   --border: rgb(255 255 255 / 8%);
   --input: rgb(255 255 255 / 11%);
   --ring: #00c9ff;
-  --chart-1: #2ee6c8;
+  --chart-1: #00c9ff;
   --chart-2: #0a84ff;
   --chart-3: #ffd60a;
   --chart-4: #bf5af2;

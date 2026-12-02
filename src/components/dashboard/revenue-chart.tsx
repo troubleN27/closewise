@@ -30,8 +30,8 @@ export function RevenueChart({ months, currency }: Props) {
             <stop offset="100%" stopColor="#00c9ff" />
           </linearGradient>
           <linearGradient id="revenue-fill" x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0%" stopColor="#2ee6c8" stopOpacity={0.28} />
-            <stop offset="100%" stopColor="#2ee6c8" stopOpacity={0} />
+            <stop offset="0%" stopColor="#00c9ff" stopOpacity={0.28} />
+            <stop offset="100%" stopColor="#00c9ff" stopOpacity={0} />
           </linearGradient>
           <filter id="revenue-glow" x="-10%" y="-30%" width="120%" height="160%">
             <feGaussianBlur stdDeviation="4" result="blur" />

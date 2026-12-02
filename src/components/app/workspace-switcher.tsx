@@ -23,7 +23,7 @@ function WorkspaceAvatar({ workspace }: { workspace: SwitcherWorkspace }) {
   return (
     <span
       aria-hidden
-      className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-[linear-gradient(140deg,#1b3b37,#0f2a33)] text-sm font-bold text-[#9ff7d8] ring-1 ring-white/10"
+      className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/15 text-sm font-bold text-primary ring-1 ring-white/10"
     >
       {workspace.name.trim().charAt(0).toUpperCase() || "C"}
     </span>

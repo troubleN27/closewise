@@ -34,7 +34,7 @@ export function ErrorState({
       }
     >
       <div aria-hidden className="glow-top pointer-events-none absolute inset-x-0 top-0 -z-10 h-[26rem]" />
-      <span className="flex size-16 items-center justify-center rounded-2xl bg-surface-2 shadow-[0_0_48px_-12px_rgb(245_181_74/55%)] ring-1 ring-white/10">
+      <span className="flex size-16 items-center justify-center rounded-2xl bg-surface-2 shadow-[0_0_48px_-12px_rgb(255_214_10/50%)] ring-1 ring-white/10">
         <TriangleAlertIcon className="size-7 text-warning" aria-hidden />
       </span>
       <h1 className="mt-2 text-2xl font-bold tracking-[-0.02em]">{t("title")}</h1>
