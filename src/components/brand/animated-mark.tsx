@@ -67,7 +67,7 @@ export function AnimatedMark({ className }: { className?: string }) {
           <stop offset="0" stopColor="#92fe9d" />
           <stop offset="1" stopColor="#00c9ff" />
         </linearGradient>
-        <filter id={`${id}-glow`} x="-40%" y="-40%" width="180%" height="180%">
+        <filter id={`${id}-glow`} filterUnits="userSpaceOnUse" x="-10" y="-10" width="70" height="66">
           <feGaussianBlur stdDeviation="1.6" result="blur" />
           <feMerge>
             <feMergeNode in="blur" />
