@@ -13,6 +13,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
+import { DatePicker } from "@/components/ui/date-picker";
 import { PAGE_SIZE } from "@/lib/crm-constants";
 import type { ColumnsApi } from "@/components/crm/data-table";
 
@@ -152,7 +153,7 @@ export function ListPagination({
   );
 }
 
-/** Date range filter on creation date (native date inputs: keyboard and mobile friendly). */
+/** Date range filter on creation date (themed date pickers). */
 export function CreatedRange({
   from,
   to,
@@ -165,24 +166,22 @@ export function CreatedRange({
   const t = useTranslations("app.table");
   return (
     <div className="flex items-center gap-1.5">
-      <Input
-        type="date"
+      <DatePicker
         value={from ?? ""}
         max={to}
-        onChange={(event) => onChange({ from: event.target.value || null, to: to ?? null })}
+        onChange={(value) => onChange({ from: value || null, to: to ?? null })}
+        placeholder={t("createdFrom")}
         aria-label={t("createdFrom")}
-        title={t("createdFrom")}
-        className="w-[9.5rem]"
+        className="w-[10.5rem]"
       />
       <span className="text-sm text-muted-foreground">{t("createdTo")}</span>
-      <Input
-        type="date"
+      <DatePicker
         value={to ?? ""}
         min={from}
-        onChange={(event) => onChange({ from: from ?? null, to: event.target.value || null })}
+        onChange={(value) => onChange({ from: from ?? null, to: value || null })}
+        placeholder={t("createdToLabel")}
         aria-label={t("createdToLabel")}
-        title={t("createdToLabel")}
-        className="w-[9.5rem]"
+        className="w-[10.5rem]"
       />
     </div>
   );

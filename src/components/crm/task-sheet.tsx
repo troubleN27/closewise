@@ -6,10 +6,11 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
+import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Spinner } from "@/components/ui/spinner";
+import { DateTimePicker } from "@/components/ui/date-picker";
 import { FormField } from "@/components/auth/form-field";
 import { CompanyPicker } from "@/components/crm/company-picker";
 import { ContactPicker } from "@/components/crm/contact-picker";
@@ -85,6 +86,7 @@ export function TaskSheet(props: Props) {
 function TaskForm({ slug, onOpenChange, task, members, currentUserId, defaults }: Props) {
   const t = useTranslations("app.tasks");
   const tFields = useTranslations("app.tasks.fields");
+  const tValidation = useTranslations("validation");
   const tTypes = useTranslations("app.tasks.types");
   const tPicker = useTranslations("app.picker");
   const tCommon = useTranslations("common");
@@ -136,7 +138,8 @@ function TaskForm({ slug, onOpenChange, task, members, currentUserId, defaults }
           <fieldset disabled={isSubmitting} className="contents">
             <FieldGroup>
               <FormField id="task-title" label={tFields("title")} autoComplete="off" error={errors.title} {...form.register("title")} />
-              <div className="grid gap-4 sm:grid-cols-2">
+              {/* One column: the due date picker (date + time) needs the full width. */}
+              <div className="grid gap-4">
                 <Field>
                   <FieldLabel htmlFor="task-type">{tFields("type")}</FieldLabel>
                   <Controller
@@ -158,7 +161,17 @@ function TaskForm({ slug, onOpenChange, task, members, currentUserId, defaults }
                     )}
                   />
                 </Field>
-                <FormField id="task-due" type="datetime-local" label={tFields("dueAt")} error={errors.dueAt} {...form.register("dueAt")} />
+                <Field data-invalid={Boolean(errors.dueAt) || undefined}>
+                  <FieldLabel htmlFor="task-due">{tFields("dueAt")}</FieldLabel>
+                  <Controller
+                    control={form.control}
+                    name="dueAt"
+                    render={({ field }) => (
+                      <DateTimePicker id="task-due" value={field.value ?? ""} onChange={field.onChange} aria-invalid={Boolean(errors.dueAt) || undefined} />
+                    )}
+                  />
+                  {errors.dueAt?.message ? <FieldError>{tValidation(errors.dueAt.message as never)}</FieldError> : null}
+                </Field>
               </div>
               <Field>
                 <FieldLabel htmlFor="task-assignee">{tFields("assignee")}</FieldLabel>

@@ -20,7 +20,12 @@
     "signIn": "Sign in",
     "signOut": "Sign out",
     "startFree": "Start for free",
-    "openApp": "Open app"
+    "openApp": "Open app",
+    "datePicker": {
+      "placeholder": "Pick a date",
+      "clear": "Clear the date",
+      "time": "Time"
+    }
   },
   "marketing": {
     "nav": {

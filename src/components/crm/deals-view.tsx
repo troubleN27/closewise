@@ -8,6 +8,7 @@ import { cn } from "cn";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { DatePicker } from "@/components/ui/date-picker";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { BulkActions } from "@/components/crm/bulk-actions";
 import { DataTable, type SortState, type TableColumn } from "@/components/crm/data-table";
@@ -213,24 +214,22 @@ function ListFilters({
         />
       </div>
       <div className="flex items-center gap-1.5">
-        <Input
-          type="date"
+        <DatePicker
           value={filters.closeFrom ?? ""}
           max={filters.closeTo}
-          onChange={(event) => setQuery({ closeFrom: event.target.value || null })}
+          onChange={(value) => setQuery({ closeFrom: value || null })}
+          placeholder={t("closeFrom")}
           aria-label={t("closeFrom")}
-          title={t("closeFrom")}
-          className="w-[9.5rem]"
+          className="w-[10.5rem]"
         />
         <span className="text-sm text-muted-foreground">—</span>
-        <Input
-          type="date"
+        <DatePicker
           value={filters.closeTo ?? ""}
           min={filters.closeFrom}
-          onChange={(event) => setQuery({ closeTo: event.target.value || null })}
+          onChange={(value) => setQuery({ closeTo: value || null })}
+          placeholder={t("closeTo")}
           aria-label={t("closeTo")}
-          title={t("closeTo")}
-          className="w-[9.5rem]"
+          className="w-[10.5rem]"
         />
       </div>
     </>

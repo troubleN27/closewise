@@ -19,7 +19,10 @@ import { getBillingState } from "@/server/billing";
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 
-/** Usage bars after the first one take the extra tones (gradients). */
+/** Diagonal hatching over an unlimited bar (the tone shows through the gaps). */
+const UNLIMITED_HATCH = "repeating-linear-gradient(135deg, rgb(0 0 0 / 55%) 0 5px, transparent 5px 10px)";
+
+/** Usage bars after the first one take the extra tones (flat; the first one is the brand). */
 const USAGE_FILL = { yellow: "tone-fill-yellow", blue: "tone-fill-blue", red: "tone-fill-red", purple: "tone-fill-purple", brand: "brand-fill" } as const;
 
 export async function generateMetadata({
@@ -133,7 +136,12 @@ export default async function BillingPage({
                   >
                     <div
                       className={cn("h-full origin-left animate-[cw-grow-x_0.9s_cubic-bezier(0.22,1,0.36,1)_both] rounded-full", over ? "bg-warning" : index === 0 ? "brand-fill" : USAGE_FILL[toneAt(index)])}
-                      style={{ width: `${finite ? Math.max(ratio * 100, used > 0 ? 4 : 0) : 100}%`, opacity: finite ? 1 : 0.25 }}
+                      style={
+                        finite
+                          ? { width: `${Math.max(ratio * 100, used > 0 ? 4 : 0)}%` }
+                          : // No limit: the full bar in the bright tone, hatched so it never reads as "full".
+                            { width: "100%", backgroundImage: UNLIMITED_HATCH }
+                      }
                     />
                   </div>
                 </li>

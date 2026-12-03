@@ -10,6 +10,7 @@ import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Spinner } from "@/components/ui/spinner";
+import { DatePicker } from "@/components/ui/date-picker";
 import { FormField } from "@/components/auth/form-field";
 import { CompanyPicker, type CompanyOption } from "@/components/crm/company-picker";
 import { ContactPicker, type ContactOption } from "@/components/crm/contact-picker";
@@ -313,13 +314,24 @@ function DealForm(props: Props) {
                     )}
                   />
                 </Field>
-                <FormField
-                  id="deal-close-date"
-                  type="date"
-                  label={tFields("expectedCloseDate")}
-                  error={errors.expectedCloseDate}
-                  {...form.register("expectedCloseDate")}
-                />
+                <Field data-invalid={Boolean(errors.expectedCloseDate) || undefined}>
+                  <FieldLabel htmlFor="deal-close-date">{tFields("expectedCloseDate")}</FieldLabel>
+                  <Controller
+                    control={form.control}
+                    name="expectedCloseDate"
+                    render={({ field }) => (
+                      <DatePicker
+                        id="deal-close-date"
+                        value={field.value ?? ""}
+                        onChange={field.onChange}
+                        aria-invalid={Boolean(errors.expectedCloseDate) || undefined}
+                      />
+                    )}
+                  />
+                  {errors.expectedCloseDate?.message ? (
+                    <FieldError>{tValidation(errors.expectedCloseDate.message as never)}</FieldError>
+                  ) : null}
+                </Field>
               </div>
               <Field>
                 <FieldLabel htmlFor="deal-source">{tFields("source")}</FieldLabel>

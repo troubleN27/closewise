@@ -20,7 +20,12 @@
     "signIn": "Войти",
     "signOut": "Выйти",
     "startFree": "Начать бесплатно",
-    "openApp": "Открыть приложение"
+    "openApp": "Открыть приложение",
+    "datePicker": {
+      "placeholder": "Выберите дату",
+      "clear": "Очистить дату",
+      "time": "Время"
+    }
   },
   "marketing": {
     "nav": {
