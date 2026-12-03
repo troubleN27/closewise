@@ -8,6 +8,8 @@ const nextConfig: NextConfig = {
   distDir: process.env.NEXT_DIST_DIR || ".next",
   // Site screenshots are large stills with fine text: modern formats, and 100 allowed for them.
   images: { formats: ["image/avif", "image/webp"], qualities: [75, 100] },
+  // Emails attach the logo PNG from disk (src/emails/logo.ts): keep it in every server bundle.
+  outputFileTracingIncludes: { "/**": ["./public/brand/logo-mark.png"] },
   turbopack: {
     rules: {
       "*.css": {

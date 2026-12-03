@@ -585,7 +585,10 @@
           "new": "New password",
           "confirm": "Repeat new password",
           "submit": "Change password",
-          "changed": "Password changed"
+          "changed": "Password changed",
+          "none": "Your account has no password yet. We'll email you a link to set one.",
+          "set": "Set a password",
+          "setSent": "We sent a link to {email}"
         },
         "delete": {
           "title": "Delete account",
@@ -1097,7 +1100,7 @@
         "perYear": "${price} per year"
       },
       "pro": {
-        "title": "Closewise Pro",
+        "title": "Closewise",
         "members": "Up to 10 members",
         "unlimited": "Unlimited contacts, pipelines and open deals",
         "csv": "CSV import of contacts and companies",

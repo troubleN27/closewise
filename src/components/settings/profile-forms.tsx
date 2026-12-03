@@ -137,7 +137,51 @@ export function ProfileForm({ user }: { user: ProfileUser }) {
   );
 }
 
-export function PasswordForm() {
+/**
+ * Password change. An account without a password (e.g. one created with Google sign-in, which
+ * was removed) gets a link by email to set one instead — Better Auth creates the password then.
+ */
+export function PasswordForm({ hasPassword, email }: { hasPassword: boolean; email: string }) {
+  if (!hasPassword) return <SetPasswordCard email={email} />;
+  return <ChangePasswordCard />;
+}
+
+function SetPasswordCard({ email }: { email: string }) {
+  const t = useTranslations("app.settings.profile.password");
+  const locale = useLocale();
+  const errorMessage = useAuthErrorMessage();
+  const [pending, setPending] = useState(false);
+
+  async function sendLink() {
+    setPending(true);
+    const { error } = await authClient.requestPasswordReset({ email, redirectTo: `/${locale}/reset-password` });
+    setPending(false);
+    if (error) {
+      toast.error(errorMessage(error));
+      return;
+    }
+    toast.success(t("setSent", { email }));
+  }
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>
+          <h2>{t("title")}</h2>
+        </CardTitle>
+        <CardDescription>{t("none")}</CardDescription>
+      </CardHeader>
+      <CardFooter>
+        <Button type="button" variant="outline" onClick={sendLink} disabled={pending}>
+          {pending ? <Spinner /> : null}
+          {t("set")}
+        </Button>
+      </CardFooter>
+    </Card>
+  );
+}
+
+function ChangePasswordCard() {
   const t = useTranslations("app.settings.profile.password");
   const errorMessage = useAuthErrorMessage();
   const form = useForm<ChangePasswordInput>({
@@ -208,7 +252,7 @@ export function PasswordForm() {
   );
 }
 
-export function DeleteAccountCard({ sharedOwned }: { sharedOwned: string[] }) {
+export function DeleteAccountCard({ hasPassword, sharedOwned }: { hasPassword: boolean; sharedOwned: string[] }) {
   const t = useTranslations("app.settings.profile.delete");
   const tCommon = useTranslations("common");
   const locale = useLocale();
@@ -221,7 +265,8 @@ export function DeleteAccountCard({ sharedOwned }: { sharedOwned: string[] }) {
   async function onDelete(event: React.FormEvent) {
     event.preventDefault();
     setPending(true);
-    const { error } = await authClient.deleteUser({ password });
+    // Without a password Better Auth asks for a fresh session instead.
+    const { error } = await authClient.deleteUser(hasPassword ? { password } : {});
     if (error) {
       setPending(false);
       toast.error(errorMessage(error));
@@ -254,21 +299,23 @@ export function DeleteAccountCard({ sharedOwned }: { sharedOwned: string[] }) {
                   {t("text")} {t("dialogText")}
                 </AlertDialogDescription>
               </AlertDialogHeader>
-              <Field>
-                <FieldLabel htmlFor="delete-password">{t("password")}</FieldLabel>
-                <Input
-                  id="delete-password"
-                  type="password"
-                  autoComplete="current-password"
-                  value={password}
-                  onChange={(event) => setPassword(event.target.value)}
-                />
-              </Field>
+              {hasPassword ? (
+                <Field>
+                  <FieldLabel htmlFor="delete-password">{t("password")}</FieldLabel>
+                  <Input
+                    id="delete-password"
+                    type="password"
+                    autoComplete="current-password"
+                    value={password}
+                    onChange={(event) => setPassword(event.target.value)}
+                  />
+                </Field>
+              ) : null}
               <AlertDialogFooter>
                 <AlertDialogCancel type="button" disabled={pending}>
                   {tCommon("cancel")}
                 </AlertDialogCancel>
-                <Button type="submit" variant="destructive" disabled={pending || !password}>
+                <Button type="submit" variant="destructive" disabled={pending || (hasPassword && !password)}>
                   {pending ? <Spinner /> : null}
                   {t("confirm")}
                 </Button>

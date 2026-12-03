@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
@@ -34,6 +34,7 @@ export function SettingsTabs({
   );
   const activeIndex = tabs.findIndex((tab) => pathname === `${base}${tab.path}`);
 
+  const list = useRef<HTMLDivElement>(null);
   const links = useRef<(HTMLAnchorElement | null)[]>([]);
   const [thumb, setThumb] = useState<{ left: number; width: number } | null>(null);
 
@@ -47,10 +48,22 @@ export function SettingsTabs({
     link.scrollIntoView?.({ block: "nearest", inline: "nearest" });
   }, [activeIndex, tabs.length]);
 
+  // Re-measure when the tabs change size (web font loaded, zoom, window width).
+  useEffect(() => {
+    const node = list.current;
+    if (!node || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(() => {
+      const link = links.current[activeIndex];
+      if (link) setThumb({ left: link.offsetLeft, width: link.offsetWidth });
+    });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [activeIndex]);
+
   return (
     <nav aria-label={t("label")} className="px-4 pt-5 sm:px-6 md:px-7">
       <div className="w-fit max-w-full overflow-x-auto rounded-full bg-surface-2 ring-1 ring-white/[0.07] [scrollbar-width:none]">
-        <div className="relative flex w-max gap-0.5 p-1">
+        <div ref={list} className="relative flex w-max gap-0.5 p-1">
           {thumb ? (
             <span
               aria-hidden

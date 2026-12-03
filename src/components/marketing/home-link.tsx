@@ -29,8 +29,13 @@ export function HomeLink({ children, className, label }: { children: React.React
  */
 export function ScrollTopOnLoad() {
   useEffect(() => {
-    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    if (!("scrollRestoration" in history)) return;
+    history.scrollRestoration = "manual";
     if (!window.location.hash) window.scrollTo(0, 0);
+    // Only for the site pages: the app keeps the browser's Back/Forward scroll restoration.
+    return () => {
+      history.scrollRestoration = "auto";
+    };
   }, []);
   return null;
 }

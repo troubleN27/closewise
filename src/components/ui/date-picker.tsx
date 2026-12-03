@@ -80,7 +80,8 @@ export function DatePicker({ id, value, onChange, min, max, placeholder, disable
             defaultMonth={selected ?? to ?? from}
             disabled={[...(from ? [{ before: from }] : []), ...(to ? [{ after: to }] : [])]}
             onSelect={(date) => {
-              onChange(date ? toValue(date) : "");
+              // A click on the chosen day would unselect it; keep it (the cross clears the field).
+              if (date) onChange(toValue(date));
               setOpen(false);
             }}
             autoFocus

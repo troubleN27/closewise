@@ -43,7 +43,7 @@ export default async function BillingPage({
   const ctx = await requireWorkspacePage(locale, slug);
   if (!can(ctx.role, "billing.manage")) notFound();
 
-  const t = await getTranslations("app.billing");
+  const [t, tApp] = await Promise.all([getTranslations("app.billing"), getTranslations("app")]);
   const [billing, usage, cookieStore, query] = await Promise.all([
     getBillingState(ctx.organizationId),
     getUsage(ctx.organizationId),
@@ -84,9 +84,9 @@ export default async function BillingPage({
         <CardContent className="grid gap-4">
           <div className="flex flex-wrap items-center gap-2">
             {isPro ? (
-              <span className="brand-fill rounded-lg px-2.5 py-0.5 text-2xl font-bold text-black">Pro</span>
+              <span className="brand-fill rounded-lg px-2.5 py-0.5 text-2xl font-bold text-black">{tApp("plan.pro")}</span>
             ) : (
-              <span className="text-2xl font-semibold">Free</span>
+              <span className="text-2xl font-semibold">{tApp("plan.free")}</span>
             )}
             <Badge variant={billing.status === "past_due" ? "destructive" : "secondary"}>{statusLabel}</Badge>
             {live && billing.interval ? (
@@ -155,7 +155,7 @@ export default async function BillingPage({
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              Closewise <Badge variant="brand">Pro</Badge>
+              {t("pro.title")} <Badge variant="brand">{tApp("plan.pro")}</Badge>
             </CardTitle>
           </CardHeader>
           <CardContent>

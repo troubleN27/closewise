@@ -26,8 +26,8 @@ export default async function ProfilePage({ params }: PageProps<"/[locale]/app/[
       <ProfileForm
         user={{ name: session.user.name, email: session.user.email, image: session.user.image ?? null }}
       />
-      <PasswordForm />
-      <DeleteAccountCard sharedOwned={security.sharedOwned} />
+      <PasswordForm hasPassword={security.hasPassword} email={session.user.email} />
+      <DeleteAccountCard hasPassword={security.hasPassword} sharedOwned={security.sharedOwned} />
     </>
   );
 }

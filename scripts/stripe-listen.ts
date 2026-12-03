@@ -46,4 +46,5 @@ const child = spawn(
   ["listen", "--events", STRIPE_WEBHOOK_EVENTS.join(","), "--forward-to", `localhost:${port}/api/stripe/webhook`],
   { env, stdio: "inherit" },
 );
-child.on("exit", (code) => process.exit(code ?? 0));
+// Killed by a signal (no exit code) counts as a failure.
+child.on("exit", (code) => process.exit(code ?? 1));

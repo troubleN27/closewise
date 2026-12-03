@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
 type Option<T extends string> = { value: T; label: string };
@@ -31,6 +31,18 @@ export function Segmented<T extends string>({ value, options, onChange, disabled
     setThumb({ left: button.offsetLeft, width: button.offsetWidth });
     button.scrollIntoView?.({ block: "nearest", inline: "nearest" });
   }, [index, options]);
+
+  // Re-measure when the options change size (web font loaded, zoom, window width).
+  useEffect(() => {
+    const node = list.current;
+    if (!node || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(() => {
+      const button = buttons.current[index];
+      if (button) setThumb({ left: button.offsetLeft, width: button.offsetWidth });
+    });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [index]);
 
   function select(next: number) {
     const target = (next + options.length) % options.length;
