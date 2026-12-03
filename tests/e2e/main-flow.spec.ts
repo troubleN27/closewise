@@ -70,6 +70,29 @@ test("new customer: samples, deals, team and Pro", async ({ page }) => {
     await expect(stageColumn(page, "Новая заявка").getByText(title)).toHaveCount(0);
   });
 
+  await test.step("a slow mouse drag along a column border does not loop", async () => {
+    // Regression: a card held on the border jumped between two columns forever
+    // ("Maximum update depth exceeded"). The drag is cancelled with Escape, nothing is saved.
+    const card = await stageColumn(page, "Новая заявка").locator("article").first().boundingBox();
+    const from = await stageColumn(page, "Новая заявка").boundingBox();
+    const to = await stageColumn(page, "Квалификация").boundingBox();
+    if (!card || !from || !to) throw new Error("The board is not on screen");
+    await page.mouse.move(card.x + card.width / 2, card.y + card.height - 10);
+    await page.mouse.down();
+    await page.mouse.move(card.x + card.width / 2 + 10, card.y + card.height, { steps: 3 });
+    const border = (from.x + from.width + to.x) / 2;
+    // Back and forth over the border a few times, slowly — the way a hesitating hand drags.
+    for (let pass = 0; pass < 3; pass++) {
+      for (let dx = -160; dx <= 160; dx += 8) {
+        await page.mouse.move(border + (pass % 2 ? -dx : dx), card.y + 40);
+        await page.waitForTimeout(16);
+      }
+    }
+    await page.keyboard.press("Escape");
+    await page.mouse.up();
+    expect(consoleErrors).toEqual([]);
+  });
+
   await test.step("invite a colleague", async () => {
     await page.goto(`/ru/app/${slug}/settings/members`);
     await page.getByRole("button", { name: "Пригласить", exact: true }).click();

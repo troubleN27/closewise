@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import {
   closestCorners,
   DndContext,
+  getFirstCollision,
   DragOverlay,
   KeyboardSensor,
   MouseSensor,
@@ -12,6 +13,7 @@ import {
   useSensor,
   useSensors,
   type Announcements,
+  type CollisionDetection,
   type DragEndEvent,
   type DragOverEvent,
   type DragStartEvent,
@@ -76,6 +78,25 @@ export function KanbanBoard({ slug, currency, stages, deals }: Props) {
     columnsRef.current = columns;
   }, [columns]);
 
+  // A card moved to another column changes the layout, which can put the pointer "over" the
+  // old column again and move it back — forever (React stops it with "Maximum update depth
+  // exceeded"). Right after such a move the last target is kept until the next frame
+  // (the approach of dnd-kit's MultipleContainers example).
+  const lastOverId = useRef<UniqueIdentifier | null>(null);
+  const movedAcross = useRef(false);
+  const collisionDetection: CollisionDetection = useCallback((args) => {
+    if (movedAcross.current && lastOverId.current != null) return [{ id: lastOverId.current }];
+    const collisions = closestCorners(args);
+    lastOverId.current = getFirstCollision(collisions, "id");
+    return collisions;
+  }, []);
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      movedAcross.current = false;
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [columns]);
+
   // A stable id keeps dnd-kit's accessibility ids equal on the server and the client.
   const dndId = useId();
   const sensors = useSensors(
@@ -126,6 +147,7 @@ export function KanbanBoard({ slug, currency, stages, deals }: Props) {
       const below = translated ? translated.top > over.rect.top + over.rect.height / 2 : false;
       index = overIndex >= 0 ? overIndex + (below ? 1 : 0) : target.length;
     }
+    movedAcross.current = true;
     setColumns({
       ...current,
       [from]: current[from].filter((d) => d.id !== deal.id),
@@ -208,7 +230,7 @@ export function KanbanBoard({ slug, currency, stages, deals }: Props) {
     <DndContext
       id={dndId}
       sensors={sensors}
-      collisionDetection={closestCorners}
+      collisionDetection={collisionDetection}
       onDragStart={onDragStart}
       onDragOver={onDragOver}
       onDragEnd={onDragEnd}
