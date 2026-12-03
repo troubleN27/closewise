@@ -1,4 +1,3 @@
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { expect, test, type Page } from "@playwright/test";
 import { cleanupAccount, markWorkspacePro, newAccount, signUp } from "./helpers";
@@ -10,20 +9,6 @@ import { cleanupAccount, markWorkspacePro, newAccount, signUp } from "./helpers"
  * sidebar, cut just below its content (for large, readable crops).
  */
 const OUT_DIR = path.resolve("public/screenshots");
-/** Pixel sizes of the screenshots, read by the site's `<Screenshot>` (crops have varying heights). */
-const MANIFEST = path.resolve("src/lib/screenshots.json");
-
-function writeManifest() {
-  const sizes: Record<string, { width: number; height: number }> = {};
-  for (const file of readdirSync(OUT_DIR).filter((name) => name.endsWith(".png")).sort()) {
-    const png = readFileSync(path.join(OUT_DIR, file));
-    // PNG header: width and height are big-endian at bytes 16 and 20.
-    sizes[file.replace(/\.png$/, "")] = { width: png.readUInt32BE(16), height: png.readUInt32BE(20) };
-  }
-  writeFileSync(MANIFEST, `${JSON.stringify(sizes, null, 2)}
-`);
-}
-
 const LOCALES = {
   ru: {
     owner: "Ольга Ветрова",
@@ -116,7 +101,6 @@ for (const locale of Object.keys(LOCALES) as Locale[]) {
         });
         if (clip) await page.screenshot({ path: path.join(OUT_DIR, `${locale}-${shot.name}-content.png`), clip });
       }
-      writeManifest();
     });
   });
 }
