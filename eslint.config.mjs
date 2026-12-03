@@ -17,6 +17,8 @@ const eslintConfig = defineConfig([
     ".e2e/**",
     "test-results/**",
     "playwright-report/**",
+    // Local video presentation (own Remotion project, not part of the app).
+    "presentation/**",
   ]),
 ]);
 
