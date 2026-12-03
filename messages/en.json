@@ -1192,7 +1192,7 @@
   "emails": {
     "common": {
       "fallback": "If the button doesn't work, paste this link into your browser:",
-      "footer": "Closewise — CRM for small teams. This is an automated email, no need to reply."
+      "footer": "This is an automated email, no need to reply."
     },
     "verify": {
       "subject": "Verify your email for Closewise",
@@ -1241,8 +1241,7 @@
       "body": "We couldn't charge the Closewise Pro subscription of {workspace}. Stripe will retry automatically.",
       "note": "Update your card within 7 days, or the workspace moves to Free. Your data is kept.",
       "button": "Update card"
-    },
-    "footer": "This is an automated email, no need to reply."
+    }
   },
   "invitation": {
     "metaTitle": "Workspace invitation",
