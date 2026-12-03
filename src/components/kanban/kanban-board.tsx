@@ -290,10 +290,8 @@ function KanbanColumn({
         isOver && "bg-primary/[0.04] ring-primary/40",
       )}
     >
-      {/* Stage progress: how far along the pipeline this stage is (its win probability). */}
-      <div aria-hidden className="h-0.5 bg-white/[0.05]">
-        <div className={cn("h-full", TONE_FILL[toneAt(index)])} style={{ width: `${Math.min(Math.max(stage.probability, 0), 100)}%` }} />
-      </div>
+      {/* The stage color as a full-width strip along the top of the column. */}
+      <div aria-hidden className={cn("h-0.5", TONE_FILL[toneAt(index)])} />
       <header className="grid gap-1 px-3.5 pt-3.5 pb-3">
         <div className="flex items-center justify-between gap-2">
           <h2 id={`stage-${stage.id}`} className="truncate text-sm font-bold tracking-[-0.01em]">
