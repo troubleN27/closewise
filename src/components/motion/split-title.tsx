@@ -43,7 +43,9 @@ export function SplitTitle({
   return (
     <Tag ref={root} data-reveal="" aria-label={text} className={cn(className)}>
       {words.map((word, index) => (
-        <span key={index} aria-hidden className="inline-block overflow-hidden pb-[0.08em] align-bottom">
+        // The clip box is widened sideways (padding + matching negative margin) so tight tracking
+        // never cuts the edge of the last letter; the layout stays the same.
+        <span key={index} aria-hidden className="-mx-[0.12em] inline-block overflow-hidden px-[0.12em] pb-[0.08em] align-bottom">
           <span data-word="" className="inline-block origin-bottom-left">
             {word}
           </span>

@@ -34,9 +34,15 @@ export default async function VerifyEmailPage({ params, searchParams }: PageProp
 
   const address = typeof email === "string" ? email : null;
   return (
-    <AuthCard title={t("title")}>
+    <AuthCard
+      title={t("title")}
+      icon={
+        <span aria-hidden className="tone-fill-blue grid size-11 shrink-0 place-items-center rounded-xl text-black">
+          <MailIcon className="size-5" strokeWidth={2.4} />
+        </span>
+      }
+    >
       <div className="grid gap-4 text-sm" role="status">
-        <MailIcon className="size-8 text-primary drop-shadow-[0_0_14px_rgb(0_201_255/60%)]" aria-hidden />
         <p>{address ? t("text", { email: address }) : t("textNoEmail")}</p>
         <p className="text-muted-foreground">{t("spam")}</p>
         {address ? <ResendVerificationButton email={address} /> : null}

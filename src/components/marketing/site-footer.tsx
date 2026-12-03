@@ -3,10 +3,9 @@ import { Link } from "@/i18n/navigation";
 import { Logo } from "@/components/brand/logo";
 
 export async function SiteFooter() {
-  const [t, tNav, tCommon, tTerms, tPrivacy] = await Promise.all([
+  const [t, tNav, tTerms, tPrivacy] = await Promise.all([
     getTranslations("marketing.footer"),
     getTranslations("marketing.nav"),
-    getTranslations("common"),
     getTranslations("legal.terms"),
     getTranslations("legal.privacy"),
   ]);
@@ -16,7 +15,6 @@ export async function SiteFooter() {
       links: [
         { href: "/#features", label: tNav("features") },
         { href: "/pricing", label: tNav("pricing") },
-        { href: "/sign-in", label: tCommon("signIn") },
       ],
     },
     {

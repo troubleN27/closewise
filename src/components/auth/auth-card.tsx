@@ -5,17 +5,21 @@ export function AuthCard({
   description,
   children,
   footer,
+  icon,
 }: {
   title: string;
   description?: string;
   children: React.ReactNode;
   footer?: React.ReactNode;
+  /** Shown to the right of the title (e.g. a mail icon on "Check your email"). */
+  icon?: React.ReactNode;
 }) {
   return (
     <Card className="gap-6 bg-surface/90 py-7 [--card-spacing:--spacing(7)] max-sm:[--card-spacing:--spacing(5)]">
       <CardHeader>
-        <CardTitle className="text-[1.75rem] leading-tight font-bold tracking-[-0.03em]">
+        <CardTitle className="flex items-center justify-between gap-4 text-[1.75rem] leading-tight font-bold tracking-[-0.03em]">
           <h1>{title}</h1>
+          {icon}
         </CardTitle>
         {description ? <CardDescription>{description}</CardDescription> : null}
       </CardHeader>

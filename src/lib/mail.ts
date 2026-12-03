@@ -4,6 +4,7 @@ import path from "node:path";
 import nodemailer, { type Transporter } from "nodemailer";
 import { render } from "@react-email/components";
 import type { ReactElement } from "react";
+import { LOGO_ATTACHMENT } from "@/emails/logo";
 
 type MailInput = {
   to: string;
@@ -68,5 +69,6 @@ export async function sendMail({ to, subject, template, actionUrl }: MailInput) 
     subject,
     html,
     text,
+    attachments: [LOGO_ATTACHMENT],
   });
 }

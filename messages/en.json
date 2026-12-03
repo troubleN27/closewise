@@ -1241,7 +1241,8 @@
       "body": "We couldn't charge the Closewise Pro subscription of {workspace}. Stripe will retry automatically.",
       "note": "Update your card within 7 days, or the workspace moves to Free. Your data is kept.",
       "button": "Update card"
-    }
+    },
+    "footer": "This is an automated email, no need to reply."
   },
   "invitation": {
     "metaTitle": "Workspace invitation",

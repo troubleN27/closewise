@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { CheckIcon, ChevronDownIcon, MinusIcon } from "lucide-react";
+import { CheckIcon, MinusIcon } from "lucide-react";
 import { toLocale } from "@/i18n/routing";
+import { FaqList } from "@/components/marketing/faq-list";
 import { PricingPlans } from "@/components/marketing/pricing-plans";
 import { Reveal } from "@/components/motion/reveal";
 import { SplitTitle } from "@/components/motion/split-title";
@@ -90,20 +91,7 @@ export default async function PricingPage({ params }: PageProps<"/[locale]/prici
 
       <section className="mt-24 grid gap-8 lg:grid-cols-[minmax(0,17rem)_minmax(0,1fr)] lg:gap-12">
         <h2 className="text-3xl font-bold tracking-[-0.03em] text-balance lg:sticky lg:top-28 lg:self-start">{t("faq.title")}</h2>
-        <div className="grid gap-2.5">
-          {(t.raw("faq.items") as Faq[]).map((item, index) => (
-            <details key={item.q} className="group rounded-2xl bg-surface px-5 ring-1 ring-white/[0.07] transition-colors open:bg-surface-2 open:ring-white/[0.14]">
-              <summary className="flex cursor-pointer list-none items-center gap-4 rounded-sm py-4 font-medium outline-none focus-visible:ring-3 focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden">
-                <span className={["text-tone-yellow", "text-tone-blue", "text-tone-red", "text-tone-purple"][index % 4] + " w-6 shrink-0 text-sm font-bold tabular-nums"}>
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <span className="flex-1">{item.q}</span>
-                <ChevronDownIcon aria-hidden className="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" />
-              </summary>
-              <p className="pb-5 pl-10 text-muted-foreground">{item.a}</p>
-            </details>
-          ))}
-        </div>
+        <FaqList items={t.raw("faq.items") as Faq[]} />
       </section>
     </div>
     </div>
