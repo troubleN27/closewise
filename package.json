@@ -15,6 +15,7 @@
     "db:migrate:test": "tsx scripts/migrate-test-db.ts",
     "db:studio": "drizzle-kit studio",
     "stripe:setup": "tsx scripts/stripe-setup.ts",
+    "stripe:listen": "tsx scripts/stripe-listen.ts",
     "auth:generate": "auth generate --config scripts/auth-cli.config.ts --output src/db/auth-schema.ts --yes",
     "test:e2e": "playwright test --project=e2e",
     "screenshots": "playwright test --project=screenshots"

@@ -6,17 +6,10 @@ import { member, organization, stripeEvents, subscriptions, user } from "@/db/sc
 import { sendPaymentFailedEmail, sendTrialEndingEmail, sendTrialStartedEmail } from "@/emails";
 import { toLocale } from "@/i18n/routing";
 import { syncSubscription, type SyncResult } from "@/lib/stripe";
+import { STRIPE_WEBHOOK_EVENTS } from "@/lib/stripe-events";
 
 /** Events handled by the webhook (SPEC §7.5); others are acknowledged and ignored. */
-export const HANDLED_EVENTS = [
-  "checkout.session.completed",
-  "customer.subscription.created",
-  "customer.subscription.updated",
-  "customer.subscription.deleted",
-  "invoice.paid",
-  "invoice.payment_failed",
-  "customer.subscription.trial_will_end",
-] as const;
+export const HANDLED_EVENTS = STRIPE_WEBHOOK_EVENTS;
 
 const appUrl = () => process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
 const idOf = (value: string | { id: string } | null | undefined) =>

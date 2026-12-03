@@ -83,14 +83,11 @@ npm run dev
    npm run stripe:setup -- --write
    ```
    Скрипт можно запускать повторно — он находит уже созданные продукт и цены. С `--write` ID цен записываются в `.env.local`, без флага — печатаются. Он же настраивает Customer Portal: смена периода оплаты, отмена в конце периода, смена карты, счета (изменить можно в **Settings → Billing → Customer portal**).
-3. Вебхуки локально — через Stripe CLI (`winget install Stripe.StripeCli`):
+3. Вебхуки локально — через Stripe CLI (`winget install Stripe.StripeCli`). Во втором терминале рядом с `npm run dev`:
    ```powershell
-   stripe login
+   npm run stripe:listen
    ```
-   ```powershell
-   stripe listen --events checkout.session.completed,customer.subscription.created,customer.subscription.updated,customer.subscription.deleted,invoice.paid,invoice.payment_failed,customer.subscription.trial_will_end --forward-to localhost:3000/api/stripe/webhook
-   ```
-   Команда выводит `whsec_…` — это `STRIPE_WEBHOOK_SECRET` для локальной разработки. Перезапустите `npm run dev`.
+   Команда берёт тестовый ключ из `.env.local` (`stripe login` не нужен) и пересылает нужные события на `localhost:3000/api/stripe/webhook` (другой порт — `npm run stripe:listen -- --port 3100`). Она выводит `whsec_…` — это `STRIPE_WEBHOOK_SECRET` для локальной разработки; если в `.env.local` записан другой, команда предупредит — замените значение и перезапустите `npm run dev`. **Без запущенной команды оплата в Stripe проходит, но Pro в приложении не включается** — вебхук некому принять.
 4. Проверка: **Настройки → Тариф и оплата → Перейти на Pro**, карта `4242 4242 4242 4242`, любая будущая дата и любой CVC. После оплаты страница показывает «Подписка активируется…», пока не придёт вебхук.
 
 Пробный период (14 дней) выдаётся пространству один раз. Статус подписки меняется только по вебхукам Stripe; повторная доставка события ничего не меняет (таблица `stripe_events`).
@@ -117,6 +114,7 @@ npm run dev
 | `npm run db:migrate:test` | Применить миграции к `TEST_DATABASE_URL` |
 | `npm run db:studio` | Drizzle Studio |
 | `npm run stripe:setup` | Продукт и цены Pro в Stripe, настройки Customer Portal (`-- --write` — записать ID цен в `.env.local`) |
+| `npm run stripe:listen` | Пересылка вебхуков Stripe на локальный сервер — нужна, чтобы тестовая оплата включала Pro (`-- --port 3100` — другой порт) |
 | `npm run auth:generate` | Перегенерировать таблицы Better Auth в `src/db/auth-schema.ts` |
 
 ## Тесты

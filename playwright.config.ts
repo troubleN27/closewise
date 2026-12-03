@@ -1,6 +1,7 @@
 import path from "node:path";
 import { config as loadEnv } from "dotenv";
 import { defineConfig, devices } from "@playwright/test";
+import { STRIPE_WEBHOOK_EVENTS } from "./src/lib/stripe-events";
 
 /**
  * End-to-end tests (SPEC §13, Stage 7). They start their own dev server on port 3100 against
@@ -14,15 +15,7 @@ const E2E_URL = `http://localhost:${E2E_PORT}`;
 const MAIL_DIR = path.resolve(".e2e/mail");
 
 /** Webhook events the app handles (SPEC §7.5). */
-const STRIPE_EVENTS = [
-  "checkout.session.completed",
-  "customer.subscription.created",
-  "customer.subscription.updated",
-  "customer.subscription.deleted",
-  "invoice.paid",
-  "invoice.payment_failed",
-  "customer.subscription.trial_will_end",
-].join(",");
+const STRIPE_EVENTS = STRIPE_WEBHOOK_EVENTS.join(",");
 
 const testDatabaseUrl = process.env.TEST_DATABASE_URL;
 if (!testDatabaseUrl) throw new Error("TEST_DATABASE_URL is required for end-to-end tests (.env.local)");

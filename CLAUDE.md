@@ -26,6 +26,7 @@ npm run db:migrate       # dev-ветка Neon (DATABASE_URL)
 npm run db:migrate:test  # test-ветка Neon (TEST_DATABASE_URL)
 npm run auth:generate    # таблицы Better Auth → src/db/auth-schema.ts
 npm run test:e2e         # Playwright: свой dev-сервер :3100 на ветке test + stripe listen
+npm run stripe:listen    # вебхуки Stripe → localhost:3000 (держать рядом с dev при проверке оплаты)
 npm run screenshots      # скриншоты для сайта → public/screenshots/
 ```
 
