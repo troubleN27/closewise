@@ -5,6 +5,7 @@
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { organization } from "better-auth/plugins/organization";
+import { anonymous } from "better-auth/plugins/anonymous";
 import {
   authDatabaseOptions,
   organizationSchemaOptions,
@@ -16,5 +17,5 @@ export const auth = betterAuth({
   database: drizzleAdapter({} as never, { provider: "pg" }),
   emailAndPassword: { enabled: true },
   rateLimit: { enabled: true, storage: rateLimitStorage },
-  plugins: [organization({ schema: organizationSchemaOptions })],
+  plugins: [organization({ schema: organizationSchemaOptions }), anonymous()],
 });

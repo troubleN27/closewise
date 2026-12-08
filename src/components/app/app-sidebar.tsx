@@ -42,7 +42,7 @@ const NAV: ReadonlyArray<{ key: NavKey; icon: LucideIcon }> = [
 ];
 
 type AppSidebarProps = {
-  workspace: SwitcherWorkspace & { plan: string };
+  workspace: SwitcherWorkspace & { plan: string; isGuest?: boolean };
   workspaces: SwitcherWorkspace[];
   user: { name: string; email: string; image: string | null };
 };

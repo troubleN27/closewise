@@ -1,5 +1,6 @@
 "use client";
 
+import { GuestLocked } from "@/components/app/guest-locked";
 import { DownloadIcon, FileUpIcon, UploadIcon } from "lucide-react";
 import Papa from "papaparse";
 import { useTranslations } from "next-intl";
@@ -38,7 +39,7 @@ import { BOM } from "@/lib/csv/export";
 import { importBatch } from "@/server/import-actions";
 
 /** Who may import: not at all (role), only after upgrading (Free), or now (Pro, admin+). */
-export type ImportMode = "none" | "upgrade" | "enabled";
+export type ImportMode = "none" | "guest" | "upgrade" | "enabled";
 
 const SKIP = "__skip__";
 
@@ -53,6 +54,16 @@ export function ImportButton({ slug, entity, mode }: { slug: string; entity: Imp
   const openUpgrade = useUpgrade();
   const [open, setOpen] = useState(false);
   if (mode === "none") return null;
+  if (mode === "guest") {
+    return (
+      <GuestLocked>
+        <Button variant="accent" disabled>
+          <UploadIcon aria-hidden />
+          <span className="hidden sm:inline">{t("button")}</span>
+        </Button>
+      </GuestLocked>
+    );
+  }
   return (
     <>
       <Button variant="accent" onClick={() => (mode === "upgrade" ? openUpgrade("csvImport") : setOpen(true))}>

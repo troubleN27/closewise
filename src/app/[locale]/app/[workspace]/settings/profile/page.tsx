@@ -20,14 +20,20 @@ export default async function ProfilePage({ params }: PageProps<"/[locale]/app/[
   const ctx = await requireWorkspacePage(locale, slug);
   const session = await requireSession(locale);
   const security = await getProfileSecurity(ctx.userId);
+  const guest = Boolean((session.user as { isAnonymous?: boolean | null }).isAnonymous);
 
   return (
     <>
       <ProfileForm
-        user={{ name: session.user.name, email: session.user.email, image: session.user.image ?? null }}
+        user={{
+          name: session.user.name,
+          // A guest has a placeholder address; show «Guest access» instead of it.
+          email: guest ? (await getTranslations("guest"))("account") : session.user.email,
+          image: session.user.image ?? null,
+        }}
       />
-      <PasswordForm hasPassword={security.hasPassword} email={session.user.email} />
-      <DeleteAccountCard hasPassword={security.hasPassword} sharedOwned={security.sharedOwned} />
+      <PasswordForm hasPassword={security.hasPassword} email={session.user.email} guest={guest} />
+      <DeleteAccountCard hasPassword={security.hasPassword} sharedOwned={security.sharedOwned} guest={guest} />
     </>
   );
 }

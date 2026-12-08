@@ -43,7 +43,8 @@ async function ensureCustomer(ctx: WorkspaceContext): Promise<string> {
   const customer = await getStripe().customers.create(
     {
       name: ctx.name,
-      email: session?.user.email,
+      // Guests have a placeholder address that must not reach Stripe.
+      email: ctx.isGuest ? undefined : session?.user.email,
       metadata: { organizationId: ctx.organizationId },
     },
     { idempotencyKey: `customer-${ctx.organizationId}` },

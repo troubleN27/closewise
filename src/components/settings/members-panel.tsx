@@ -30,6 +30,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Spinner } from "@/components/ui/spinner";
 import { useAuthErrorMessage } from "@/lib/auth-errors";
 import { initials } from "@/lib/initials";
+import { isGuestEmail } from "@/lib/guest";
 import { ASSIGNABLE_ROLES, canManageMember, type AssignableRole, type Role } from "@/lib/permissions";
 import { leaveWorkspace, removeMember, updateMemberRole } from "@/server/member-actions";
 
@@ -49,9 +50,11 @@ type Props = {
   members: MemberView[];
   currentUserId: string;
   actorRole: Role;
+  /** Guest access: roles and membership cannot be changed. */
+  guest?: boolean;
 };
 
-export function MembersPanel({ slug, workspaceName, members, currentUserId, actorRole }: Props) {
+export function MembersPanel({ slug, workspaceName, members, currentUserId, actorRole, guest = false }: Props) {
   const t = useTranslations("app.settings.members");
   const [removing, setRemoving] = useState<MemberView | null>(null);
   const [leaving, setLeaving] = useState(false);
@@ -73,6 +76,7 @@ export function MembersPanel({ slug, workspaceName, members, currentUserId, acto
               member={item}
               isSelf={item.userId === currentUserId}
               actorRole={actorRole}
+              guest={guest}
               onRemove={() => setRemoving(item)}
             />
           ))}
@@ -106,21 +110,24 @@ function MemberRow({
   member,
   isSelf,
   actorRole,
+  guest,
   onRemove,
 }: {
   slug: string;
   member: MemberView;
   isSelf: boolean;
   actorRole: Role;
+  guest: boolean;
   onRemove: () => void;
 }) {
   const t = useTranslations("app.settings.members");
   const tRoles = useTranslations("app.roles");
+  const tGuest = useTranslations("guest");
   const format = useFormatter();
   const router = useRouter();
   const errorMessage = useAuthErrorMessage();
   const [isPending, startTransition] = useTransition();
-  const manageable = !isSelf && canManageMember(actorRole, member.role);
+  const manageable = !guest && !isSelf && canManageMember(actorRole, member.role);
 
   function changeRole(role: AssignableRole) {
     startTransition(async () => {
@@ -146,7 +153,7 @@ function MemberRow({
           {isSelf ? <span className="ml-1 text-muted-foreground">({t("you")})</span> : null}
         </p>
         <p className="truncate text-xs text-muted-foreground">
-          {member.email} · {t("joined")} {format.dateTime(new Date(member.joinedAt), { dateStyle: "medium" })}
+          {isGuestEmail(member.email) ? tGuest("account") : member.email} · {t("joined")} {format.dateTime(new Date(member.joinedAt), { dateStyle: "medium" })}
         </p>
       </div>
       <div className="flex items-center gap-1">

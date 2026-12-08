@@ -7,7 +7,7 @@ import { APIError } from "better-auth/api";
 import { db } from "@/db";
 import { invitation, member, session as sessionTable } from "@/db/schema";
 import { auth } from "@/lib/auth";
-import { ActionError, workspaceAction } from "@/lib/access";
+import { ActionError, assertNotGuest, workspaceAction } from "@/lib/access";
 import { canManageMember } from "@/lib/permissions";
 import { inviteMemberSchema, memberRoleSchema, removeMemberSchema } from "@/lib/validations/settings";
 import { findMember, findMemberByUser, invitationLink } from "@/server/members";
@@ -25,6 +25,7 @@ function parse<T>(schema: { safeParse: (v: unknown) => { success: true; data: T 
 
 export async function inviteMember(slug: string, input: unknown) {
   return workspaceAction(slug, { action: "members.manage" }, async (ctx) => {
+    assertNotGuest(ctx);
     const data = parse(inviteMemberSchema, input);
     try {
       const created = await auth.api.createInvitation({
@@ -45,6 +46,7 @@ export async function inviteMember(slug: string, input: unknown) {
 
 export async function cancelInvitation(slug: string, invitationId: unknown) {
   return workspaceAction(slug, { action: "members.manage" }, async (ctx) => {
+    assertNotGuest(ctx);
     if (typeof invitationId !== "string" || !/^[0-9a-f-]{36}$/i.test(invitationId)) throw new ActionError("NOT_FOUND");
     const updated = await db
       .update(invitation)
@@ -64,6 +66,7 @@ export async function cancelInvitation(slug: string, invitationId: unknown) {
 
 export async function updateMemberRole(slug: string, input: unknown) {
   return workspaceAction(slug, { action: "members.manage" }, async (ctx) => {
+    assertNotGuest(ctx);
     const data = parse(memberRoleSchema, input);
     const target = await findMember(ctx, data.memberId);
     if (!target) throw new ActionError("NOT_FOUND");
@@ -81,6 +84,7 @@ export async function updateMemberRole(slug: string, input: unknown) {
 /** Removes a member; their records move to the chosen colleague in the same transaction. */
 export async function removeMember(slug: string, input: unknown) {
   return workspaceAction(slug, { action: "members.manage" }, async (ctx) => {
+    assertNotGuest(ctx);
     const data = parse(removeMemberSchema, input);
     const target = await findMember(ctx, data.memberId);
     if (!target) throw new ActionError("NOT_FOUND");

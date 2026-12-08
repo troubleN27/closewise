@@ -15,6 +15,25 @@ import { isStripeConfigured } from "@/lib/stripe";
 import { TIME_ZONE_COOKIE, toTimeZone } from "@/lib/timezone";
 import { cn } from "@/lib/utils";
 import { getBillingState } from "@/server/billing";
+import { CreditCardIcon } from "lucide-react";
+
+const TEST_CARD_NUMBER = "4242 4242 4242 4242";
+
+/** Guest access: Stripe test mode accepts this card, so a guest can try the Pro upgrade. */
+async function GuestTestCard() {
+  const t = await getTranslations("guest");
+  return (
+    <div className="mb-4 flex items-start gap-3 rounded-xl border border-white/[0.08] bg-surface-2 p-3.5 text-sm" data-testid="guest-test-card">
+      <CreditCardIcon className="mt-0.5 size-4 shrink-0 text-[#92fe9d]" aria-hidden />
+      <div className="grid gap-0.5">
+        <p className="font-medium">{t("testCardTitle")}</p>
+        <p className="text-muted-foreground">
+          {t("testCard", { number: TEST_CARD_NUMBER })}
+        </p>
+      </div>
+    </div>
+  );
+}
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -159,6 +178,7 @@ export default async function BillingPage({
             </CardTitle>
           </CardHeader>
           <CardContent>
+            {ctx.isGuest ? <GuestTestCard /> : null}
             {isStripeConfigured() ? (
               <UpgradePanel slug={ctx.slug} trialAvailable={!billing.trialUsed} />
             ) : (

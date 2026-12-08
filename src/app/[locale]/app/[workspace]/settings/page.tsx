@@ -34,7 +34,7 @@ export default async function WorkspaceSettingsPage({ params }: PageProps<"/[loc
         defaults={{ name: ctx.name, currency, logo: ctx.logo }}
       />
       {showSamples ? <SampleDataCard slug={ctx.slug} /> : null}
-      {can(ctx.role, "workspace.delete") ? <DeleteWorkspaceCard slug={ctx.slug} name={ctx.name} /> : null}
+      {can(ctx.role, "workspace.delete") ? <DeleteWorkspaceCard slug={ctx.slug} name={ctx.name} guest={ctx.isGuest} /> : null}
     </>
   );
 }

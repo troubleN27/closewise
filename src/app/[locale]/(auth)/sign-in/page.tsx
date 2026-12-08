@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { GuestStartButton, GuestStartCaption } from "@/components/guest/guest-start-button";
 import { redirect } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
@@ -36,6 +37,10 @@ export default async function SignInPage({ params, searchParams }: PageProps<"/[
       }
     >
       <SignInForm next={nextPath} />
+      <div className="mt-6 grid gap-2 border-t border-white/[0.07] pt-6 text-center">
+        <GuestStartButton size="default" className="w-full" />
+        <GuestStartCaption className="text-xs" />
+      </div>
     </AuthCard>
   );
 }

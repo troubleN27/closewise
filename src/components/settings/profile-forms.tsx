@@ -1,5 +1,6 @@
 "use client";
 
+import { GuestLocked } from "@/components/app/guest-locked";
 import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -141,9 +142,33 @@ export function ProfileForm({ user }: { user: ProfileUser }) {
  * Password change. An account without a password (e.g. one created with Google sign-in, which
  * was removed) gets a link by email to set one instead — Better Auth creates the password then.
  */
-export function PasswordForm({ hasPassword, email }: { hasPassword: boolean; email: string }) {
+export function PasswordForm({ hasPassword, email, guest = false }: { hasPassword: boolean; email: string; guest?: boolean }) {
+  if (guest) return <GuestPasswordCard />;
   if (!hasPassword) return <SetPasswordCard email={email} />;
   return <ChangePasswordCard />;
+}
+
+/** Guest access: there is no password to set or change (guest access SPEC §3). */
+function GuestPasswordCard() {
+  const t = useTranslations("app.settings.profile.password");
+  const tGuest = useTranslations("guest");
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>
+          <h2>{t("title")}</h2>
+        </CardTitle>
+        <CardDescription>{tGuest("locked")}</CardDescription>
+      </CardHeader>
+      <CardFooter>
+        <GuestLocked>
+          <Button type="button" variant="outline" disabled>
+            {t("set")}
+          </Button>
+        </GuestLocked>
+      </CardFooter>
+    </Card>
+  );
 }
 
 function SetPasswordCard({ email }: { email: string }) {
@@ -252,7 +277,15 @@ function ChangePasswordCard() {
   );
 }
 
-export function DeleteAccountCard({ hasPassword, sharedOwned }: { hasPassword: boolean; sharedOwned: string[] }) {
+export function DeleteAccountCard({
+  hasPassword,
+  sharedOwned,
+  guest = false,
+}: {
+  hasPassword: boolean;
+  sharedOwned: string[];
+  guest?: boolean;
+}) {
   const t = useTranslations("app.settings.profile.delete");
   const tCommon = useTranslations("common");
   const locale = useLocale();
@@ -285,6 +318,13 @@ export function DeleteAccountCard({ hasPassword, sharedOwned }: { hasPassword: b
         <CardDescription>{blocked ? t("blocked", { names: sharedOwned.join(", ") }) : t("text")}</CardDescription>
       </CardHeader>
       <CardFooter className="justify-end">
+        {guest ? (
+          <GuestLocked>
+            <Button variant="destructive" disabled>
+              {t("button")}
+            </Button>
+          </GuestLocked>
+        ) : (
         <AlertDialog onOpenChange={(open) => !open && setPassword("")}>
           <AlertDialogTrigger asChild>
             <Button variant="destructive" disabled={blocked}>
@@ -323,6 +363,7 @@ export function DeleteAccountCard({ hasPassword, sharedOwned }: { hasPassword: b
             </form>
           </AlertDialogContent>
         </AlertDialog>
+        )}
       </CardFooter>
     </Card>
   );

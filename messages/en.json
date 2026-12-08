@@ -298,7 +298,9 @@
     "PRO_REQUIRED": "Available on the Pro plan.",
     "BILLING_UNAVAILABLE": "Billing is unavailable right now. Please try again later.",
     "ALREADY_SUBSCRIBED": "This workspace already has a subscription — manage it in the Stripe customer portal.",
-    "NO_SUBSCRIPTION": "This workspace has no subscription yet."
+    "NO_SUBSCRIPTION": "This workspace has no subscription yet.",
+    "GUEST_RESTRICTED": "Not available in guest access.",
+    "GUEST_LIMIT": "Guest sign-ins are used up for today. Create an account — it is free and takes a minute."
   },
   "onboarding": {
     "title": "Let's set up your workspace",
@@ -1479,5 +1481,18 @@
     "retry": "Try again",
     "home": "Go home",
     "code": "Error code: {code}"
+  },
+  "guest": {
+    "start": "Try without signing up",
+    "starting": "Preparing your workspace…",
+    "caption": "A ready workspace with data, no sign-up, 24 hours",
+    "limitAction": "Create account",
+    "banner": "Guest access: this workspace will be deleted in {hours, plural, one {# hour} other {# hours}}. Create an account to work without limits.",
+    "bannerSoon": "Guest access: this workspace will be deleted soon. Create an account to work without limits.",
+    "createAccount": "Create account",
+    "locked": "Not available in guest access",
+    "account": "Guest access",
+    "testCardTitle": "Pay with a test card",
+    "testCard": "Card number {number}, any future date and any CVC. No money is charged."
   }
 }

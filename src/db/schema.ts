@@ -8,6 +8,7 @@ import {
   jsonb,
   numeric,
   pgTable,
+  primaryKey,
   text,
   timestamp,
   uuid,
@@ -71,6 +72,17 @@ export const stripeEvents = pgTable("stripe_events", {
   type: text("type").notNull(),
   processedAt: timestamp("processed_at", { withTimezone: true }).defaultNow().notNull(),
 });
+
+/** Guest sign-ins per UTC day: one row per hashed IP (`ip:…`) plus a site-wide `all` row. */
+export const guestSignups = pgTable(
+  "guest_signups",
+  {
+    day: date("day").notNull(),
+    key: text("key").notNull(),
+    count: integer("count").notNull().default(0),
+  },
+  (t) => [primaryKey({ columns: [t.day, t.key] })],
+);
 
 export const pipelines = pgTable(
   "pipelines",

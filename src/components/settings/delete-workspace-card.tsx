@@ -1,5 +1,6 @@
 "use client";
 
+import { GuestLocked } from "@/components/app/guest-locked";
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
@@ -22,7 +23,7 @@ import { Spinner } from "@/components/ui/spinner";
 import { useAuthErrorMessage } from "@/lib/auth-errors";
 import { deleteWorkspace } from "@/server/settings-actions";
 
-export function DeleteWorkspaceCard({ slug, name }: { slug: string; name: string }) {
+export function DeleteWorkspaceCard({ slug, name, guest = false }: { slug: string; name: string; guest?: boolean }) {
   const t = useTranslations("app.settings.danger");
   const tCommon = useTranslations("common");
   const locale = useLocale();
@@ -54,6 +55,13 @@ export function DeleteWorkspaceCard({ slug, name }: { slug: string; name: string
         <CardDescription>{t("text")}</CardDescription>
       </CardHeader>
       <CardFooter className="justify-end">
+        {guest ? (
+          <GuestLocked>
+            <Button variant="destructive" disabled>
+              {t("button")}
+            </Button>
+          </GuestLocked>
+        ) : (
         <AlertDialog onOpenChange={(open) => !open && setConfirmName("")}>
           <AlertDialogTrigger asChild>
             <Button variant="destructive">{t("button")}</Button>
@@ -86,6 +94,7 @@ export function DeleteWorkspaceCard({ slug, name }: { slug: string; name: string
             </form>
           </AlertDialogContent>
         </AlertDialog>
+        )}
       </CardFooter>
     </Card>
   );

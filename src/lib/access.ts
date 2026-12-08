@@ -21,6 +21,10 @@ export type WorkspaceContext = {
   limits: PlanLimits;
   /** A member beyond the Free seat limit after a downgrade: view only (SPEC §7.3). */
   readOnly: boolean;
+  /** Guest workspace (guest access SPEC §1): some actions are closed, it is removed after 24 h. */
+  isGuest: boolean;
+  /** When a guest workspace becomes due for cleanup; null for regular workspaces. */
+  guestExpiresAt: Date | null;
 };
 
 export type AccessErrorCode = "UNAUTHORIZED" | "NOT_FOUND" | "FORBIDDEN" | "READ_ONLY";
@@ -69,6 +73,8 @@ export async function requireWorkspace(slug: string, options: AccessOptions = {}
     plan,
     limits,
     readOnly,
+    isGuest: workspace.isGuest === true,
+    guestExpiresAt: workspace.guestExpiresAt ?? null,
   };
   assertAccess(ctx, options);
   return ctx;
@@ -83,6 +89,15 @@ export function assertAccess(ctx: WorkspaceContext, { minRole, action }: AccessO
 /** Whether the context's user may run `action` right now (role and read-only mode). */
 export function canWrite(ctx: WorkspaceContext, action: Action): boolean {
   return can(ctx.role, action) && !(ctx.readOnly && isWriteAction(action));
+}
+
+export function isGuest(ctx: Pick<WorkspaceContext, "isGuest">): boolean {
+  return ctx.isGuest;
+}
+
+/** Closes an action in a guest workspace (guest access SPEC §3). */
+export function assertNotGuest(ctx: Pick<WorkspaceContext, "isGuest">) {
+  if (ctx.isGuest) throw new ActionError("GUEST_RESTRICTED");
 }
 
 /** Page variant: redirects to sign-in or renders the 404 page instead of throwing. */

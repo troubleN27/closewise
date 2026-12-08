@@ -40,6 +40,8 @@ export const getUserWorkspace = cache(async (userId: string, slug: string) => {
       slug: organization.slug,
       logo: organization.logo,
       currency: organization.currency,
+      isGuest: organization.isGuest,
+      guestExpiresAt: organization.guestExpiresAt,
       role: member.role,
       memberId: member.id,
       memberCreatedAt: member.createdAt,

@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { CheckIcon, ChevronsUpDownIcon, PlusIcon } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+import { GuestLocked } from "@/components/app/guest-locked";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -34,7 +35,7 @@ export function WorkspaceSwitcher({
   current,
   workspaces,
 }: {
-  current: SwitcherWorkspace & { plan: string };
+  current: SwitcherWorkspace & { plan: string; isGuest?: boolean };
   workspaces: SwitcherWorkspace[];
 }) {
   const t = useTranslations("app");
@@ -82,12 +83,21 @@ export function WorkspaceSwitcher({
               </DropdownMenuItem>
             ))}
             <DropdownMenuSeparator />
-            <DropdownMenuItem asChild>
-              <Link href="/onboarding?new=1">
-                <PlusIcon />
-                {t("workspaces.create")}
-              </Link>
-            </DropdownMenuItem>
+            {current.isGuest ? (
+              <GuestLocked className="w-full">
+                <DropdownMenuItem disabled className="w-full">
+                  <PlusIcon />
+                  {t("workspaces.create")}
+                </DropdownMenuItem>
+              </GuestLocked>
+            ) : (
+              <DropdownMenuItem asChild>
+                <Link href="/onboarding?new=1">
+                  <PlusIcon />
+                  {t("workspaces.create")}
+                </Link>
+              </DropdownMenuItem>
+            )}
           </DropdownMenuContent>
         </DropdownMenu>
       </SidebarMenuItem>

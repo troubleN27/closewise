@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { GuestStartButton, GuestStartCaption } from "@/components/guest/guest-start-button";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { CheckIcon, MinusIcon } from "lucide-react";
 import { toLocale } from "@/i18n/routing";
@@ -61,6 +62,12 @@ export default async function PricingPage({ params }: PageProps<"/[locale]/prici
 
       <Reveal delay={0.5} className="mt-10">
         <PricingPlans ctaHref={session ? "/app" : "/sign-up"} />
+        {session ? null : (
+          <div className="mt-8 flex flex-col items-center gap-3 text-center">
+            <GuestStartButton />
+            <GuestStartCaption />
+          </div>
+        )}
       </Reveal>
 
       <section className="mt-20">

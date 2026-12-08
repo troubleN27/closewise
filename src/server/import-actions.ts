@@ -4,7 +4,7 @@ import { and, eq, inArray, or, sql, type SQL } from "drizzle-orm";
 import { z } from "zod";
 import { db } from "@/db";
 import { companies, contacts } from "@/db/schema";
-import { ActionError, workspaceAction, type WorkspaceContext } from "@/lib/access";
+import { ActionError, assertNotGuest, workspaceAction, type WorkspaceContext } from "@/lib/access";
 import { recordActivity } from "@/lib/activity";
 import {
   COMPANY_IMPORT_FIELDS,
@@ -50,6 +50,7 @@ const lowerName = (column: typeof companies.name) => sql<string>`lower(${column}
  */
 export async function importBatch(slug: string, input: unknown) {
   return workspaceAction(slug, { action: "csv.import" }, async (ctx): Promise<ImportReport> => {
+    assertNotGuest(ctx);
     if (!ctx.limits.csvImport) throw new ActionError("PRO_REQUIRED");
     const parsed = batchSchema.safeParse(input);
     if (!parsed.success) throw new ActionError("VALIDATION");

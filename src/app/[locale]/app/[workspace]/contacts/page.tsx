@@ -47,7 +47,7 @@ export default async function ContactsPage({ params, searchParams }: PageProps<"
         companyFilter={companyFilter}
         currentUserId={ctx.userId}
         canDelete={can(ctx.role, "record.delete")}
-        importMode={!can(ctx.role, "csv.import") || ctx.readOnly ? "none" : ctx.limits.csvImport ? "enabled" : "upgrade"}
+        importMode={!can(ctx.role, "csv.import") || ctx.readOnly ? "none" : ctx.isGuest ? "guest" : ctx.limits.csvImport ? "enabled" : "upgrade"}
       />
     </>
   );

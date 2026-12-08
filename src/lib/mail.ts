@@ -5,6 +5,7 @@ import nodemailer, { type Transporter } from "nodemailer";
 import { render } from "@react-email/components";
 import type { ReactElement } from "react";
 import { logoAttachments } from "@/emails/logo";
+import { isGuestEmail } from "@/lib/guest";
 
 type MailInput = {
   to: string;
@@ -44,6 +45,9 @@ async function captureMail(dir: string, { to, subject, actionUrl }: Omit<MailInp
 }
 
 export async function sendMail({ to, subject, template, actionUrl }: MailInput) {
+  // Guest users have no real mailbox and never get emails (guest access SPEC §3).
+  if (isGuestEmail(to)) return;
+
   const captureDir = process.env.MAIL_CAPTURE_DIR;
   if (captureDir && process.env.NODE_ENV !== "production") {
     await captureMail(captureDir, { to, subject, actionUrl });

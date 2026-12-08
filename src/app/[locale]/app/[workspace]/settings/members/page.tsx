@@ -33,8 +33,9 @@ export default async function MembersPage({ params }: PageProps<"/[locale]/app/[
         members={members}
         currentUserId={ctx.userId}
         actorRole={ctx.role}
+        guest={ctx.isGuest}
       />
-      {canManage ? <InvitationsCard slug={ctx.slug} invitations={invitations} /> : null}
+      {canManage ? <InvitationsCard slug={ctx.slug} invitations={invitations} guest={ctx.isGuest} /> : null}
     </>
   );
 }

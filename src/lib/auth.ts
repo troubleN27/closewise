@@ -3,13 +3,16 @@ import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { nextCookies } from "better-auth/next-js";
 import { organization } from "better-auth/plugins/organization";
-import { APIError } from "better-auth/api";
+import { anonymous } from "better-auth/plugins/anonymous";
+import { APIError, createAuthMiddleware, getSessionFromCtx } from "better-auth/api";
+import { randomUUID } from "node:crypto";
 import { db } from "@/db";
 import * as schema from "@/db/schema";
 import { toLocale } from "@/i18n/routing";
 import { sendInvitationEmail, sendResetPasswordEmail, sendVerificationEmail } from "@/emails";
 import {
   authDatabaseOptions,
+  GUEST_EMAIL_DOMAIN,
   organizationSchemaOptions,
   rateLimitStorage,
 } from "@/lib/auth-schema-options";
@@ -21,6 +24,21 @@ import { assertSeatForInvitation, assertSeatForMember, isMemberReadOnly } from "
 import { deleteSoloWorkspaces, listSharedOwnedWorkspaces } from "@/server/account-deletion";
 
 const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
+
+/** Account and team endpoints a guest may not call (guest access SPEC §3). */
+const GUEST_BLOCKED_PATHS = new Set([
+  "/delete-user",
+  "/change-password",
+  "/set-password",
+  "/change-email",
+  "/delete-anonymous-user",
+  "/organization/create",
+  "/organization/delete",
+  "/organization/invite-member",
+  "/organization/update-member-role",
+  "/organization/remove-member",
+  "/organization/leave",
+]);
 
 /** Re-throws an app ActionError (e.g. LIMIT_REACHED) as a Better Auth error with the same code. */
 async function asAuthError(fn: () => Promise<void>) {
@@ -103,6 +121,20 @@ export const auth = betterAuth({
       },
     },
   },
+  hooks: {
+    before: createAuthMiddleware(async (ctx) => {
+      // Guest sign-in goes only through the `startGuestSession` Server Action, which enforces
+      // the daily limits; the public HTTP endpoint is closed (server `auth.api` calls have no request).
+      if (ctx.path === "/sign-in/anonymous" && ctx.request) {
+        throw new APIError("FORBIDDEN", { code: "GUEST_RESTRICTED", message: "GUEST_RESTRICTED" });
+      }
+      if (!GUEST_BLOCKED_PATHS.has(ctx.path)) return;
+      const session = await getSessionFromCtx(ctx);
+      if ((session?.user as { isAnonymous?: boolean | null } | undefined)?.isAnonymous) {
+        throw new APIError("FORBIDDEN", { code: "GUEST_RESTRICTED", message: "GUEST_RESTRICTED" });
+      }
+    }),
+  },
   rateLimit: {
     enabled: true,
     storage: rateLimitStorage,
@@ -169,6 +201,12 @@ export const auth = betterAuth({
           locale,
         });
       },
+    }),
+    anonymous({
+      generateRandomEmail: () => `guest-${randomUUID()}@${GUEST_EMAIL_DOMAIN}`,
+      generateName: () => "Guest",
+      // Guest users are removed only by the daily guest cleanup, never on a later sign-in.
+      disableDeleteAnonymousUser: true,
     }),
     nextCookies(),
   ],

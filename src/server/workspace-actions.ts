@@ -6,6 +6,7 @@ import { auth } from "@/lib/auth";
 import { createWorkspaceSchema, type CreateWorkspaceInput } from "@/lib/validations/workspace";
 import { toLocale } from "@/i18n/routing";
 import { seedSampleData } from "@/server/sample-data";
+import { getSession } from "@/server/session";
 import { generateUniqueSlug } from "@/server/workspaces";
 
 type CreateWorkspaceResult =
@@ -14,8 +15,10 @@ type CreateWorkspaceResult =
 
 export async function createWorkspace(input: CreateWorkspaceInput): Promise<CreateWorkspaceResult> {
   const requestHeaders = await headers();
-  const session = await auth.api.getSession({ headers: requestHeaders });
+  const session = await getSession();
   if (!session) return { ok: false, error: "UNAUTHORIZED" };
+  // Guests work only in their own guest workspace (guest access SPEC §3).
+  if ((session.user as { isAnonymous?: boolean | null }).isAnonymous) return { ok: false, error: "GUEST_RESTRICTED" };
 
   const parsed = createWorkspaceSchema.safeParse(input);
   if (!parsed.success) return { ok: false, error: "VALIDATION" };

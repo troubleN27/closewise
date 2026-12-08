@@ -23,6 +23,7 @@ export const user = pgTable("user", {
     .defaultNow()
     .$onUpdate(() => /* @__PURE__ */ new Date())
     .notNull(),
+  isAnonymous: boolean("is_anonymous").default(false),
   locale: text("locale").default("ru"),
 });
 
@@ -102,6 +103,8 @@ export const organization = pgTable("organization", {
   createdAt: timestamp("created_at").notNull(),
   metadata: text("metadata"),
   currency: text("currency").default("USD").notNull(),
+  isGuest: boolean("is_guest").default(false),
+  guestExpiresAt: timestamp("guest_expires_at"),
 });
 
 export const member = pgTable(

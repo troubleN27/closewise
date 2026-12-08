@@ -22,6 +22,9 @@ export default async function OnboardingPage({ params, searchParams }: PageProps
   const { new: isNew } = await searchParams;
 
   const workspaces = await listUserWorkspaces(session.user.id);
+  // Guests cannot create workspaces (guest access SPEC §3): back to their own one.
+  const guest = Boolean((session.user as { isAnonymous?: boolean | null }).isAnonymous);
+  if (guest) redirect(workspaces[0] ? `/${locale}/app/${workspaces[0].slug}/dashboard` : `/${locale}`);
   const creatingAnother = isNew !== undefined;
   if (workspaces.length > 0 && !creatingAnother) {
     redirect(`/${locale}/app/${workspaces[0].slug}/dashboard`);

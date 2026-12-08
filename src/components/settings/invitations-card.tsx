@@ -1,5 +1,6 @@
 "use client";
 
+import { GuestLocked } from "@/components/app/guest-locked";
 import { useState, useTransition } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -39,7 +40,16 @@ async function copyLink(link: string, message: string) {
   }
 }
 
-export function InvitationsCard({ slug, invitations }: { slug: string; invitations: InvitationView[] }) {
+export function InvitationsCard({
+  slug,
+  invitations,
+  guest = false,
+}: {
+  slug: string;
+  invitations: InvitationView[];
+  /** Guest access: invitations (and their emails) are closed. */
+  guest?: boolean;
+}) {
   const t = useTranslations("app.settings.invitations");
 
   return (
@@ -50,7 +60,16 @@ export function InvitationsCard({ slug, invitations }: { slug: string; invitatio
         </CardTitle>
         <CardDescription>{t("description")}</CardDescription>
         <CardAction>
-          <InviteDialog slug={slug} />
+          {guest ? (
+            <GuestLocked>
+              <Button size="sm" disabled>
+                <UserPlusIcon />
+                {t("invite")}
+              </Button>
+            </GuestLocked>
+          ) : (
+            <InviteDialog slug={slug} />
+          )}
         </CardAction>
       </CardHeader>
       <CardContent>

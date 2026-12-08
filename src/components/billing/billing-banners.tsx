@@ -1,4 +1,5 @@
-import { AlertTriangleIcon, CrownIcon, EyeIcon } from "lucide-react";
+import { AlertTriangleIcon, CrownIcon, EyeIcon, TimerIcon } from "lucide-react";
+import { GuestSignUpButton } from "@/components/app/guest-sign-up-button";
 import { getTranslations } from "next-intl/server";
 import { PortalButton } from "@/components/billing/billing-buttons";
 import { Button } from "@/components/ui/button";
@@ -6,6 +7,7 @@ import { Link } from "@/i18n/navigation";
 import type { WorkspaceContext } from "@/lib/access";
 import { can } from "@/lib/permissions";
 import { daysLeft } from "@/lib/plans";
+import { guestHoursLeft } from "@/lib/guest";
 import type { BillingState } from "@/server/billing";
 import { cn } from "@/lib/utils";
 
@@ -39,12 +41,30 @@ function Banner({
   );
 }
 
-/** App-wide banners (SPEC §7.6): trial days left, payment problem, read-only mode. */
+/**
+ * App-wide banners (SPEC §7.6): guest access time left, trial days left, payment problem,
+ * read-only mode.
+ */
 export async function BillingBanners({ ctx, billing }: { ctx: WorkspaceContext; billing: BillingState }) {
   const t = await getTranslations("app.banners");
+  const tGuest = await getTranslations("guest");
   const isOwner = can(ctx.role, "billing.manage");
   const billingHref = `/app/${ctx.slug}/settings/billing`;
   const banners: React.ReactNode[] = [];
+
+  if (ctx.isGuest) {
+    const hours = ctx.guestExpiresAt ? guestHoursLeft(ctx.guestExpiresAt) : 0;
+    banners.push(
+      <Banner
+        key="guest"
+        tone="info"
+        icon={<TimerIcon className="mt-0.5 size-4 shrink-0 text-[#92fe9d]" aria-hidden />}
+        action={<GuestSignUpButton label={tGuest("createAccount")} />}
+      >
+        {hours > 0 ? tGuest("banner", { hours }) : tGuest("bannerSoon")}
+      </Banner>,
+    );
+  }
 
   if (billing.status === "past_due") {
     banners.push(

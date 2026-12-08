@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { GuestStartButton, GuestStartCaption } from "@/components/guest/guest-start-button";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ArrowRightIcon } from "lucide-react";
 import { Link } from "@/i18n/navigation";
@@ -69,11 +70,13 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
                     <ArrowRightIcon aria-hidden data-icon="inline-end" />
                   </Link>
                 </Button>
+                {session ? null : <GuestStartButton />}
                 <Button asChild variant="ghost" size="lg" className="text-foreground">
                   <Link href="/pricing">{t("hero.secondary")}</Link>
                 </Button>
               </div>
               <p className="mt-4 text-sm text-muted-foreground">{t("hero.note")}</p>
+              {session ? null : <GuestStartCaption className="mt-1" />}
             </Reveal>
           </div>
         </div>
