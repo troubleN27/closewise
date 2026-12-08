@@ -1,219 +1,230 @@
+<p align="center"><a href="README.ru.md">Русский</a> · <b>English</b></p>
+
 # Closewise
 
-Closewise — простая CRM для небольших команд (2–10 человек): клиенты и компании, сделки по воронке продаж, задачи и отчёты в одном рабочем пространстве. Бесплатный тариф Free и тариф Pro по подписке.
+![Closewise — deals board](docs/screenshots/en-deals.png)
 
-Продукт доступен на русском и английском языках.
+Closewise is a simple CRM for small teams (2–10 people): contacts and companies, deals in a sales pipeline, tasks and reports in one workspace. A free Free plan and a paid Pro subscription.
 
-## Возможности
+The product is available in Russian and English. Live version: https://closewise-beta.vercel.app
 
-- **Клиенты и компании** — карточки с вкладками, фильтры, теги, массовые действия, проверка дублей, экспорт в CSV, импорт из CSV (Pro).
-- **Воронки и сделки** — канбан с перетаскиванием (мышь, касание, клавиатура), список с фильтрами, выигрыш и проигрыш с причиной.
-- **Задачи** — «Мои задачи» по срокам в часовом поясе пользователя, задачи в карточках.
-- **Заметки, лента активности, глобальный поиск** (Ctrl/⌘+K).
-- **Команда** — рабочие пространства, роли (владелец, администратор, участник), приглашения по email и ссылке.
-- **Дашборд** — основные показатели на Free; выручка, конверсия, причины проигрыша, прогноз и результаты участников на Pro.
-- **Тарифы** — Free и Pro (Stripe Checkout, личный кабинет Stripe, вебхуки, 14 дней пробного периода).
-- **Онбординг** — пространство с примерами (компании, клиенты, сделки, задачи, заметки) или пустое; примеры удаляются одной кнопкой в настройках.
-- **Гостевой доступ** — «Попробовать без регистрации»: отдельное заполненное пространство на 24 часа без регистрации (см. «Гостевой доступ»).
-- **Публичный сайт** — главная, цены, условия использования и политика конфиденциальности; sitemap, robots, Open Graph.
+## Screenshots
 
-## Стек
+<p>
+  <img src="docs/screenshots/en-dashboard.png" alt="Dashboard on desktop" width="49%">
+  <img src="docs/screenshots/en-mobile.png" alt="Closewise on a phone" width="49%">
+</p>
 
-- **Next.js 16** (App Router, TypeScript) — сайт, приложение и API
-- **Tailwind CSS 4 + shadcn/ui**, иконки lucide-react, уведомления Sonner; одна тёмная тема, шрифт Onest
-- **GSAP** (`gsap`, `@gsap/react`) — анимации интерфейса и сайта (с учётом `prefers-reduced-motion`)
+## Features
+
+- **Contacts and companies** — records with tabs, filters, tags, bulk actions, duplicate checks, CSV export, CSV import (Pro).
+- **Pipelines and deals** — kanban with drag and drop (mouse, touch, keyboard), a filterable list, won and lost with a reason.
+- **Tasks** — "My tasks" grouped by due date in the user's time zone, tasks on records.
+- **Notes, activity feed, global search** (Ctrl/⌘+K).
+- **Team** — workspaces, roles (owner, admin, member), invitations by email and link.
+- **Dashboard** — key metrics on Free; revenue, conversion, loss reasons, forecast and team results on Pro.
+- **Plans** — Free and Pro (Stripe Checkout, Stripe customer portal, webhooks, 14-day trial).
+- **Onboarding** — a workspace with sample data (companies, contacts, deals, tasks, notes) or an empty one; sample data is removed with one button in settings.
+- **Guest access** — "Try without signing up": a separate pre-filled workspace for 24 hours, no registration (see "Guest access").
+- **Public website** — home, pricing, terms of use and privacy policy; sitemap, robots, Open Graph.
+
+## Stack
+
+- **Next.js 16** (App Router, TypeScript) — website, app and API
+- **Tailwind CSS 4 + shadcn/ui**, lucide-react icons, Sonner toasts; a single dark theme, Onest font
+- **GSAP** (`gsap`, `@gsap/react`) — UI and website animations (respecting `prefers-reduced-motion`)
 - **next-intl** — RU/EN
 - **Neon (PostgreSQL)** + **Drizzle ORM** / drizzle-kit
-- **Better Auth** — email и пароль, подтверждение email, сброс пароля, рабочие пространства и роли (плагин `organization`)
-- **Stripe** — подписка Pro: Checkout, личный кабинет (Customer Portal), вебхуки; тестовый режим
-- **nodemailer** (SMTP) + **React Email** — письма
-- **Vitest** — юнит- и интеграционные тесты, **Playwright** — e2e-тесты и скриншоты для сайта
+- **Better Auth** — email and password, email verification, password reset, workspaces and roles (`organization` plugin)
+- **Stripe** — Pro subscription: Checkout, Customer Portal, webhooks; test mode
+- **nodemailer** (SMTP) + **React Email** — emails
+- **Vitest** — unit and integration tests, **Playwright** — e2e tests and website screenshots
 
-## Быстрый старт
+## Quick start
 
-Требования: Node.js 22+ (рекомендуется 24), npm.
+Requirements: Node.js 22+ (24 recommended), npm.
 
 ```powershell
 npm install
-Copy-Item .env.example .env.local   # заполните значения
+Copy-Item .env.example .env.local   # fill in the values
 npm run db:migrate
 npm run dev
 ```
 
-Приложение откроется на http://localhost:3000 (корень перенаправляет на `/ru` или `/en` по языку браузера).
+The app opens at http://localhost:3000 (the root redirects to `/ru` or `/en` based on the browser language).
 
-## Переменные окружения
+## Environment variables
 
-Полный список — в [.env.example](.env.example). Файл `.env.local` не коммитится.
+The full list is in [.env.example](.env.example). `.env.local` is not committed.
 
-| Переменная | Назначение |
+| Variable | Purpose |
 |---|---|
-| `DATABASE_URL` | Pooled-строка подключения Neon (ветка `dev`) |
-| `TEST_DATABASE_URL` | Ветка `test` для интеграционных тестов |
-| `BETTER_AUTH_SECRET` | Секрет сессий; сгенерируйте: `node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"` |
-| `BETTER_AUTH_URL`, `NEXT_PUBLIC_APP_URL` | Адрес приложения |
-| `STRIPE_SECRET_KEY` | Секретный ключ Stripe тестового режима (`sk_test_…`) |
-| `STRIPE_WEBHOOK_SECRET` | Секрет подписи вебхуков (`whsec_…`) |
-| `STRIPE_PRICE_PRO_MONTHLY`, `STRIPE_PRICE_PRO_YEARLY` | ID цен Pro — их записывает `npm run stripe:setup -- --write` |
-| `SMTP_*`, `MAIL_FROM` | Отправка писем |
-| `CRON_SECRET` | Секрет для `/api/cron/guest-cleanup` (Vercel Cron передаёт его в `Authorization: Bearer …`); любая длинная случайная строка |
-| `GUEST_DAILY_LIMIT` | Сколько гостевых входов в сутки разрешено на весь сайт (по умолчанию 200) |
+| `DATABASE_URL` | Neon pooled connection string (`dev` branch) |
+| `TEST_DATABASE_URL` | `test` branch for integration tests |
+| `BETTER_AUTH_SECRET` | Session secret; generate one: `node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"` |
+| `BETTER_AUTH_URL`, `NEXT_PUBLIC_APP_URL` | App URL |
+| `STRIPE_SECRET_KEY` | Stripe test-mode secret key (`sk_test_…`) |
+| `STRIPE_WEBHOOK_SECRET` | Webhook signing secret (`whsec_…`) |
+| `STRIPE_PRICE_PRO_MONTHLY`, `STRIPE_PRICE_PRO_YEARLY` | Pro price IDs — written by `npm run stripe:setup -- --write` |
+| `SMTP_*`, `MAIL_FROM` | Sending email |
+| `CRON_SECRET` | Secret for `/api/cron/guest-cleanup` (Vercel Cron sends it as `Authorization: Bearer …`); any long random string |
+| `GUEST_DAILY_LIMIT` | How many guest sign-ins per day are allowed site-wide (default 200) |
 
-### Почта (Gmail)
+### Email (Gmail)
 
-Письма отправляются через SMTP Gmail с паролем приложения Google.
+Emails are sent via Gmail SMTP with a Google app password.
 
-1. Включите двухэтапную аутентификацию в аккаунте Google: https://myaccount.google.com/signinoptions/twosv
-2. Создайте пароль приложения: https://myaccount.google.com/apppasswords — введите название (например, `Closewise`) и скопируйте 16-значный пароль (пробелы можно не вводить).
-3. Заполните в `.env.local`:
+1. Turn on 2-Step Verification in your Google account: https://myaccount.google.com/signinoptions/twosv
+2. Create an app password: https://myaccount.google.com/apppasswords — enter a name (for example, `Closewise`) and copy the 16-character password (spaces are optional).
+3. Fill in `.env.local`:
    - `SMTP_HOST=smtp.gmail.com`, `SMTP_PORT=465`
-   - `SMTP_USER` — полный адрес Gmail;
-   - `SMTP_PASSWORD` — пароль приложения (не основной пароль аккаунта);
-   - `MAIL_FROM` — `"Closewise <you@gmail.com>"`, адрес совпадает с `SMTP_USER` (иначе Gmail подставит адрес ящика сам).
-4. Перезапустите `npm run dev`.
+   - `SMTP_USER` — the full Gmail address;
+   - `SMTP_PASSWORD` — the app password (not your account password);
+   - `MAIL_FROM` — `"Closewise <you@gmail.com>"`, with the same address as `SMTP_USER` (otherwise Gmail substitutes the mailbox address).
+4. Restart `npm run dev`.
 
-Ограничение Gmail — около 500 писем в сутки с одного аккаунта.
+Gmail's limit is about 500 emails per day per account.
 
-В режиме разработки без настроенного SMTP письма не отправляются, а ссылка из письма выводится в консоль сервера. В production отсутствие SMTP — ошибка.
+In development without SMTP configured, emails are not sent and the link from the email is printed to the server console. In production, missing SMTP is an error.
 
-### Stripe (тестовый режим)
+### Stripe (test mode)
 
-Оплата работает в тестовом режиме Stripe (sandbox) — активировать аккаунт не нужно.
+Payments run in Stripe test mode (sandbox) — no account activation needed.
 
-1. Зарегистрируйтесь на https://dashboard.stripe.com и включите тестовый режим (sandbox). В **Developers → API keys** скопируйте **Secret key** (`sk_test_…`) в `STRIPE_SECRET_KEY` в `.env.local`.
-2. Создайте продукт и цены Pro ($29 в месяц, $290 в год) и настройте личный кабинет:
+1. Sign up at https://dashboard.stripe.com and switch to test mode (sandbox). In **Developers → API keys**, copy the **Secret key** (`sk_test_…`) into `STRIPE_SECRET_KEY` in `.env.local`.
+2. Create the Pro product and prices ($29 per month, $290 per year) and configure the customer portal:
    ```powershell
    npm run stripe:setup -- --write
    ```
-   Скрипт можно запускать повторно — он находит уже созданные продукт и цены. С `--write` ID цен записываются в `.env.local`, без флага — печатаются. Он же настраивает Customer Portal: смена периода оплаты, отмена в конце периода, смена карты, счета (изменить можно в **Settings → Billing → Customer portal**).
-3. Вебхуки локально — через Stripe CLI (`winget install Stripe.StripeCli`). Во втором терминале рядом с `npm run dev`:
+   The script is safe to re-run — it finds the existing product and prices. With `--write` the price IDs are written to `.env.local`; without it they are printed. It also configures the Customer Portal: switching the billing period, canceling at period end, updating the card, invoices (editable in **Settings → Billing → Customer portal**).
+3. Webhooks locally — via the Stripe CLI (`winget install Stripe.StripeCli`). In a second terminal next to `npm run dev`:
    ```powershell
    npm run stripe:listen
    ```
-   Команда берёт тестовый ключ из `.env.local` (`stripe login` не нужен) и пересылает нужные события на `localhost:3000/api/stripe/webhook` (другой порт — `npm run stripe:listen -- --port 3100`). Она выводит `whsec_…` — это `STRIPE_WEBHOOK_SECRET` для локальной разработки; если в `.env.local` записан другой, команда предупредит — замените значение и перезапустите `npm run dev`. **Без запущенной команды оплата в Stripe проходит, но Pro в приложении не включается** — вебхук некому принять.
-4. Проверка: **Настройки → Тариф и оплата → Перейти на Pro**, карта `4242 4242 4242 4242`, любая будущая дата и любой CVC. После оплаты страница показывает «Подписка активируется…», пока не придёт вебхук.
+   The command takes the test key from `.env.local` (no `stripe login` needed) and forwards the required events to `localhost:3000/api/stripe/webhook` (another port: `npm run stripe:listen -- --port 3100`). It prints a `whsec_…` — that is `STRIPE_WEBHOOK_SECRET` for local development; if `.env.local` has a different one, the command warns you — replace the value and restart `npm run dev`. **Without this command running, the Stripe payment succeeds but Pro is not enabled in the app** — nobody receives the webhook.
+4. Check: **Settings → Plan & billing → Upgrade to Pro**, card `4242 4242 4242 4242`, any future date and any CVC. After payment the page shows "Activating your subscription…" until the webhook arrives.
 
-Пробный период (14 дней) выдаётся пространству один раз. Статус подписки меняется только по вебхукам Stripe; повторная доставка события ничего не меняет (таблица `stripe_events`).
+The trial (14 days) is granted to a workspace once. The subscription status changes only via Stripe webhooks; redelivering an event changes nothing (the `stripe_events` table).
 
 ### Neon
 
-1. Создайте проект в Neon, ветки `dev` и `test` (compute 0.25 CU достаточно).
-2. Скопируйте pooled-строки подключения в `DATABASE_URL` и `TEST_DATABASE_URL`.
-3. Примените миграции: `npm run db:migrate` (dev) и `npm run db:migrate:test` (test).
+1. Create a Neon project with `dev` and `test` branches (0.25 CU compute is enough).
+2. Copy the pooled connection strings into `DATABASE_URL` and `TEST_DATABASE_URL`.
+3. Apply migrations: `npm run db:migrate` (dev) and `npm run db:migrate:test` (test).
 
-## Команды
+## Commands
 
-| Команда | Что делает |
+| Command | What it does |
 |---|---|
-| `npm run dev` | Сервер разработки |
-| `npm run build` / `npm start` | Production-сборка и запуск |
+| `npm run dev` | Development server |
+| `npm run build` / `npm start` | Production build and start |
 | `npm run lint` | ESLint |
-| `npm run typecheck` | Проверка типов TypeScript |
-| `npm test` | Юнит- и интеграционные тесты (Vitest; интеграционным нужен `TEST_DATABASE_URL`) |
-| `npm run test:e2e` | E2E-тесты Playwright (см. «Тесты») |
-| `npm run screenshots` | Снять скриншоты приложения (3x) для сайта в `public/screenshots/` |
-| `npm run db:generate` | Создать миграцию из `src/db/schema.ts` |
-| `npm run db:migrate` | Применить миграции к `DATABASE_URL` |
-| `npm run db:migrate:test` | Применить миграции к `TEST_DATABASE_URL` |
+| `npm run typecheck` | TypeScript type check |
+| `npm test` | Unit and integration tests (Vitest; integration tests need `TEST_DATABASE_URL`) |
+| `npm run test:e2e` | Playwright e2e tests (see "Tests") |
+| `npm run screenshots` | Take app screenshots (3x) for the website into `public/screenshots/` |
+| `npm run db:generate` | Create a migration from `src/db/schema.ts` |
+| `npm run db:migrate` | Apply migrations to `DATABASE_URL` |
+| `npm run db:migrate:test` | Apply migrations to `TEST_DATABASE_URL` |
 | `npm run db:studio` | Drizzle Studio |
-| `npm run stripe:setup` | Продукт и цены Pro в Stripe, настройки Customer Portal (`-- --write` — записать ID цен в `.env.local`) |
-| `npm run stripe:listen` | Пересылка вебхуков Stripe на локальный сервер — нужна, чтобы тестовая оплата включала Pro (`-- --port 3100` — другой порт) |
-| `npm run auth:generate` | Перегенерировать таблицы Better Auth в `src/db/auth-schema.ts` |
-| `npm run guest:cleanup` | Удалить просроченные гостевые пространства и гостей из базы `DATABASE_URL` (`-- --all` — все гостевые пространства) |
+| `npm run stripe:setup` | Pro product and prices in Stripe, Customer Portal settings (`-- --write` — write price IDs to `.env.local`) |
+| `npm run stripe:listen` | Forward Stripe webhooks to the local server — required for a test payment to enable Pro (`-- --port 3100` — another port) |
+| `npm run auth:generate` | Regenerate Better Auth tables in `src/db/auth-schema.ts` |
+| `npm run guest:cleanup` | Delete expired guest workspaces and guests from the `DATABASE_URL` database (`-- --all` — all guest workspaces) |
 
-## Тесты
+## Tests
 
-- **Юнит-тесты** (`tests/unit`) — права, лимиты, расчёты дашборда, CSV, примеры данных, переводы (ключи RU и EN совпадают).
-- **Интеграционные** (`tests/integration`) — изоляция пространств, роли, лимиты, вебхуки Stripe, импорт, примеры данных, гостевой доступ (ограничения, изоляция гостей, лимиты входов, очистка). Работают с веткой Neon `test` (`TEST_DATABASE_URL`) и удаляют за собой созданные записи.
-- **E2E** (`tests/e2e`) — регистрация с подтверждением email → онбординг с примерами → создание сделки и перенос на другой этап → приглашение участника → лимит Free → переход на Pro тестовой картой в Stripe Checkout → снятие лимита; гостевой вход → перенос сделки → ограниченные действия недоступны; страницы сайта на RU и EN.
+- **Unit tests** (`tests/unit`) — permissions, limits, dashboard calculations, CSV, sample data, translations (RU and EN keys match).
+- **Integration tests** (`tests/integration`) — workspace isolation, roles, limits, Stripe webhooks, import, sample data, guest access (restrictions, guest isolation, sign-in limits, cleanup). They use the Neon `test` branch (`TEST_DATABASE_URL`) and delete the records they create.
+- **E2E** (`tests/e2e`) — sign-up with email verification → onboarding with sample data → creating a deal and moving it to another stage → inviting a member → Free limit → upgrading to Pro with a test card in Stripe Checkout → limit lifted; guest sign-in → moving a deal → restricted actions unavailable; website pages in RU and EN.
 
-Тесты запускаются в установленном Google Chrome (`channel: "chrome"`). Перед первым запуском e2e войдите в Stripe CLI:
+Tests run in the installed Google Chrome (`channel: "chrome"`). Before the first e2e run, log in to the Stripe CLI:
 
 ```powershell
 stripe login
 ```
 
-`npm run test:e2e` сам запускает:
+`npm run test:e2e` starts on its own:
 
-- отдельный сервер разработки на порту 3100 (папка сборки `.next-e2e`, база — ветка `test`); письма не отправляются, а сохраняются в `.e2e/mail` — тест берёт из них ссылки;
-- `stripe listen` с пересылкой вебхуков на порт 3100 (нужен Stripe CLI с выполненным `stripe login` и тестовые ключи Stripe в `.env.local`).
+- a separate development server on port 3100 (build folder `.next-e2e`, database — the `test` branch); emails are not sent but saved to `.e2e/mail` — the test takes links from them;
+- `stripe listen` forwarding webhooks to port 3100 (requires the Stripe CLI after `stripe login` and Stripe test keys in `.env.local`).
 
-`npm run dev` на порту 3000 можно не останавливать. Созданные тестом пользователь, пространство и подписка Stripe удаляются после прогона. Отчёт о неудачном прогоне — `npx playwright show-report`.
+You don't need to stop `npm run dev` on port 3000. The user, workspace and Stripe subscription created by the test are deleted after the run. Report of a failed run: `npx playwright show-report`.
 
-`npm run screenshots` запускает тот же сервер, создаёт пространства с примерами на RU и EN и снимает приложение в 3x в `public/screenshots/`: доску целиком (`{locale}-deals.png`) и страницы без бокового меню (`{locale}-{name}-content.png`). Сайт подключает снимки статическим импортом (`src/lib/screenshot-images.ts`): размеры берутся из файлов, а хеш содержимого в адресе гарантирует, что после пересъёмки показывается новая версия, а не кэш старой.
+`npm run screenshots` starts the same server, creates workspaces with sample data in RU and EN and captures the app at 3x into `public/screenshots/`: the full board (`{locale}-deals.png`) and pages without the sidebar (`{locale}-{name}-content.png`). The website imports the images statically (`src/lib/screenshot-images.ts`): sizes come from the files, and the content hash in the URL ensures that after a re-shoot the new version is served, not a cached old one.
 
-## Гостевой доступ
+## Guest access
 
-Кнопка **«Попробовать без регистрации»** (главная, цены, страница входа) за пару секунд открывает посетителю собственное пространство «Brightline Studio» с данными: 25 клиентов, 8 компаний, 18 сделок, задачи и заметки (через существующие примеры данных), валюта USD.
+The **"Try without signing up"** button (home, pricing, sign-in page) opens a visitor's own "Brightline Studio" workspace with data in a couple of seconds: 25 contacts, 8 companies, 18 deals, tasks and notes (via the existing sample data), USD currency.
 
-- **Как устроено.** Гостевой пользователь создаётся плагином Better Auth `anonymous` (без email и пароля; служебный адрес `guest-…@guest.closewise.invalid`). Вход возможен только через Server Action `startGuestSession`: публичный эндпоинт `/api/auth/sign-in/anonymous` закрыт. Пространство помечено `organization.is_guest`, срок — `guest_expires_at` (24 часа).
-- **Можно:** вся CRM, канбан, задачи, отчёты Pro, экспорт CSV, смена языка, переход на Pro в Stripe Checkout тестовой картой `4242 4242 4242 4242` (подсказка показана на странице «Тариф и оплата»).
-- **Нельзя:** импорт CSV, приглашения и смена ролей, создание и удаление пространств, удаление аккаунта, смена email и пароля. Ограничения проверяются на сервере (Server Actions и эндпоинты Better Auth), в интерфейсе такие элементы неактивны с подсказкой «Недоступно в гостевом доступе».
-- **Письма** гостевым пользователям не отправляются (в том числе письма о пробном периоде и платежах).
-- **Лимиты:** 10 гостевых входов в сутки с одного IP (IP хранится только в виде хеша) и `GUEST_DAILY_LIMIT` (200) на весь сайт. При превышении посетитель видит предложение зарегистрироваться.
-- **Создать аккаунт** в полосе вверху приложения завершает гостевую сессию и открывает регистрацию; гостевое пространство не переносится.
-- **Удаление.** Vercel Cron раз в сутки (`0 22 * * *` UTC, `vercel.json`) вызывает `GET /api/cron/guest-cleanup` с `Authorization: Bearer ${CRON_SECRET}`. Удаляются гостевые пространства с истёкшим сроком вместе со всеми данными, их подписки Stripe отменяются (ошибки Stripe записываются в лог и не прерывают очистку), затем удаляются гостевые пользователи без пространств и их сессии. Так как cron запускается раз в сутки, фактическое удаление происходит через 24–48 часов; после истечения срока полоса показывает «удалится в ближайшее время». Вебхуки Stripe для уже удалённых пространств принимаются без ошибок.
-- **Вручную:** `npm run guest:cleanup` (просроченные) или `npm run guest:cleanup -- --all` (все гостевые пространства) — для базы из `DATABASE_URL`.
+- **How it works.** The guest user is created by the Better Auth `anonymous` plugin (no email or password; internal address `guest-…@guest.closewise.invalid`). Sign-in is only possible via the `startGuestSession` Server Action: the public `/api/auth/sign-in/anonymous` endpoint is closed. The workspace is marked with `organization.is_guest`, its lifetime is `guest_expires_at` (24 hours).
+- **Allowed:** the whole CRM, kanban, tasks, Pro reports, CSV export, changing the language, upgrading to Pro in Stripe Checkout with the test card `4242 4242 4242 4242` (a hint is shown on the "Plan & billing" page).
+- **Not allowed:** CSV import, invitations and role changes, creating and deleting workspaces, deleting the account, changing email and password. Restrictions are enforced on the server (Server Actions and Better Auth endpoints); in the UI these controls are disabled with the hint "Not available in guest access".
+- **Emails** are not sent to guest users (including trial and payment emails).
+- **Limits:** 10 guest sign-ins per day per IP (the IP is stored only as a hash) and `GUEST_DAILY_LIMIT` (200) site-wide. When exceeded, the visitor is offered to sign up.
+- **Create account** in the banner at the top of the app ends the guest session and opens sign-up; the guest workspace is not carried over.
+- **Deletion.** Once a day Vercel Cron (`0 22 * * *` UTC, `vercel.json`) calls `GET /api/cron/guest-cleanup` with `Authorization: Bearer ${CRON_SECRET}`. Expired guest workspaces are deleted with all their data, their Stripe subscriptions are canceled (Stripe errors are logged and don't stop the cleanup), then guest users without workspaces and their sessions are deleted. Since the cron runs once a day, actual deletion happens after 24–48 hours; after expiry the banner shows "will be deleted soon". Stripe webhooks for already deleted workspaces are accepted without errors.
+- **Manually:** `npm run guest:cleanup` (expired) or `npm run guest:cleanup -- --all` (all guest workspaces) — for the `DATABASE_URL` database.
 
-## Структура
+## Structure
 
 ```
-docs/               PRD и техническая спецификация
-messages/           Переводы RU/EN (сайт, приложение, письма)
-db/migrations/      SQL-миграции drizzle-kit
-public/screenshots/ Скриншоты приложения для сайта (npm run screenshots)
-scripts/            Служебные скрипты (Stripe, схема Better Auth, миграции тестовой БД)
-src/app/[locale]/   Сайт, вход и регистрация, онбординг, приложение /app/{workspace}
-src/app/api/auth/   Обработчик Better Auth
-src/app/api/stripe/ Вебхук Stripe
-src/app/api/cron/   Ежедневная очистка гостевых данных (Vercel Cron)
-src/components/     UI-компоненты (ui — shadcn/ui, marketing — сайт)
-src/db/             Схема Drizzle и подключение
-src/emails/         Шаблоны писем
-src/i18n/           Настройки next-intl
-src/lib/            Авторизация, права, тарифы, почта, валидация, примеры данных
-src/server/         Серверные запросы и Server Actions
-src/proxy.ts        Локали и защита /app
-tests/              Юнит-, интеграционные и e2e-тесты
+docs/               PRD, technical specification and README screenshots
+messages/           RU/EN translations (website, app, emails)
+db/migrations/      drizzle-kit SQL migrations
+public/screenshots/ App screenshots for the website (npm run screenshots)
+scripts/            Utility scripts (Stripe, Better Auth schema, test DB migrations)
+src/app/[locale]/   Website, sign-in and sign-up, onboarding, the app /app/{workspace}
+src/app/api/auth/   Better Auth handler
+src/app/api/stripe/ Stripe webhook
+src/app/api/cron/   Daily guest data cleanup (Vercel Cron)
+src/components/     UI components (ui — shadcn/ui, marketing — website)
+src/db/             Drizzle schema and connection
+src/emails/         Email templates
+src/i18n/           next-intl configuration
+src/lib/            Auth, permissions, plans, email, validation, sample data
+src/server/         Server queries and Server Actions
+src/proxy.ts        Locales and /app protection
+tests/              Unit, integration and e2e tests
 ```
 
-## Деплой
+## Deployment
 
-Деплой — на Vercel, база — Neon. Перед деплоем проверьте, что проект собирается: `npm run build`.
+Deploy to Vercel, database on Neon. Before deploying, make sure the project builds: `npm run build`.
 
 ### 1. Neon
 
-1. Проект в Neon (регион ближе к пользователям), compute 0.25 CU.
-2. Pooled-строку подключения основной ветки сохраните — это `DATABASE_URL` для production.
-3. Примените миграции к production-базе: временно укажите эту строку в `DATABASE_URL` в `.env.local`, выполните `npm run db:migrate` и верните строку ветки `dev`.
+1. A Neon project (region close to your users), 0.25 CU compute.
+2. Save the pooled connection string of the main branch — this is `DATABASE_URL` for production.
+3. Apply migrations to the production database: temporarily put this string into `DATABASE_URL` in `.env.local`, run `npm run db:migrate` and put the `dev` branch string back.
 
-### 2. Stripe (тестовый режим)
+### 2. Stripe (test mode)
 
-1. В sandbox Stripe: ключ `sk_test_…` и `npm run stripe:setup` (см. «Stripe (тестовый режим)» выше) — продукт, цены $29 в месяц и $290 в год, настройки Customer Portal (смена периода, отмена в конце периода, обновление карты, счета).
-2. **Developers → Webhooks → Add endpoint**: адрес `https://{ваш-домен}/api/stripe/webhook`, события `checkout.session.completed`, `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted`, `invoice.paid`, `invoice.payment_failed`, `customer.subscription.trial_will_end`.
-3. Секрет подписи этого вебхука (`whsec_…`) — `STRIPE_WEBHOOK_SECRET` на хостинге; он отличается от секрета `stripe listen`.
+1. In the Stripe sandbox: a `sk_test_…` key and `npm run stripe:setup` (see "Stripe (test mode)" above) — product, prices $29 per month and $290 per year, Customer Portal settings (period switch, cancel at period end, card update, invoices).
+2. **Developers → Webhooks → Add endpoint**: URL `https://{your-domain}/api/stripe/webhook`, events `checkout.session.completed`, `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted`, `invoice.paid`, `invoice.payment_failed`, `customer.subscription.trial_will_end`.
+3. This webhook's signing secret (`whsec_…`) is `STRIPE_WEBHOOK_SECRET` on the hosting; it differs from the `stripe listen` secret.
 
-### 3. Почта (Gmail)
+### 3. Email (Gmail)
 
-Аккаунт Gmail с двухэтапной аутентификацией и паролем приложения — см. «Почта (Gmail)» выше. Переменные `SMTP_*` и `MAIL_FROM`. В production без SMTP письма не отправляются, и пользователи не смогут подтвердить email.
+A Gmail account with 2-Step Verification and an app password — see "Email (Gmail)" above. Variables `SMTP_*` and `MAIL_FROM`. In production without SMTP no emails are sent, and users can't verify their email.
 
 ### 4. Vercel
 
-1. **Add New → Project**, импортируйте репозиторий (Framework Preset — Next.js, настройки сборки по умолчанию).
-2. **Settings → Environment Variables** — все переменные из `.env.example`, кроме `TEST_DATABASE_URL`:
-   - `DATABASE_URL` — production-строка Neon;
-   - `BETTER_AUTH_SECRET` — новый случайный секрет (не тот, что локально);
-   - `BETTER_AUTH_URL` и `NEXT_PUBLIC_APP_URL` — `https://{ваш-домен}` без `/` в конце;
+1. **Add New → Project**, import the repository (Framework Preset — Next.js, default build settings).
+2. **Settings → Environment Variables** — all variables from `.env.example` except `TEST_DATABASE_URL`:
+   - `DATABASE_URL` — the Neon production string;
+   - `BETTER_AUTH_SECRET` — a new random secret (not the local one);
+   - `BETTER_AUTH_URL` and `NEXT_PUBLIC_APP_URL` — `https://{your-domain}` without a trailing `/`;
    - `STRIPE_*`, `SMTP_*`, `MAIL_FROM`;
-   - `CRON_SECRET` — длинная случайная строка (Vercel Cron передаёт её в заголовке `Authorization`), `GUEST_DAILY_LIMIT` — по желанию.
-3. Cron-задача очистки гостевых данных подключается из `vercel.json` автоматически при деплое (**Settings → Cron Jobs**).
-4. **Deploy**. После смены `NEXT_PUBLIC_APP_URL` сделайте повторный деплой — переменная встраивается при сборке.
-5. Если подключаете свой домен (**Settings → Domains**), обновите `BETTER_AUTH_URL`, `NEXT_PUBLIC_APP_URL` и адрес вебхука Stripe.
+   - `CRON_SECRET` — a long random string (Vercel Cron sends it in the `Authorization` header), `GUEST_DAILY_LIMIT` — optional.
+3. The guest data cleanup cron job is picked up from `vercel.json` automatically on deploy (**Settings → Cron Jobs**).
+4. **Deploy**. After changing `NEXT_PUBLIC_APP_URL`, redeploy — the variable is inlined at build time.
+5. If you add your own domain (**Settings → Domains**), update `BETTER_AUTH_URL`, `NEXT_PUBLIC_APP_URL` and the Stripe webhook URL.
 
-### 5. Проверка после деплоя
+### 5. Post-deploy checks
 
-1. Регистрация → письмо подтверждения приходит → онбординг «с примерами».
-2. **Настройки → Тариф и оплата → Перейти на Pro**: тестовая карта `4242 4242 4242 4242`, любая будущая дата, любой CVC → статус «Пробный период».
-3. В Stripe Dashboard у вебхука все события доставлены с ответом 200.
-4. В окне инкогнито «Попробовать без регистрации» → открывается заполненное гостевое пространство.
-5. **Settings → Cron Jobs → Run** у `/api/cron/guest-cleanup` → ответ 200.
+1. Sign up → the verification email arrives → onboarding "with sample data".
+2. **Settings → Plan & billing → Upgrade to Pro**: test card `4242 4242 4242 4242`, any future date, any CVC → status "Trial".
+3. In the Stripe Dashboard, all webhook events are delivered with a 200 response.
+4. In an incognito window, "Try without signing up" → a pre-filled guest workspace opens.
+5. **Settings → Cron Jobs → Run** for `/api/cron/guest-cleanup` → 200 response.
